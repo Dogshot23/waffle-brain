@@ -1662,3 +1662,8 @@ body:not(.student) .mode-badge {
     transition: none;
   }
 }
+
+/* Link to Free Range Tutors (teacher page only) */
+.footer-more { margin: 0.6rem 0 0; font-size: 12px; }
+.footer-more a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-more a:hover, .footer-more a:focus-visible { text-decoration-thickness: 2px; }
