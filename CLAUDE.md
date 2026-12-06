@@ -1,8 +1,10 @@
 # WaffleBrain — notes for Claude Code
 
 WaffleBrain is an ESL speaking-activity app for online teachers. Plain HTML/CSS/JS,
-no build step, hosted on GitHub Pages at wafflebrain.com (`CNAME`). Pushing to
-`main` on GitHub publishes the live site — never push unless the owner asks.
+no build step, hosted on Netlify at wafflebrain.com (Netlify builds from the
+`main` branch on GitHub, and `netlify/functions/` holds the Stripe checkout
+functions). Pushing to `main` publishes the live site — never push unless the
+owner asks.
 
 The owner is not a programmer. Explain changes in plain language, keep changes
 narrow, and do not make unrelated "improvements".
@@ -166,9 +168,8 @@ delete, move or rename them without the owner's instruction):
   small Pro tag on the Student page for premium Collections); neither has a
   header badge. Both pages set `body[data-collection]`. There is ONE
   Collection accent-colour system, shared by Teacher and Student Mode: in
-  `style.css` each of the nine Collections sets only its colours
-  (`--teacher-btn-*`; despite the name these are the Collection's accent for
-  both pages), a lightly tinted `--bg` and a subtle background pattern;
+  `style.css` each of the nine non-General Collections sets two colours,
+  `--ac` (deep, for text on cream) and `--br` (bright, for chips on navy);
   buttons, focus rings, the selected menu item, the filtered category and
   the card's top edge all follow from those, on both pages. There is no
   separate Student Collection palette — a Collection looks the same accent
@@ -185,9 +186,8 @@ delete, move or rename them without the owner's instruction):
 - Security headers: `index.html` and `student.html` carry a
   Content-Security-Policy `<meta>` tag allowing only this site, Google Fonts
   and Google Analytics. No inline scripts (the Analytics set-up lives in
-  `analytics.js`); the one inline `<style>` in `index.html` is allowed by its
-  sha256 hash, so if you edit that `<style>` block, recompute the hash in the
-  CSP (or move the rules to `style.css`). A new outside service (e.g. Stripe)
+  `analytics.js`); there is no inline `<style>` any more (the old sha256 hash was
+  removed from the CSP), so keep all styling in `style.css`. A new outside service (e.g. Stripe)
   must be added to the CSP.
 - Publishing: `_config.yml` `exclude:` keeps internal files (this file,
   `design/`, `docs/`, `WaffleBrain Prompt Rewrite/`, `scripts/`, internal
@@ -229,3 +229,26 @@ delete, move or rename them without the owner's instruction):
 
 `fetch()` needs HTTP, so serve the folder:
 `python -m http.server 8765` then open http://127.0.0.1:8765/index.html
+
+
+## "Studio" redesign (Dec 2026, branch `redesign/studio-2`)
+
+- Look: dark navy default, warm-cream light theme chosen with the sun button;
+  the choice is remembered in localStorage `wb_theme` and shared by both pages.
+  `theme.js` (tiny, loaded in `<head>`) sets `data-theme` / `data-view` before
+  first paint. Fonts: Fraunces (Teacher prompt) and Plus Jakarta Sans.
+- Layout: desktop (>= 1000px) = sidebar listing the Collections + workspace.
+  Narrower windows, or "Compact view" (sessionStorage `wb_view`), = one centred
+  column. `shell.js` holds the shared chrome (theme toggle, compact toggle,
+  pop-out, intro strip, ticket header, prompt fitting). The collection list,
+  Level, Activity and all state logic are unchanged and keep their old IDs.
+- Pop-out: opens `index.html|student.html?collection&level&category&waffle=<id>&view=compact`
+  in a small window. `?waffle=` is used once, only if it belongs to that
+  Collection/level/category (Student General = index into its 30 Waffles).
+- Prompt text is only shrunk down to sensible floors (Teacher 22px desktop /
+  19px compact); beyond that the page scrolls naturally.
+- Price wording: the only price in the app is the paywall button "Unlock Lifetime
+  Access — $9.99" (and the matching menu note). The real Stripe price lives in
+  the `PRICE_ID` Netlify variable and cannot be checked from this repo; if it
+  ever changes, update `collections.js` (group note) and `index.html`.
+- `sw.js` `CACHE_VERSION` is `v3`; add any new file to `PRECACHE` and bump it.

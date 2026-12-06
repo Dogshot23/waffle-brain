@@ -62,6 +62,11 @@ function renderCollectionList() {
     heading.className = 'waffle-group';
     heading.setAttribute('role', 'presentation');
     heading.textContent = group.title;
+    if (group.note) {
+      const note = document.createElement('small');
+      note.textContent = group.note;
+      heading.appendChild(note);
+    }
     waffleList.appendChild(heading);
 
     members.forEach(w => {
@@ -97,7 +102,7 @@ function renderCollectionList() {
         const tag = document.createElement('span');
         tag.className = 'waffle-option-premium';
         tag.setAttribute('aria-hidden', 'true');
-        tag.textContent = 'Premium';
+        tag.textContent = 'Pro';
         li.appendChild(tag);
         li.setAttribute('aria-label', `${w.name}, premium${isLockedPremium(w) ? ', locked' : ''}`);
       }
@@ -131,7 +136,7 @@ function chooseCollection(w) {
   selectCollection(w.id);   // also closes the list
   // The list is redrawn on every choice, so hand keyboard focus back to
   // the menu button (a mouse or tap leaves focus free for Space = Next).
-  if (byKeyboard) waffleTrigger.focus();
+  if (byKeyboard) WBFocusCollectionControl();
 }
 
 // Per-Collection styling hook (body[data-collection] in style.css) and the
@@ -179,7 +184,7 @@ paywallCta.addEventListener('click', async () => {
 paywallBack.addEventListener('click', () => {
   closePaywall();
   selectCollection('general');
-  waffleTrigger.focus();
+  WBFocusCollectionControl();
 });
 
 // A click on the dimmed backdrop (outside the box) closes it too.
@@ -537,7 +542,8 @@ function readStudentContext() {
   const collection = COLLECTIONS.find(c => c.id === params.get('collection') && !c.locked && !isLockedPremium(c));
   const level = (params.get('level') || '').replace(' ', '+');   // a typed "B2+" arrives as "B2 "
   if (!collection || !LEVELS.includes(level)) return null;
-  return { collection: collection.id, level, category: params.get('category') || '' };
+  const waffle = parseInt(params.get('waffle'), 10);   // optional: the exact Waffle (pop-out window)
+  return { collection: collection.id, level, category: params.get('category') || '', waffle: Number.isInteger(waffle) ? waffle : null };
 }
 const studentContext = readStudentContext();
 // The parameters have been read; drop them so a later reload goes back to the
@@ -592,13 +598,23 @@ WB.load()
     updateLevelDisplay();
     WB.prime(getFilter(), getLevel(), currentCollection);
 
+    // The pop-out window asks for one exact Waffle. It is used only if it really
+    // belongs to the Collection / level / category being opened.
+    const wanted = studentContext && studentContext.waffle !== null ? WB.getById(studentContext.waffle) : null;
+    const wantedOk = wanted && wanted.collection === currentCollection && wanted.level === currentLevel &&
+                     (!getFilter() || wanted.category === getFilter());
     if (saved) {
       history.push(...saved.history);
       historyIndex = saved.historyIndex;
       renderPrompt(history[historyIndex]);
+    } else if (wantedOk) {
+      history.push({ id: wanted.id, shown: WB.getShown() });
+      historyIndex = 0;
+      renderPrompt(history[0]);
     } else {
       showPrompt();
     }
+    updateBoardCounts();
   })
   .catch(err => {
     modeLabel.textContent      = 'Error';
@@ -697,7 +713,13 @@ function renderLevelSeg() {
     input.setAttribute('aria-label', levelLabels[value] ?? value);
     const text = document.createElement('span');
     text.className = 'seg-text';
-    text.textContent = LEVEL_SHORT[value] ?? value;
+    const main = document.createElement('span');
+    main.className = 'seg-main';
+    main.textContent = LEVEL_SHORT[value] ?? value;
+    const sub = document.createElement('span');
+    sub.className = 'seg-sub';
+    sub.textContent = (levelLabels[value] ?? '').replace(/^\S+\s/, '');   // "Beginner", "Intermediate", "Advanced"
+    text.append(main, sub);
     label.append(input, text);
     levelSeg.appendChild(label);
   });
@@ -888,6 +910,25 @@ document.addEventListener('keydown', (e) => {
     closeWaffleList();
   }
 });
+// ── Counts shown in the sidebar and the introduction ──
+// Worked out from the loaded data, so they can never go out of date.
+function updateBoardCounts() {
+  let free = 0, premium = 0;
+  COLLECTIONS.forEach(c => { const n = WB.getCollectionCount(c.id) || 0; if (c.isPremium) premium += n; else free += n; });
+  const foot = document.getElementById('board-foot');
+  if (foot) foot.textContent = `${free.toLocaleString('en-GB')} free · ${premium.toLocaleString('en-GB')} premium`;
+  const total = document.getElementById('intro-count');
+  if (total) total.textContent = (free + premium).toLocaleString('en-GB');
+}
+
+// The pop-out window (shell.js) opens on exactly this place.
+window.WBShellState = () => ({
+  collection: currentCollection,
+  level:      currentLevel,
+  category:   getFilter(),
+  waffle:     promptCard.dataset.waffleId || '',
+});
+
 // ── Offline support ───────────────────────────
 // Registers sw.js, which saves WaffleBrain (pages + all Waffles) so it keeps
 // working if the connection drops. Silently skipped where unsupported.

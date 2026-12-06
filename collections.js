@@ -23,6 +23,8 @@
 //  Teacher wording can change without touching the Student page.
 //  `group` puts the Collection under a heading in the Teacher menu (see
 //  COLLECTION_GROUPS below). Premium Collections are in the 'pro' group.
+//  A group's optional `note` is the small line under its menu heading (the
+//  price wording must match the paywall button in index.html).
 //  Unlocked Collections are selectable and draw their own Waffles; a
 //  `locked: true` Collection is inert (none at present). Adding a future
 //  Collection should mean adding an entry here, not touching the markup or
@@ -32,8 +34,8 @@
 // The Teacher page's Collection menu shows these groups, in this order.
 // A Collection's `group` must be one of these ids.
 const COLLECTION_GROUPS = [
-  { id: 'everyday', title: 'Everyday' },
-  { id: 'pro',      title: 'Professional & Exam Prep' },
+  { id: 'everyday', title: 'Everyday English', note: 'Free' },
+  { id: 'pro',      title: 'Professional & Exam English', note: 'Premium · $9.99 lifetime access' },
 ];
 
 // Array order is menu order (within each group).

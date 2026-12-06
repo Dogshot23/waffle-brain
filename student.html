@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Security: only this site, Google Fonts and Google Analytics may load
      scripts, styles, fonts and images. If you add an inline <style>/<script>
      or a new outside service, update this policy (see CLAUDE.md). -->
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="WaffleBrain">
 <meta property="og:url" content="https://wafflebrain.com/student.html">
 <meta property="og:title" content="WaffleBrain — Free ESL speaking prompts for online teachers">
-<meta property="og:description" content="1,600+ free, ready-to-use speaking prompts for online ESL lessons — 10 collections, every level from A1 to C1. One click and your student is talking.">
+<meta property="og:description" content="2,300+ speaking prompts for online ESL lessons — 1,600+ of them free. 10 collections, every level from A1 to C1. One click and your student is talking.">
 <meta property="og:image" content="https://wafflebrain.com/images/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WaffleBrain — Free ESL speaking prompts for online teachers">
-<meta name="twitter:description" content="1,600+ free, ready-to-use speaking prompts for online ESL lessons — 10 collections, every level from A1 to C1. One click and your student is talking.">
+<meta name="twitter:description" content="2,300+ speaking prompts for online ESL lessons — 1,600+ of them free. 10 collections, every level from A1 to C1. One click and your student is talking.">
 <meta name="twitter:image" content="https://wafflebrain.com/images/og-image.png">
 <meta name="twitter:image:alt" content="WaffleBrain logo with its collections of speaking prompts">
 <!-- Google tag (gtag.js); set-up in analytics.js -->
@@ -32,105 +32,109 @@
 <script src="analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Lora:ital,wght@0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="images/favicon.ico">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<meta name="theme-color" content="#F7F6F3">
+<meta name="theme-color" content="#0E2347">
 </head>
 <body class="student">
 <div id="app">
 
-  <header>
-    <div class="logo-group">
-      <img src="images/logo.png" alt="WaffleBrain" class="logo-img">
-      <span class="logo-subtitle">For students</span>
-    </div>
-    <nav class="version-nav" aria-label="Switch version">
-      <a href="index.html" id="teacher-link" class="version-link inactive">Teacher</a>
-      <a href="student.html" id="student-link" class="version-link active" aria-current="page">Student</a>
-    </nav>
-  </header>
+  <aside class="board" id="board">
+    <a class="logo-link" href="index.html" aria-label="WaffleBrain home"><span class="logo-img" role="img" aria-label="WaffleBrain"></span></a>
+    <p class="board-tag">Never run out of things to talk about.</p>
 
-  <!-- Collection → Level → Topic. State lives in the URL (student.js); the
-       Collection list reuses the Teacher menu's look but has no group
-       headings or counts. -->
-  <div class="waffle-select" id="waffle-select">
-    <button type="button" class="waffle-trigger" id="waffle-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose Collection">
-      <span class="waffle-trigger-icon" id="waffle-trigger-icon" aria-hidden="true">🧇</span>
-      <span class="waffle-trigger-label" id="waffle-trigger-label">General English</span>
-      <span class="waffle-premium-tag" id="waffle-premium-tag" hidden>Pro</span>
-      <span class="waffle-trigger-chevron" aria-hidden="true">
+    <!-- Collection → Level → Topic. State lives in the URL (student.js). -->
+    <div class="waffle-select" id="waffle-select">
+      <div class="waffle-select-label"><span class="waffle-eyebrow">Collection</span></div>
+      <button type="button" class="waffle-trigger" id="waffle-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose Collection">
+        <span class="waffle-trigger-icon" id="waffle-trigger-icon" aria-hidden="true">🧇</span>
+        <span class="waffle-trigger-label" id="waffle-trigger-label">General English</span>
+        <span class="waffle-premium-tag" id="waffle-premium-tag" hidden>Pro</span>
+        <span class="waffle-trigger-chevron" aria-hidden="true">
         <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span>
-    </button>
-    <ul class="waffle-list" id="waffle-list" role="listbox" aria-label="Collection" hidden></ul>
-  </div>
-
-  <div class="student-selectors" id="student-selectors">
-    <div class="student-row" id="level-row">
-      <span class="control-label" id="level-label">Level</span>
-      <div class="level-seg" id="level-seg" role="radiogroup" aria-labelledby="level-label"></div>
+      </button>
+      <ul class="waffle-list" id="waffle-list" role="listbox" aria-label="Collection" hidden></ul>
     </div>
-    <div class="student-row" id="topic-row">
-      <span class="control-label" id="topic-label">Topic</span>
-      <div class="chip-wrap" id="chip-wrap">
-        <div class="chip-scroll" id="chip-scroll" role="radiogroup" aria-labelledby="topic-label"></div>
+  </aside>
+
+  <div class="work">
+    <header>
+      <nav class="version-nav" aria-label="Switch version">
+        <a href="index.html" id="teacher-link" class="version-link inactive">Teacher</a>
+        <a href="student.html" id="student-link" class="version-link active" aria-current="page">Student</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="pop-btn" id="popout-btn" title="Open WaffleBrain in a small separate window to keep beside your video lesson"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pop out beside your lesson</button>
+        <button type="button" class="ghost-btn" id="view-toggle" aria-pressed="false">Compact view</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
+    </header>
+
+    <div class="student-selectors" id="student-selectors">
+      <div class="student-row" id="level-row">
+        <span class="control-label" id="level-label">Level</span>
+        <div class="level-seg" id="level-seg" role="radiogroup" aria-labelledby="level-label"></div>
+      </div>
+      <div class="student-row" id="topic-row">
+        <span class="control-label" id="topic-label">Topic</span>
+        <div class="chip-wrap" id="chip-wrap">
+          <div class="chip-scroll" id="chip-scroll" role="radiogroup" aria-labelledby="topic-label"></div>
+        </div>
+        <select id="topic-select" class="compact-select" aria-labelledby="topic-label"></select>
+      </div>
+      <p class="student-mixed-note" id="mixed-note" hidden>30 mixed Waffles · suitable for any level</p>
     </div>
-    <p class="student-mixed-note" id="mixed-note" hidden>30 mixed Waffles · suitable for any level</p>
+
+    <div id="prompt-card">
+      <div class="ticket-head">
+        <span class="ticket-coll" id="ticket-coll"></span>
+        <span class="ticket-no" id="ticket-no" aria-hidden="true"></span>
+      </div>
+
+      <section class="empty-section" id="empty-section" hidden>
+        <div class="waffle-label" id="empty-title">🧇 No Waffles here yet</div>
+        <p class="empty-text" id="empty-text"></p>
+        <button type="button" class="empty-action" id="empty-all-btn" hidden>Show all topics</button>
+      </section>
+
+      <section class="waffle-section" id="waffle-section">
+        <div class="waffle-label">Waffle</div>
+        <p class="waffle-text" id="waffle-text"></p>
+      </section>
+
+      <section class="goal-section" id="goal-section">
+        <div class="goal-label">Goal</div>
+        <p class="goal-text" id="goal-text"></p>
+      </section>
+
+      <section class="starters-section" id="starters-section">
+        <div class="starters-label">Waffle Starters</div>
+        <ul class="starters-list" id="starters-list"></ul>
+      </section>
+    </div>
+
+    <div class="btn-wrap">
+      <button id="back-btn" disabled aria-label="Previous Waffle"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="next-btn" disabled>Next Waffle <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <footer>Press <kbd>Space</kbd> for a new Waffle</footer>
+
+    <div class="visually-hidden" id="waffle-live" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
-
-  <div id="prompt-card">
-
-    <section class="empty-section" id="empty-section" hidden>
-      <div class="waffle-label" id="empty-title">🧇 No Waffles here yet</div>
-      <p class="empty-text" id="empty-text"></p>
-      <button type="button" class="empty-action" id="empty-all-btn" hidden>Show all topics</button>
-    </section>
-
-    <section class="waffle-section" id="waffle-section">
-      <div class="waffle-label">🧇 Waffle</div>
-      <p class="waffle-text" id="waffle-text"></p>
-    </section>
-
-    <section class="goal-section" id="goal-section">
-      <div class="goal-label">🎯 Goal</div>
-      <p class="goal-text" id="goal-text"></p>
-    </section>
-
-    <section class="starters-section" id="starters-section">
-      <div class="starters-label">💬 Waffle Starters</div>
-      <ul class="starters-list" id="starters-list"></ul>
-    </section>
-
-  </div>
-
-  <div class="btn-wrap">
-    <button id="back-btn" disabled aria-label="Previous Waffle">
-      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <button id="next-btn" disabled>
-      Next Waffle
-      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-  </div>
-
-  <footer>Press <kbd>Space</kbd> for a new Waffle</footer>
-
-  <div class="visually-hidden" id="waffle-live" role="status" aria-live="polite" aria-atomic="true"></div>
 
 </div>
 
 <script src="collections.js"></script>
 <script src="studentSupport.js"></script>
+<script src="shell.js"></script>
 <script src="student.js"></script>
 </body>
 </html>
