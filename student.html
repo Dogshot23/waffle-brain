@@ -50,7 +50,8 @@
     <!-- Collection → Level → Topic. State lives in the URL (student.js). -->
     <div class="waffle-select" id="waffle-select">
       <div class="waffle-select-label"><span class="waffle-eyebrow">Collection</span></div>
-      <button type="button" class="waffle-trigger" id="waffle-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose Collection">
+      <button type="button" class="waffle-trigger" id="waffle-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="visually-hidden">Collection: </span>
         <span class="waffle-trigger-icon" id="waffle-trigger-icon" aria-hidden="true">🧇</span>
         <span class="waffle-trigger-label" id="waffle-trigger-label">General English</span>
         <span class="waffle-premium-tag" id="waffle-premium-tag" hidden>Pro</span>
@@ -64,7 +65,8 @@
     </div>
   </aside>
 
-  <div class="work">
+  <main class="work">
+    <h1 class="visually-hidden">WaffleBrain — speaking prompts for English learners (Student)</h1>
     <header>
       <nav class="version-nav" aria-label="Switch version">
         <a href="index.html" id="teacher-link" class="version-link inactive">Teacher</a>
@@ -128,7 +130,7 @@
     <footer>Press <kbd>Space</kbd> for a new Waffle</footer>
 
     <div class="visually-hidden" id="waffle-live" role="status" aria-live="polite" aria-atomic="true"></div>
-  </div>
+  </main>
 
 </div>
 

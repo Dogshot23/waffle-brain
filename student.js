@@ -375,7 +375,6 @@ function renderCollectionList() {
     if (c.id === 'general') {
       const tag = document.createElement('span');
       tag.className = 'waffle-option-tag';
-      tag.setAttribute('aria-hidden', 'true');
       tag.textContent = 'Mixed';
       li.appendChild(tag);
       note.push('mixed set');
@@ -383,12 +382,9 @@ function renderCollectionList() {
     if (c.isPremium) {
       const tag = document.createElement('span');
       tag.className = 'waffle-option-premium';
-      tag.setAttribute('aria-hidden', 'true');
       tag.textContent = 'Pro';
       li.appendChild(tag);
-      note.push('Pro');
     }
-    if (note.length) li.setAttribute('aria-label', `${c.name}, ${note.join(', ')}`);
 
     li.addEventListener('click', () => selectCollection(c.id));
     waffleList.appendChild(li);

@@ -101,10 +101,16 @@ function renderCollectionList() {
       if (w.isPremium) {
         const tag = document.createElement('span');
         tag.className = 'waffle-option-premium';
-        tag.setAttribute('aria-hidden', 'true');
         tag.textContent = 'Pro';
         li.appendChild(tag);
-        li.setAttribute('aria-label', `${w.name}, premium${isLockedPremium(w) ? ', locked' : ''}`);
+        // The visible text (name + "Pro" + count) is the accessible name; locked state is added
+        // as visually-hidden text so the name always contains what is shown.
+        if (isLockedPremium(w)) {
+          const locked = document.createElement('span');
+          locked.className = 'visually-hidden';
+          locked.textContent = ', locked';
+          li.appendChild(locked);
+        }
       }
 
       const n = WB.getCollectionCount(w.id);
