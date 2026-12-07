@@ -779,7 +779,7 @@
       "constraint": "Student names at least 3 things and describes the order of preparation."
     },
     "student": {
-      "prompt": "Show me how you prepare for work or school by telling me what you prepare, what you take with them, and what you do before leaving.",
+      "prompt": "Show me how you prepare for work or school by telling me what you prepare, what you take with you, and what you do before leaving.",
       "constraint": "Student names at least 3 things and describes the order of preparation."
     }
   },
@@ -1115,7 +1115,7 @@
       "constraint": "Student gives at least 2 care instructions using present simple."
     },
     "student": {
-      "prompt": "Teach me how to look after a house plant by telling me where you put it, how often you water it, and what else does it need.",
+      "prompt": "Teach me how to look after a house plant by telling me where you put it, how often you water it, and what else it needs.",
       "constraint": "Student gives at least 2 care instructions using present simple."
     }
   },
@@ -1129,7 +1129,7 @@
       "constraint": "Student orders one drink and one food item and answers at least one extension question."
     },
     "student": {
-      "prompt": "Set up a café roleplay where you order a drink and a snack from me, choosing between coffee, tea, juice, or water, and cake, a sandwich, or a salad, and ask me what I want and if I want anything else, before explaining why you choose this and what you usually order.",
+      "prompt": "Set up a café roleplay where you order a drink and a snack from me, choosing between coffee, tea, juice, or water, and cake, a sandwich, or a salad, then explain why you choose them and what you usually order.",
       "constraint": "Student orders one drink and one food item and answers at least one extension question."
     }
   },
@@ -1171,7 +1171,7 @@
       "constraint": "Student explains the problem, chooses a time, and answers at least one extension question."
     },
     "student": {
-      "prompt": "Set up a doctor's office phone call roleplay where you make an morning, afternoon, or evening appointment with me for a cold, headache, or stomach ache, and explain how you feel and what you do to feel better.",
+      "prompt": "Set up a doctor's office phone call roleplay where you make a morning, afternoon, or evening appointment with me for a cold, headache, or stomach ache, and explain how you feel and what you do to feel better.",
       "constraint": "Student explains the problem, chooses a time, and answers at least one extension question."
     }
   },
@@ -1759,7 +1759,7 @@
       "constraint": "Student names one item and gives one clear reason it helps the visitor."
     },
     "student": {
-      "prompt": "Choose a map, phone number, or list of places helpful item and a reason to give a visitor who is new in town, then tell your teacher what you give and why it helps.",
+      "prompt": "Choose something helpful to give a visitor who is new in town — a map, a phone number, or a list of places — then tell your teacher what you give and why it helps.",
       "constraint": "Student names one item and gives one clear reason it helps the visitor."
     }
   },
@@ -1941,7 +1941,7 @@
       "constraint": "Student describes at least 2 problems and gives an ending."
     },
     "student": {
-      "prompt": "Tell the story of a day when everything goes wrong by explaining first what happens first, then what happens next, and finally how the day ends.",
+      "prompt": "Tell the story of a day when everything goes wrong by explaining what happens first, then what happens next, and finally how the day ends.",
       "constraint": "Student describes at least 2 problems and gives an ending."
     }
   },
@@ -1969,7 +1969,7 @@
       "constraint": "Student names all 3 choices and tells a complete story using them."
     },
     "student": {
-      "prompt": "Create a story by choosing a park, shop, or train station place, a friend, stranger, or family member person, and a lost item, wrong direction, or no money problem.",
+      "prompt": "Make up a short story. Choose a place (a park, a shop or a train station), a person (a friend, a stranger or a family member) and a problem (a lost item, a wrong direction or no money), then tell your teacher the story.",
       "constraint": "Student names all 3 choices and tells a complete story using them."
     }
   },
@@ -1983,7 +1983,7 @@
       "constraint": "Student includes all 3 chosen elements and uses First, Then, Finally."
     },
     "student": {
-      "prompt": "Create a story by choosing a restaurant, airport, or school place, a teacher, classmate, or waiter person, and an ordering food, catching a flight, or giving a presentation activity.",
+      "prompt": "Make up a short story. Choose a place (a restaurant, an airport or a school), a person (a teacher, a classmate or a waiter) and an activity (ordering food, catching a flight or giving a presentation), then tell your teacher the story.",
       "constraint": "Student includes all 3 chosen elements and uses First, Then, Finally."
     }
   },
@@ -1997,7 +1997,7 @@
       "constraint": "Student uses all 3 chosen elements and completes a beginning, middle, and end."
     },
     "student": {
-      "prompt": "Create a story by choosing your house, a friend's house, or a hotel place, a neighbour, visitor, or delivery person, and a broken object, strange noise, or unexpected visitor problem.",
+      "prompt": "Make up a short story. Choose a place (your house, a friend's house or a hotel), a person (a neighbour, a visitor or a delivery person) and a problem (a broken object, a strange noise or an unexpected visitor), then tell your teacher the story.",
       "constraint": "Student uses all 3 chosen elements and completes a beginning, middle, and end."
     }
   },
@@ -2011,7 +2011,7 @@
       "constraint": "Student combines the 3 choices into one clear story with a sequence."
     },
     "student": {
-      "prompt": "Create a story by choosing a supermarket, gym, or library place, a friend, stranger, or staff member person, and a helping someone, finding something, or meeting someone new activity.",
+      "prompt": "Make up a short story. Choose a place (a supermarket, a gym or a library), a person (a friend, a stranger or a staff member) and an activity (helping someone, finding something or meeting someone new), then tell your teacher the story.",
       "constraint": "Student combines the 3 choices into one clear story with a sequence."
     }
   },
@@ -2025,7 +2025,7 @@
       "constraint": "Student tells the story in order and uses all 3 chosen elements."
     },
     "student": {
-      "prompt": "Create a story by choosing a city street, bus stop, or office place, an old friend, new colleague, or lost tourist person, and a bad weather, wrong bus, or forgotten appointment problem.",
+      "prompt": "Make up a short story. Choose a place (a city street, a bus stop or an office), a person (an old friend, a new colleague or a lost tourist) and a problem (bad weather, the wrong bus or a forgotten appointment), then tell your teacher the story.",
       "constraint": "Student tells the story in order and uses all 3 chosen elements."
     }
   },
@@ -2613,7 +2613,7 @@
       "constraint": "Your recommendation must address both time and money."
     },
     "student": {
-      "prompt": "Recommend one contractor and explain your reasoning to a neighbor choosing between a cheaper option with a longer wait and a pricier one available now.",
+      "prompt": "Recommend one contractor and explain your reasoning to a neighbour choosing between a cheaper option with a longer wait and a pricier one available now.",
       "constraint": "Your recommendation must address both time and money."
     }
   },
@@ -4765,11 +4765,11 @@
     "level": "B2+",
     "category": "Everyday Situations",
     "teacher": {
-      "prompt": "Ask the student to imagine their neighbor's dog barks loudly most evenings, probably because it's left alone too long. Find out how they'd raise this without damaging the relationship.",
+      "prompt": "Ask the student to imagine their neighbour's dog barks loudly most evenings, probably because it's left alone too long. Find out how they'd raise this without damaging the relationship.",
       "constraint": "Explain exactly how you'd start the conversation and why that approach is less likely to cause conflict."
     },
     "student": {
-      "prompt": "Explain how you would address a neighbor whose dog barks loudly most evenings without damaging the relationship.",
+      "prompt": "Explain how you would address a neighbour whose dog barks loudly most evenings without damaging the relationship.",
       "constraint": "Explain exactly how you'd start the conversation and why that approach is less likely to cause conflict."
     }
   },
@@ -4835,11 +4835,11 @@
     "level": "B2+",
     "category": "Everyday Situations",
     "teacher": {
-      "prompt": "Explore a scenario where the student's local council has a small budget and must choose one improvement for the neighborhood park — new lighting, better play equipment, or more benches. Ask the student to decide.",
+      "prompt": "Explore a scenario where the student's local council has a small budget and must choose one improvement for the neighbourhood park — new lighting, better play equipment, or more benches. Ask the student to decide.",
       "constraint": "Prioritise the three options and justify your ranking."
     },
     "student": {
-      "prompt": "Choose between new lighting, better play equipment, or more benches for a neighborhood park improvement on a small council budget.",
+      "prompt": "Choose between new lighting, better play equipment, or more benches for a neighbourhood park improvement on a small council budget.",
       "constraint": "Prioritise the three options and justify your ranking."
     }
   },
@@ -4906,11 +4906,11 @@
     "category": "Everyday Situations",
     "teacher": {
       "prompt": "Discuss a scenario where a friend of the student's is consistently 20-30 minutes late whenever they meet, and it's starting to bother the student. Find out how they'd keep the friendship strong.",
-      "constraint": "Explain how you'd raise it in a way that addresses the behavior without sounding like an accusation."
+      "constraint": "Explain how you'd raise it in a way that addresses the behaviour without sounding like an accusation."
     },
     "student": {
       "prompt": "Explain how you would handle a friend who is consistently 20-30 minutes late while keeping the friendship strong.",
-      "constraint": "Explain how you'd raise it in a way that addresses the behavior without sounding like an accusation."
+      "constraint": "Explain how you'd raise it in a way that addresses the behaviour without sounding like an accusation."
     }
   },
   {
@@ -4961,11 +4961,11 @@
     "level": "B2+",
     "category": "Everyday Situations",
     "teacher": {
-      "prompt": "Explore a scenario where, at a town meeting, some residents want a strict quiet hours rule after 9pm, while others feel it's excessive for a lively neighborhood. Ask the student for their view.",
+      "prompt": "Explore a scenario where, at a town meeting, some residents want a strict quiet hours rule after 9pm, while others feel it's excessive for a lively neighbourhood. Ask the student for their view.",
       "constraint": "Explain what would make the rule fair to both groups."
     },
     "student": {
-      "prompt": "Share your view on whether a town meeting should implement strict quiet hours after 9pm or keep the neighborhood lively.",
+      "prompt": "Share your view on whether a town meeting should implement strict quiet hours after 9pm or keep the neighbourhood lively.",
       "constraint": "Explain what would make the rule fair to both groups."
     }
   },
@@ -5101,11 +5101,11 @@
     "level": "B2+",
     "category": "Everyday Situations",
     "teacher": {
-      "prompt": "Explore a scenario where package theft has increased in the student's neighborhood recently, and neighbors are discussing possible solutions, from cameras to a shared delivery locker.",
+      "prompt": "Explore a scenario where package theft has increased in the student's neighbourhood recently, and neighbours are discussing possible solutions, from cameras to a shared delivery locker.",
       "constraint": "Consider the advantages and disadvantages of at least two approaches before recommending one."
     },
     "student": {
-      "prompt": "Discuss possible neighborhood solutions for an increase in package theft, ranging from cameras to a shared delivery locker.",
+      "prompt": "Discuss possible neighbourhood solutions for an increase in package theft, ranging from cameras to a shared delivery locker.",
       "constraint": "Consider the advantages and disadvantages of at least two approaches before recommending one."
     }
   },
@@ -7258,11 +7258,11 @@
     "category": "Guided Stories",
     "teacher": {
       "prompt": "Ask the student to tell a story about a time they stood up for someone even though it cost them something.",
-      "constraint": "Make the listener sympathise with someone who first seemed unlikeable."
+      "constraint": "Make the listener understand why it was worth the cost."
     },
     "student": {
       "prompt": "Tell a story about a time you stood up for someone even though it cost you something.",
-      "constraint": "Make the listener sympathise with someone who first seemed unlikeable."
+      "constraint": "Make the listener understand why it was worth the cost."
     }
   },
   {
