@@ -292,7 +292,7 @@ html[data-view="compact"] footer { display: none; }
   html:not([data-view="compact"]) .waffle-select { flex: 0 0 auto; }
   html:not([data-view="compact"]) .waffle-trigger { display: none; }
   html:not([data-view="compact"]) .waffle-list, html:not([data-view="compact"]) .waffle-list[hidden] {
-    display: block !important; position: static; box-shadow: none; background: transparent; padding: 0; max-height: none; overflow: visible;
+    display: block !important; position: static; width: auto; box-shadow: none; background: transparent; padding: 0; max-height: none; overflow: visible;
   }
   html:not([data-view="compact"]) .waffle-group { margin: 14px 6px 4px; }
   html:not([data-view="compact"]) .waffle-group:first-child { margin-top: 0; }
