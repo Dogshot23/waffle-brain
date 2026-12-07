@@ -1,1669 +1,423 @@
 /* ============================================================
-   WaffleBrain — Unified Stylesheet
-   Covers: index.html (Teacher) + student.html (Student)
-   Sections:
-     1. Reset
-     2. Tokens (:root)
-     3. Shared layout
-     4. Shared components (badge, buttons, footer)
-     5. Teacher-only
-     6. Student-only
-     7. Utilities & overrides
+   WaffleBrain 2.0 — "Studio" stylesheet
+   Covers index.html (Teacher) and student.html (Student).
+   Themes: dark navy (default) and warm cream, switched with
+   html[data-theme]; one set of rules, only the variables change.
+   Layouts (CSS only, no layout JavaScript):
+     • desktop  — min-width 1000px and not compact: sidebar + workspace
+     • compact  — narrower windows, or html[data-view="compact"]:
+                  one centred column (the live-lesson / pop-out view)
+   Sections: 1 Tokens  2 Base  3 Compact / mobile layout  4 Components
+             5 Desktop layout  6 Paywall  7 Utilities
    ============================================================ */
 
-
-/* ── 1. Reset ─────────────────────────────────────────────── */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-/* Buttons across both pages: avoid the ~300ms tap delay and
-   accidental double-tap zoom on mobile, without altering any
-   other styling. */
-button {
-  touch-action: manipulation;
-}
-
-
-/* ── 2. Tokens ────────────────────────────────────────────── */
-
+/* ── 1. Tokens ───────────────────────────────────────────── */
 :root {
-  /* Surface */
-  --bg:           #F7F6F3;
-  --surface:      #FFFFFF;
-  --border:       #E4E2DC;
-  --border-light: #EDECE8;
-
-  /* Text */
-  --text-primary:   #1C1C1E;
-  --text-secondary: #5C5C6E;
-  --text-tertiary:  #9898A6;
-
-  /* Badge (default; overridden per mode below) */
-  --badge-bg:   #EEF2FF;
-  --badge-text: #3B5BDB;
-
-  /* Teacher — constraint block */
-  --constraint-bg:     #FFFBF0;
-  --constraint-border: #FDE89A;
-  --constraint-label:  #B45309;
-  --constraint-text:   #44360A;
-
-  /* Teacher buttons (blue) */
-  --teacher-btn-bg:        #3B5BDB;
-  --teacher-btn-bg-hover:  #3451C7;
-  --teacher-btn-bg-active: #2F47B3;
-  --teacher-flash-ring:    rgba(59, 91, 219, 0.18);
-
-  /* Student — Waffle Starters box */
-  --starters-bg:     #FFF6EC;
-  --starters-border: #FBDFC0;
-  --starters-label:  #B45309;
-
-  /* Active button (set per page via body class — see section 5 & 6) */
-  --btn-bg:        var(--teacher-btn-bg);
-  --btn-bg-hover:  var(--teacher-btn-bg-hover);
-  --btn-bg-active: var(--teacher-btn-bg-active);
-  --btn-text:      #FFFFFF;
-  --flash-ring:    var(--teacher-flash-ring);
+  --navy: #0E2347;  --navy-2: #1A3260;  --cream: #FFF6DD;
+  --gold: #F5B531;  --gold-d: #B4811A;  --coral-d: #B3301E;
+  /* Collection accent: deep (on cream) and bright (on navy). Set per Collection below. */
+  --ac: #8F5200;    --br: #F5B531;
 }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0E2347;  --ink: #FFF6DD;  --muted: #B9C6E4;
+  --line: rgba(255, 246, 221, 0.40);
+  --chip: rgba(255, 246, 221, 0.10);  --chip-h: rgba(255, 246, 221, 0.20);
+  --chip-on: var(--br);  --chip-on-ink: #0E2347;
+  --seg-on: #FFF6DD;     --seg-on-ink: #0E2347;
+  --board: #FFF6DD;      --board-ink: #0E2347;
+  --ticket: #FFF6DD;     --tk-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.6);  --tk-border: transparent;
+  --select-bg: #FFF6DD;  --select-ink: #0E2347;
+  --grid: rgba(255, 246, 221, 0.042);
+  --focus: #F5B531;
+  --logo-compact: url("images/logo-clean-light.png");
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #F6EDD6;  --ink: #0E2347;  --muted: #55607F;
+  --line: rgba(14, 35, 71, 0.35);
+  --chip: rgba(14, 35, 71, 0.07);  --chip-h: rgba(14, 35, 71, 0.14);
+  --chip-on: var(--ac);  --chip-on-ink: #FFFFFF;
+  --seg-on: #0E2347;     --seg-on-ink: #FFF6DD;
+  --board: #ECDFBD;      --board-ink: #0E2347;
+  --ticket: #FFFDF4;     --tk-shadow: 0 10px 22px -14px rgba(14, 35, 71, 0.45);  --tk-border: #E2D5B0;
+  --select-bg: #FFFDF4;  --select-ink: #0E2347;
+  --grid: rgba(14, 35, 71, 0.035);
+  --focus: #0E2347;
+  --logo-compact: url("images/logo-clean.png");
+}
+/* Collection colours: one earthy family, tuned to sit with navy, cream, gold and coral.
+   All "deep" values are at least 4.99:1 on cream; all "bright" values at least 7:1 on navy. */
+body[data-collection="business"]          { --ac: #2F4A73; --br: #9DB8E6; }
+body[data-collection="kids"]              { --ac: #B3301E; --br: #FF9283; }
+body[data-collection="travel"]            { --ac: #0B6B66; --br: #62D3C6; }
+body[data-collection="debate"]            { --ac: #9A2F66; --br: #EE93BF; }
+body[data-collection="conversation-club"] { --ac: #7A4A22; --br: #E0A86C; }
+body[data-collection="medical"]           { --ac: #1B6B4A; --br: #76D6A6; }
+body[data-collection="ielts"]             { --ac: #A3243F; --br: #FF93A6; }
+body[data-collection="cambridge"]         { --ac: #5B3FA8; --br: #BDAAF5; }
+body[data-collection="hospitality"]       { --ac: #B34A0C; --br: #FFAA68; }
 
-/* Active button + accent tokens, resolved on <body> so that a Collection
-   (body[data-collection="…"], set by app.js / student.js) only has to set
-   its --teacher-* colours below. The Student page uses these same colours:
-   a Collection has ONE accent, shared by both pages. */
+/* ── 2. Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  --btn-bg:        var(--teacher-btn-bg);
-  --btn-bg-hover:  var(--teacher-btn-bg-hover);
-  --btn-bg-active: var(--teacher-btn-bg-active);
-  --flash-ring:    var(--teacher-flash-ring);
-  /* Collection accent for badges, highlights and hovers: a light tint of
-     the button colour, with text in its darkest shade (at least 4.5:1). */
-  --accent-tint:   color-mix(in srgb, var(--btn-bg) 12%, #FFFFFF);
-  --accent-border: color-mix(in srgb, var(--btn-bg) 28%, #FFFFFF);
-  --accent-text:   var(--btn-bg-active);
-  /* Category badge for categories without their own colours below */
-  --badge-bg:      var(--accent-tint);
-  --badge-text:    var(--accent-text);
-}
-
-/* Business English (body[data-collection="business"], set by app.js /
-   student.js): same WaffleBrain, quieter tone. A slightly cooler page
-   with a barely-visible graph-paper grid behind the card, and a deeper,
-   more muted version of the accent (navy-slate). Everything else is
-   inherited unchanged. */
-body[data-collection="business"] {
-  --bg: #F4F5F6;
-  --teacher-btn-bg:        #34507E;
-  --teacher-btn-bg-hover:  #2D466F;
-  --teacher-btn-bg-active: #263B5F;
-  --teacher-flash-ring:    rgba(52, 80, 126, 0.18);
-  background-image:
-    linear-gradient(rgba(52, 80, 126, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 80, 126, 0.03) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Kids (body[data-collection="kids"]): same WaffleBrain, a little
-   brighter and friendlier. A soft, slightly cooler page with a faint
-   repeating pattern of line doodles, one per Kids category (controller,
-   chip, magnifying glass, paw print, flask, speech bubble), and a brighter
-   version of each page's accent (bright indigo for Teacher, coral-orange
-   for Student; white-text contrast no lower than the default buttons).
-   Everything else is inherited unchanged. */
-body[data-collection="kids"] {
-  --bg: #F6F7FC;
-  --teacher-btn-bg:        #4263EB;
-  --teacher-btn-bg-hover:  #3A58D6;
-  --teacher-btn-bg-active: #3752C9;
-  --teacher-flash-ring:    rgba(66, 99, 235, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%234C5FD5' stroke-opacity='0.08' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(18 20) rotate(-10)'%3E%3Crect x='0' y='3' width='24' height='13' rx='6.5'/%3E%3Cpath d='M6 7.5v5M3.5 10h5'/%3E%3Ccircle cx='16' cy='8.5' r='1'/%3E%3Ccircle cx='19' cy='11.5' r='1'/%3E%3C/g%3E%3Cg transform='translate(118 16) rotate(12)'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5l6 6'/%3E%3C/g%3E%3Cg transform='translate(64 74) rotate(-6)'%3E%3Cpath d='M5 1h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-8l-5 4v-4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z'/%3E%3Cpath d='M7 7.5h10M7 10.5h6'/%3E%3C/g%3E%3Cg transform='translate(146 84) rotate(8)'%3E%3Cpath d='M8 1v7L2 19a2 2 0 0 0 1.8 3h14.4A2 2 0 0 0 20 19L14 8V1M6 1h10'/%3E%3Cpath d='M5 15h12'/%3E%3C/g%3E%3Cg transform='translate(22 128) rotate(14)'%3E%3Cellipse cx='11' cy='15' rx='5.5' ry='4.5'/%3E%3Ccircle cx='4' cy='8' r='2'/%3E%3Ccircle cx='9' cy='3.5' r='2'/%3E%3Ccircle cx='15' cy='3.5' r='2'/%3E%3Ccircle cx='20' cy='8' r='2'/%3E%3C/g%3E%3Cg transform='translate(104 132) rotate(-8)'%3E%3Crect x='4' y='4' width='14' height='14' rx='2.5'/%3E%3Cpath d='M8.5 4V1M13.5 4V1M8.5 21v-3M13.5 21v-3M4 8.5H1M4 13.5H1M21 8.5h-3M21 13.5h-3'/%3E%3C/g%3E%3Cpath d='M88 44v6M85 47h6'/%3E%3Cpath d='M168 40v5M165.5 42.5h5'/%3E%3Cpath d='M60 160v5M57.5 162.5h5'/%3E%3Ccircle cx='160' cy='162' r='1.5'/%3E%3Ccircle cx='44' cy='58' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* The six Collections below follow the same pattern as Business and Kids:
-   a faintly tinted page, a subtle pattern behind the card, and a Teacher /
-   Student accent pair (white-text contrast at least 5.3:1). Everything else
-   is inherited unchanged. */
-/* IELTS: exam-hall crimson, on a fine dot grid. */
-body[data-collection="ielts"] {
-  --bg: #FAF6F7;
-  --teacher-btn-bg:        #C2253D;
-  --teacher-btn-bg-hover:  #AF2137;
-  --teacher-btn-bg-active: #971D30;
-  --teacher-flash-ring:    rgba(194, 37, 61, 0.18);
-  background-image: radial-gradient(rgba(194, 37, 61, 0.10) 1px, transparent 1.4px);
-  background-size: 16px 16px;
-}
-
-/* Cambridge: collegiate violet, on faint diagonal ruling. */
-body[data-collection="cambridge"] {
-  --bg: #F7F6FC;
-  --teacher-btn-bg:        #6741D9;
-  --teacher-btn-bg-hover:  #5D3BC3;
-  --teacher-btn-bg-active: #5033A9;
-  --teacher-flash-ring:    rgba(103, 65, 217, 0.18);
-  background-image: repeating-linear-gradient(135deg, rgba(103, 65, 217, 0.045) 0 1px, transparent 1px 14px);
-}
-
-/* Travel: ocean teal, with dashed flight paths and small planes. */
-body[data-collection="travel"] {
-  --bg: #F3F8F9;
-  --teacher-btn-bg:        #0B7285;
-  --teacher-btn-bg-hover:  #0A6778;
-  --teacher-btn-bg-active: #095968;
-  --teacher-flash-ring:    rgba(11, 114, 133, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'%3E %3Cg fill='none' stroke='%230B7285' stroke-opacity='0.10' stroke-width='1.4' stroke-linecap='round'%3E %3Cpath d='M-10 120 C 40 60, 90 150, 140 70 S 200 30, 220 40' stroke-dasharray='4 6'/%3E%3C/g%3E %3Cg fill='%230B7285' fill-opacity='0.11'%3E %3Cpath transform='translate(150 58) rotate(-35)' d='M0 5 L7 4 L11 -2 L13 -2 L11 4 L17 4 L19 1 L20 1 L19 5 L20 9 L19 9 L17 6 L11 6 L13 12 L11 12 L7 6 L0 5 Z'/%3E %3Cpath transform='translate(30 22) rotate(15)' d='M0 5 L7 4 L11 -2 L13 -2 L11 4 L17 4 L19 1 L20 1 L19 5 L20 9 L19 9 L17 6 L11 6 L13 12 L11 12 L7 6 L0 5 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 200px 160px;
-}
-
-/* Debate: berry, with pairs of facing speech bubbles. */
-body[data-collection="debate"] {
-  --bg: #FBF6F9;
-  --teacher-btn-bg:        #B0266B;
-  --teacher-btn-bg-hover:  #9E2260;
-  --teacher-btn-bg-active: #891E53;
-  --teacher-flash-ring:    rgba(176, 38, 107, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E %3Cg fill='none' stroke='%23B0266B' stroke-opacity='0.07' stroke-width='1.4' stroke-linejoin='round'%3E %3Cpath d='M14 14h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-14l-6 5v-5h-2a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z'/%3E %3Cpath d='M48 26h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5H48a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z'/%3E %3Cpath d='M74 74h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H82l-6 5v-5h-2a4 4 0 0 1-4-4V78a4 4 0 0 1 4-4z'/%3E %3Cpath d='M18 80h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5H18a4 4 0 0 1-4-4V84a4 4 0 0 1 4-4z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
-}
-
-/* Medical: clinical green, with small plus signs. */
-body[data-collection="medical"] {
-  --bg: #F4F9F7;
-  --teacher-btn-bg:        #0F7A55;
-  --teacher-btn-bg-hover:  #0E6E4D;
-  --teacher-btn-bg-active: #0C5F42;
-  --teacher-flash-ring:    rgba(15, 122, 85, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E %3Cg fill='%230F7A55' fill-opacity='0.05'%3E%3Cpath d='M15 10h2v5h5v2h-5v5h-2v-5h-5v-2h5z'/%3E %3Cpath d='M47 42h2v5h5v2h-5v5h-2v-5h-5v-2h5z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 64px 64px;
-}
-
-/* Conversation Club: warm coffee brown, with scattered coffee rings. */
-body[data-collection="conversation-club"] {
-  --bg: #FAF7F2;
-  --teacher-btn-bg:        #8B5A2B;
-  --teacher-btn-bg-hover:  #7D5127;
-  --teacher-btn-bg-active: #6C4622;
-  --teacher-flash-ring:    rgba(139, 90, 43, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E %3Cg fill='none' stroke='%238B5A2B' stroke-opacity='0.09' stroke-width='1.6'%3E %3Ccircle cx='34' cy='36' r='17'/%3E%3Ccircle cx='36' cy='38' r='14' stroke-width='0.8'/%3E %3Ccircle cx='110' cy='104' r='19'/%3E%3Ccircle cx='108' cy='102' r='16' stroke-width='0.8'/%3E %3Cpath d='M98 26a8 8 0 1 1 10 12' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 150px 150px;
-}
-
-/* Hospitality: terracotta orange (white-text contrast 5.18:1), with small service bells. */
-body[data-collection="hospitality"] {
-  --bg: #FDF7F3;
-  --teacher-btn-bg:        #C2410C;
-  --teacher-btn-bg-hover:  #AE3A0A;
-  --teacher-btn-bg-active: #9A3409;
-  --teacher-flash-ring:    rgba(194, 65, 12, 0.18);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E %3Cg fill='none' stroke='%23C2410C' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M12 30a10 10 0 0 1 20 0v3H12z'/%3E%3Cpath d='M9 36h26'/%3E%3Cpath d='M22 17v-3M20 14h4'/%3E %3Cpath d='M60 78a10 10 0 0 1 20 0v3H60z'/%3E%3Cpath d='M57 84h26'/%3E%3Cpath d='M70 65v-3M68 62h4'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
-}
-
-
-
-/* ── 3. Shared layout ─────────────────────────────────────── */
-
-html {
-  height: 100%;
-  height: 100dvh;
-}
-
-body {
-  background: var(--bg);
-  /* General English: a very faint diagonal waffle grid. Each Collection
-     above sets its own background-image, which takes precedence. */
-  background-image:
-    repeating-linear-gradient(45deg, rgba(59, 91, 219, 0.035) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(-45deg, rgba(59, 91, 219, 0.035) 0 1px, transparent 1px 22px);
-  color: var(--text-primary);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  height: 100%;
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  background-color: var(--page);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+select { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+[hidden] { display: none !important; }
+.visually-hidden, .control-label, .waffle-eyebrow {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
+/* ── 3. Compact / mobile layout (the base) ───────────────────
+   One column. The sidebar and the header are flattened (display: contents)
+   so their pieces can be ordered: logo · version · tools / Collection /
+   Activity / Level / ticket / buttons / footer. */
 #app {
-  width: 100%;
-  max-width: 380px;
-  height: 100%;
-  max-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: 16px 16px 20px;
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center;
+  gap: 10px; width: 100%; max-width: 620px; margin: 0 auto; padding: 10px 12px 14px;
+  min-height: 100vh; min-height: 100dvh;
 }
+html[data-view="compact"] #app { max-width: 460px; }
+.board, .work, header, .selector-bar, .student-selectors, .student-row { display: contents; }
+:where(#app > *, .work > *, .board > *) { order: 5; }   /* zero specificity: the ordered rules below win */
 
-/* Header */
+.logo-link { order: 1; display: flex; flex: 0 0 auto; }
+.logo-img { display: block; width: 62px; height: 52px; background: var(--logo-compact) center / contain no-repeat; }
+.version-nav { order: 2; margin-left: auto; }
+.tools { order: 3; display: flex; gap: 6px; align-items: center; }
+.board-tag, .board-foot, .intro { display: none; }
+.waffle-select { order: 4; flex: 1 1 54%; position: relative; min-width: 0; }
+#category-select, #topic-select { order: 4; flex: 1 1 38%; min-width: 0; }
+.control-label, .waffle-select-label { display: none; }
+#level-seg { order: 5; flex: 1 1 100%; }
+#prompt-card { order: 6; flex: 1 1 100%; }
+.btn-wrap { order: 7; flex: 1 1 100%; }
+footer { order: 8; flex: 1 1 100%; }
+.student-mixed-note { order: 5; flex: 1 1 100%; }
+.chip-wrap { display: none; }
+.selector-note { order: 5; flex: 1 1 100%; }
+#waffle-live { order: 9; }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding: 0 2px;
-  flex-shrink: 0;
-}
+/* ── 4. Components ───────────────────────────────────────── */
+/* Version switch (Teacher | Student) */
+.version-nav { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.version-link { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
+.version-link.active { background: var(--seg-on); color: var(--seg-on-ink); }
+.version-link.inactive:hover { background: var(--chip-h); }
 
-.logo-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+/* Header tools */
+.pop-btn, .ghost-btn { display: none; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.pop-btn { border: 2px solid var(--gold); color: var(--ink); }
+html[data-theme="light"] .pop-btn { border-color: var(--navy); }
+.pop-btn:hover { background: color-mix(in srgb, var(--gold) 16%, transparent); }
+html[data-theme="light"] .pop-btn:hover { background: rgba(14, 35, 71, 0.07); }
+.ghost-btn { border: 1.5px solid var(--line); font-weight: 600; font-size: 13.5px; }
+.ghost-btn:hover { border-color: var(--ink); }
+html[data-view="compact"] .ghost-btn { display: inline-flex; min-height: 38px; padding: 0 12px; font-size: 13px; }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--ink); }
+.theme-btn:hover { border-color: var(--ink); }
+html[data-theme="light"] .theme-btn svg circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
 
-.logo-img {
-  display: block;
-  height: 44px;
-  width: auto;
-  object-fit: contain;
-  object-position: left center;
-}
-
-.logo-subtitle {
-  font-size: 10px;
-  font-weight: 400;
-  color: var(--text-tertiary);
-  letter-spacing: 0.01em;
-  line-height: 1;
-  padding-left: 1px;
-}
-
-/* Version nav */
-
-.version-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.version-link {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  padding: 4px 9px;
-  border-radius: 6px;
-  transition: background 0.1s ease, color 0.1s ease;
-}
-
-.version-link.active {
-  background: var(--btn-bg);
-  color: #fff;
-}
-
-.version-link.inactive {
-  color: var(--text-tertiary);
-  background: transparent;
-  border: 1px solid var(--border);
-}
-
-.version-link.inactive:hover {
-  color: var(--text-secondary);
-  border-color: var(--text-tertiary);
-  background: var(--bg);
-}
-
-/* Prompt card */
-
-#prompt-card {
-  flex: 1;
-  min-height: 0;
-  background: var(--surface);
-  /* Thin accent line along the top edge (inset: the card's size is unchanged) */
-  box-shadow: inset 0 3px 0 var(--btn-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 18px 20px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* Flash ring */
-
-#prompt-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  box-shadow: 0 0 0 0 var(--flash-ring);
-  transition: box-shadow 0s;
-  pointer-events: none;
-}
-
-#prompt-card.flash::before {
-  box-shadow: 0 0 0 4px var(--flash-ring);
-}
-
-
-/* ── 4. Shared components ─────────────────────────────────── */
-
-/* Mode badge */
-
-.mode-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 9px 3px 7px;
-  border-radius: 100px;
-  align-self: flex-start;
-  white-space: nowrap;
-}
-
-.mode-badge::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.7;
-  flex-shrink: 0;
-}
-
-/* Per-category badge colours — shared across both pages.
-   Keys match the category/group names used in prompts.json exactly. */
-#prompt-card[data-mode="Everyday Situations"] .mode-badge { --badge-bg: #EEF2FF; --badge-text: #3B5BDB; }
-#prompt-card[data-mode="Describe"]            .mode-badge { --badge-bg: #E8F8F5; --badge-text: #0E7490; }
-#prompt-card[data-mode="Explain and Show"]    .mode-badge { --badge-bg: #FFF3BF; --badge-text: #845E00; }
-#prompt-card[data-mode="Simple Roleplay"]     .mode-badge { --badge-bg: #FFF0F6; --badge-text: #C2255C; }
-#prompt-card[data-mode="Choose and Create"]   .mode-badge { --badge-bg: #F3F0FF; --badge-text: #6741D9; }
-#prompt-card[data-mode="Guided Stories"]      .mode-badge { --badge-bg: #E8F5E9; --badge-text: #2E7D32; }
-
-/* Prompt text */
-
-#prompt-text {
-  font-family: 'Lora', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
-
-/* Button row */
-
-.btn-wrap {
-  margin-top: 10px;
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-  flex-shrink: 0;
-}
-
-#back-btn {
-  flex-shrink: 0;
-  padding: 15px 14px;
-  background: var(--surface);
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease, transform 0.07s ease;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#back-btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-#back-btn:hover:not(:disabled) {
-  background: var(--bg);
-  border-color: var(--text-tertiary);
-  color: var(--text-primary);
-}
-
-#back-btn:active:not(:disabled) { transform: translateY(1px); }
-
-#back-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-#back-btn:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 3px;
-}
-
-#next-btn {
-  flex: 1;
-  min-width: 0;
-  padding: 15px 16px;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  border: none;
-  border-radius: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition: background 0.1s ease, transform 0.07s ease, box-shadow 0.1s ease;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  overflow: hidden;
-  white-space: nowrap;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08);
-}
-
-#next-btn svg {
-  width: 15px;
-  height: 15px;
-  opacity: 0.85;
-  transition: transform 0.15s ease;
-  flex-shrink: 0;
-}
-
-#next-btn:hover { background: var(--btn-bg-hover); }
-#next-btn:hover svg { transform: translateX(2px); }
-
-#next-btn:active {
-  background: var(--btn-bg-active);
-  transform: translateY(1px);
-}
-
-#next-btn:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 3px;
-}
-
-/* Footer */
-
-footer {
-  margin-top: 12px;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--text-tertiary);
-  text-align: center;
-  letter-spacing: 0.01em;
-  flex-shrink: 0;
-}
-
-footer kbd {
-  display: inline-block;
-  background: var(--border);
-  color: var(--text-secondary);
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 600;
-  border: 1px solid #D4D2CC;
-}
-
-
-/* ── 5. Teacher-only ──────────────────────────────────────── */
-
-/* Collection menu (legacy ids/classes: "waffle-select" = Collection menu).
-   Teacher page only — student.html has none of these elements.
-   A compact serif button (emoji + name, underlined, small "Collection"
-   label above) that opens a list grouped by COLLECTION_GROUPS: a popover
-   on wider screens, a bottom sheet on phones. */
-.waffle-select {
-  --premium-ink: #A8452E;
-  --emoji-tint:  #EFE6D4;
-  position: relative;
-  margin-bottom: 8px;
-  padding: 0 2px;
-  flex-shrink: 0;
-}
-
-.waffle-select-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 14px;
-  margin-bottom: 2px;
-}
-
-.waffle-eyebrow {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--text-secondary);
-}
-
-/* PREMIUM tag beside the label while a premium Collection is selected */
-.waffle-premium-tag,
-.waffle-option-premium {
-  flex-shrink: 0;
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--premium-ink);
-  border: 1px solid rgba(168, 69, 46, 0.35);
-  border-radius: 99px;
-  padding: 2px 6px 2px 7px;
-}
-
-.waffle-premium-tag[hidden] { display: none; }
-
+/* Collection menu (compact: a button that opens a list; desktop: the sidebar list) */
 .waffle-trigger {
-  position: relative;
-  width: 100%;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  /* bottom padding = the old 1.5px underline, so the content stays put */
-  padding: 0 2px 1.5px 1px;
-  background: transparent;
-  color: var(--text-primary);
-  border: 0;
-  border-radius: 0;
-  font-family: 'Fraunces', 'Lora', Georgia, serif;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 12px;
+  background: var(--select-bg); color: var(--select-ink); border-radius: 4px; font-weight: 700; font-size: 15px; text-align: left;
 }
-
-/* Accent underline: the current Collection's colour (follows body[data-collection]) */
-.waffle-trigger::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.5px;
-  border-radius: 99px;
-  background: var(--btn-bg);
-}
-
-.waffle-trigger:hover::after { background: var(--btn-bg-hover); }
-
-.waffle-trigger:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 2px;
-}
-
-.waffle-trigger-icon {
-  font-size: 22px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.waffle-trigger-label {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.waffle-trigger-chevron {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--btn-bg);
-}
-
-.waffle-trigger-chevron svg {
-  width: 10px;
-  height: 6px;
-}
-
+html[data-theme="light"] .waffle-trigger { border: 1.5px solid var(--line); }
+.waffle-trigger-icon { font-size: 16px; flex: none; }
+.waffle-trigger-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.waffle-premium-tag, .waffle-option-premium { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; background: var(--navy); color: var(--cream); padding: 1px 5px; border-radius: 2px; }
+.waffle-trigger-chevron svg { width: 12px; height: 8px; display: block; }
 .waffle-list {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 2px;
-  right: 2px;
-  z-index: 20;
-  max-height: min(560px, calc(100dvh - 150px));
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--text-primary);
-  box-shadow: 6px 6px 0 rgba(38, 35, 43, 0.08);
-  padding: 2px 0 6px;
-  list-style: none;
+  list-style: none; position: absolute; z-index: 30; left: 0; width: max(100%, min(290px, calc(100vw - 24px))); top: calc(100% + 6px);
+  background: var(--board); color: var(--board-ink); border-radius: 4px; padding: 4px 8px 8px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); max-height: min(72vh, 560px); max-height: min(72dvh, 560px); overflow-y: auto;
 }
+.waffle-group { font-size: 10.5px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: #4A557A; margin: 10px 6px 3px; list-style: none; }
+.waffle-group small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: #4A557A; margin-top: 1px; }
+.waffle-option { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px; border-radius: 4px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.waffle-option:hover { background: rgba(14, 35, 71, 0.09); }
+.waffle-option[aria-selected="true"] { background: var(--ac); color: #fff; }
+.waffle-option[aria-selected="true"] .waffle-option-premium { background: #fff; color: var(--ac); }
+.waffle-option[aria-selected="true"] .waffle-option-count, .waffle-option[aria-selected="true"] .waffle-option-tag { color: #fff; }
+.waffle-option-icon { width: 20px; text-align: center; font-size: 15px; }
+.waffle-option-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.waffle-option-tag { font-size: 10px; font-weight: 700; color: #4A557A; text-transform: uppercase; letter-spacing: .06em; }
+.waffle-option-count { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12.5px; color: #4A557A; min-width: 26px; text-align: right; }
+.waffle-option:focus-visible { outline: 3px solid var(--navy); outline-offset: -2px; }
 
-/* Group headings: EVERYDAY / PROFESSIONAL & EXAM PREP */
-.waffle-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px 4px;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-primary);
+/* Native selects used in compact view (Activity / Topic) */
+.compact-select {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 44px; padding: 0 34px 0 12px; border-radius: 4px; border: 0;
+  background: var(--select-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230E2347' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--select-ink); font-weight: 700; font-size: 15px; text-overflow: ellipsis;
 }
+html[data-theme="light"] .compact-select { border: 1.5px solid var(--line); }
 
-.waffle-group::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
+/* Level segmented control */
+.level-seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--line); border-radius: 4px; overflow: hidden; position: relative; }
+.seg-opt { position: relative; display: block; cursor: pointer; border-right: 1.5px solid var(--line); }
+.seg-opt:last-child { border-right: 0; }
+.seg-input, .chip-input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg-text { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 3px 8px; line-height: 1.12; text-align: center; pointer-events: none; }
+.seg-main { font-weight: 800; font-size: 14.5px; }
+.seg-sub { font-size: 10.5px; font-weight: 500; opacity: .78; }
+.seg-input:checked + .seg-text { background: var(--seg-on); color: var(--seg-on-ink); }
+.seg-input:focus-visible + .seg-text { outline: 3px solid var(--focus); outline-offset: -3px; }
 
-.waffle-option {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-height: 48px;
-  padding: 0 14px;
-  color: var(--text-primary);
-  cursor: pointer;
-  user-select: none;
-}
-
-.waffle-option:hover:not(.locked) { background: var(--bg); }
-
-/* Keyboard focus inside the Collection list (arrow keys) */
-.waffle-option:focus { outline: none; }
-.waffle-option:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: -2px;
-}
-
-.waffle-option[aria-selected="true"] {
-  background: var(--accent-tint);
-  box-shadow: inset 3px 0 0 var(--btn-bg);
-}
-
-.waffle-option-icon {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 8px;
-  background: var(--emoji-tint);
-  font-size: 18px;
-  line-height: 1;
-}
-
-.waffle-option[aria-selected="true"] .waffle-option-icon {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-.waffle-option-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: 'Fraunces', 'Lora', Georgia, serif;
-  font-size: 16.5px;
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.waffle-option[aria-selected="true"] .waffle-option-label::after {
-  content: ' \2713';
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--btn-bg);
-}
-
-/* Waffle count: quiet, right-aligned */
-.waffle-option-count {
-  margin-left: auto;
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-tertiary);
-}
-
-.waffle-option-tag {
-  flex-shrink: 0;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  background: var(--border-light);
-  padding: 2px 5px;
-}
-
-.waffle-option.locked {
-  color: var(--text-tertiary);
-  opacity: 0.62;
-  cursor: not-allowed;
-}
-
-/* Phones: the list becomes a bottom sheet over a dimmed page. */
-@media (max-width: 480px) {
-  .waffle-select.is-open::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 19;
-    background: rgba(38, 35, 43, 0.4);
-  }
-
-  .waffle-list {
-    position: fixed;
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-height: 88dvh;
-    border-width: 1px 0 0;
-    border-radius: 14px 14px 0 0;
-    box-shadow: none;
-    padding-bottom: max(14px, env(safe-area-inset-bottom));
-  }
-
-  .waffle-list::before {
-    content: '';
-    display: block;
-    width: 38px;
-    height: 4px;
-    margin: 8px auto 2px;
-    border-radius: 9px;
-    background: var(--border);
-  }
-
-  .waffle-group,
-  .waffle-option {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-}
-
-/* ── Paywall (premium Collections; <dialog id="paywall">) ── */
-.paywall {
-  margin: auto;
-  width: min(340px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-  padding: 22px 20px 16px;
-  border: none;
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--text-primary);
-  box-shadow: inset 0 3px 0 var(--btn-bg), 0 12px 40px rgba(0, 0, 0, 0.22);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  text-align: center;
-}
-
-.paywall::backdrop {
-  background: rgba(28, 28, 30, 0.55);
-}
-
-.paywall-icons {
-  font-size: 22px;
-  letter-spacing: 0.15em;
-  margin-bottom: 8px;
-}
-
-.paywall-title {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 8px;
-}
-
-.paywall-intro {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.45;
-  margin-bottom: 12px;
-}
-
-.paywall-points {
-  list-style: none;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 12px;
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
-}
-
-.paywall-points li {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--text-primary);
-}
-
-.paywall-note {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
-}
-
-.paywall-cta,
-.paywall-back {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-family: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.paywall-cta {
-  border: none;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-size: 14.5px;
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.paywall-cta:hover  { background: var(--btn-bg-hover); }
-.paywall-cta:active { background: var(--btn-bg-active); }
-.paywall-cta:disabled { opacity: 0.7; cursor: progress; }
-
-.paywall-message {
-  font-size: 12px;
-  font-weight: 600;
-  color: #B45309;
-  margin-top: 10px;
-}
-
-.paywall-message:empty { display: none; }
-
-.paywall-back {
-  margin-top: 10px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.paywall-back:hover {
-  color: var(--text-primary);
-  border-color: var(--text-tertiary);
-  background: var(--bg);
-}
-
-.paywall-support {
-  margin-top: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.paywall-support a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-.paywall-support a:hover {
-  color: var(--text-primary);
-}
-
-.paywall-cta:focus-visible,
-.paywall-back:focus-visible,
-.paywall-support a:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 2px;
-}
-
-/* Selector bar: the Level and Activity/Topic rows. A label column (wide enough
-   for the longest label, "Exam task", so nothing shifts between Collections)
-   and a control column. The two native selects inside are hidden: they stay
-   as the state holders and the controls below are views of them (app.js). */
-.selector-bar {
-  --seg-track: color-mix(in srgb, var(--text-primary) 6%, var(--bg));
-  position: relative;
-  margin-bottom: 10px;
-  padding: 0 2px;
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  column-gap: 8px;
-  row-gap: 6px;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.control-label {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--text-secondary);
-}
-
-/* Level: segmented control (native radios, so arrow keys work) */
-.level-seg {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  padding: 2px;
-  background: var(--seg-track);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.seg-opt {
-  position: relative;
-  display: block;
-}
-
-.seg-input,
-.chip-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 1;
-}
-
-.seg-text {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--text-secondary);
-  user-select: none;
-  transition: background 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
-}
-
-.seg-opt:hover .seg-text { color: var(--text-primary); }
-
-/* Active state shared by Level and the chips: the Collection's light tint,
-   its border colour, its dark text shade and a 2px accent edge below. */
-.seg-input:checked + .seg-text {
-  background: var(--accent-tint);
-  color: var(--accent-text);
-  box-shadow: 0 0 0 1px var(--accent-border), 0 2px 0 var(--btn-bg);
-}
-
-.seg-input:focus-visible + .seg-text {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 1px;
-}
-
-/* Activity / Topic: one scrolling row of chips. Fades show which side has
-   more; the scrollbar is hidden (touch, trackpad, wheel and arrow keys scroll). */
-.chip-wrap {
-  position: relative;
-  min-width: 0;
-}
-
-.chip-scroll {
-  --fade-l: 0px;
-  --fade-r: 0px;
-  position: relative;
-  display: flex;
-  gap: 6px;
-  /* room for the focus ring, cancelled out so the row stays 32px tall */
-  padding: 3px;
-  margin: -3px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  /* Eased fades: a chip cut by an edge dissolves rather than being chopped.
-     The left fade is fully clear for its first ~45%, so the stub of a
-     scrolled-off chip never shows readable letters. */
-  -webkit-mask-image: linear-gradient(90deg,
-    transparent 0, transparent calc(var(--fade-l) * 0.45),
-    rgb(0 0 0 / 0.35) calc(var(--fade-l) * 0.7), rgb(0 0 0 / 0.8) calc(var(--fade-l) * 0.88),
-    #000 var(--fade-l), #000 calc(100% - var(--fade-r)),
-    rgb(0 0 0 / 0.8) calc(100% - var(--fade-r) * 0.8), rgb(0 0 0 / 0.35) calc(100% - var(--fade-r) * 0.55),
-    transparent calc(100% - var(--fade-r) * 0.25), transparent 100%);
-  mask-image: linear-gradient(90deg,
-    transparent 0, transparent calc(var(--fade-l) * 0.45),
-    rgb(0 0 0 / 0.35) calc(var(--fade-l) * 0.7), rgb(0 0 0 / 0.8) calc(var(--fade-l) * 0.88),
-    #000 var(--fade-l), #000 calc(100% - var(--fade-r)),
-    rgb(0 0 0 / 0.8) calc(100% - var(--fade-r) * 0.8), rgb(0 0 0 / 0.35) calc(100% - var(--fade-r) * 0.55),
-    transparent calc(100% - var(--fade-r) * 0.25), transparent 100%);
-}
-
-.chip-scroll::-webkit-scrollbar { display: none; }
-
-.chip-wrap.fade-l .chip-scroll { --fade-l: 34px; }
-.chip-wrap.fade-r .chip-scroll { --fade-r: 26px; }
-
-.chip {
-  position: relative;
-  flex: 0 0 auto;
-  display: block;
-}
-
-.chip-text {
-  display: flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  color: var(--text-secondary);
-  user-select: none;
-  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
-}
-
-.chip:hover .chip-text {
-  border-color: var(--text-tertiary);
-  color: var(--text-primary);
-}
-
-.chip-input:checked + .chip-text {
-  background: var(--accent-tint);
-  border-color: var(--accent-border);
-  color: var(--accent-text);
-  box-shadow: 0 2px 0 var(--btn-bg);
-}
-
-.chip-input:focus-visible + .chip-text {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 1px;
-}
-
-/* Short-lived message under the chips (category fallback). It floats over the
-   top of the card, so nothing is pushed around. */
+/* Activity / Topic chips (desktop) */
+.chip-scroll { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
+.chip { position: relative; display: inline-block; cursor: pointer; }
+.chip-text { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; font-weight: 600; font-size: 13.5px; background: var(--chip); pointer-events: none; }
+.chip:hover .chip-text { background: var(--chip-h); }
+.chip-input:checked + .chip-text { background: var(--chip-on); color: var(--chip-on-ink); font-weight: 800; }
+.chip-input:focus-visible + .chip-text { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chip.unavailable .chip-text { opacity: .6; text-decoration: line-through; }
+.selector-bar { position: relative; }
 .selector-note {
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  top: calc(100% - 2px);
-  z-index: 6;
-  padding: 8px 11px;
-  border-radius: 6px;
-  background: var(--text-primary);
-  color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.35;
-  box-shadow: 0 6px 16px rgba(28, 28, 30, 0.22);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-3px);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-  pointer-events: none;
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 6px); z-index: 40; max-width: min(92vw, 460px);
+  padding: 9px 14px; border-radius: 6px; background: var(--cream); color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.35;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s; pointer-events: none;
 }
+.selector-note.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.student-mixed-note { font-size: 13.5px; color: var(--muted); }
 
-.selector-note.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
+/* The conversation ticket */
+#prompt-card {
+  position: relative; background: var(--ticket); color: var(--navy); border-radius: 4px; border: 1px solid var(--tk-border); box-shadow: var(--tk-shadow);
+  padding: 12px 14px 14px 38px; display: flex; flex-direction: column; gap: 9px; --perf: 23px;
+  background-image: radial-gradient(circle 7px at var(--perf) 0, var(--page) 97%, transparent 100%), radial-gradient(circle 7px at var(--perf) 100%, var(--page) 97%, transparent 100%);
 }
+#prompt-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--ac); border-radius: 4px 0 0 4px; }
+#prompt-card::after  { content: ""; position: absolute; left: 23px; top: 12px; bottom: 12px; border-left: 2px dashed rgba(14, 35, 71, 0.22); pointer-events: none; }
+.ticket-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--ac); }
+.ticket-coll:not(:empty) + .mode-badge:not(:empty)::before { content: "· "; }
+.mode-badge { background: none; padding: 0; }
+.ticket-no { margin-left: auto; color: #4A557A; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#prompt-card.flash { animation: wb-flash .26s ease-out; }
+@keyframes wb-flash { from { opacity: .45; transform: translateY(5px); } }
 
+/* Teacher prompt */
+#prompt-text { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: var(--pf, clamp(20px, 5.4vw, 24px)); line-height: 1.26; letter-spacing: -.005em; text-wrap: pretty; max-width: 31em; }
+#prompt-text p.prompt-intro { margin: 0 0 .45em; }
+#prompt-text p.prompt-intro:last-child { margin-bottom: 0; }
+#prompt-text .prompt-section { display: block; font-size: .72em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin: .75em 0 .25em; }
+#prompt-text .prompt-section:first-child { margin-top: .2em; }
+#prompt-text .prompt-list { margin: 0 0 .2em; padding-left: 1.2em; list-style: disc; }
+#prompt-text .prompt-list li { margin-bottom: .15em; line-height: 1.4; }
+.constraint-block { border-left: 3px solid var(--ac); padding: 2px 0 2px 12px; max-width: 40em; }
+.constraint-label, .goal-label, .starters-label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--coral-d); margin-bottom: 2px; }
+#constraint-text { font-size: calc(var(--sf, 1) * 14.5px); line-height: 1.4; }
+
+/* Student prompt, goal, starters: upright sans for beginner readability */
+.waffle-label { display: none; }
+#empty-section .waffle-label { display: block; font-weight: 800; font-size: 16px; }
+.waffle-section .waffle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); display: block; }
+.waffle-text { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: var(--pf, clamp(20px, 5.2vw, 23px)); line-height: 1.36; max-width: 30em; }
+.goal-text { font-size: calc(var(--sf, 1) * 15px); line-height: 1.4; max-width: 40em; }
+.starters-section { background: rgba(14, 35, 71, 0.05); border-left: 3px solid var(--ac); padding: 7px 12px 7px; width: fit-content; min-width: min(100%, 20em); max-width: 100%; }
+.starters-list { list-style: none; }
+.starters-list li { font-size: calc(var(--sf, 1) * 16px); font-weight: 600; padding: calc(var(--sf, 1) * 3px) 0; line-height: 1.3; }
+.starters-list li + li { border-top: 1px dotted rgba(14, 35, 71, 0.25); }
+.starters-list li::before { content: "\201C"; color: var(--ac); font-weight: 800; }
+.starters-list li::after  { content: "\201D"; color: var(--ac); font-weight: 800; }
+.empty-section { display: flex; flex-direction: column; gap: 10px; }
+.empty-text { font-size: 15px; line-height: 1.5; max-width: 34em; }
+.empty-action { align-self: flex-start; min-height: 40px; padding: 0 14px; border: 2px solid var(--navy); border-radius: 4px; font-weight: 700; font-size: 13.5px; background: transparent; color: var(--navy); }
+.empty-action:focus-visible { outline-color: var(--navy); }
+
+/* Buttons under the ticket: one group */
+.btn-wrap { display: grid; grid-template-columns: 48px 1fr auto; gap: 8px; margin-top: 2px; }
+#back-btn, #copy-btn { border: 1.5px solid var(--line); min-width: 48px; border-radius: 4px; min-height: 50px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#back-btn svg { width: 18px; height: 18px; }
+#back-btn:disabled { opacity: .35; cursor: default; }
+#back-btn:hover:not(:disabled), #copy-btn:hover { border-color: var(--ink); }
+#copy-btn { padding: 0 14px; font-size: 13.5px; }
+#copy-btn svg { width: 14px; height: 14px; }
+.copy-text::after { content: ""; }
+#next-btn { background: var(--gold); color: var(--navy); font-weight: 800; font-size: 17px; border-radius: 4px; min-height: 50px; padding: 0 12px; box-shadow: 0 4px 0 var(--gold-d); display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+#next-btn svg { width: 16px; height: 16px; }
+#next-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-d); }
+#next-btn:disabled { opacity: .55; cursor: default; box-shadow: none; }
+#next-btn:focus-visible, #copy-btn:focus-visible, #back-btn:focus-visible { outline-color: var(--focus); }
+#copy-btn.copied { border-color: var(--gold); color: var(--gold); }
+html[data-theme="light"] #copy-btn.copied { color: #8F5200; border-color: #8F5200; }
+
+footer { font-size: 12px; color: var(--muted); line-height: 1.6; }
+footer a { color: inherit; }
+footer .footer-more { margin-top: 2px; }
+/* Mobile: the buttons sit at the bottom of the screen where a thumb reaches (in flow, never over text) */
+@media (max-width: 560px) {
+  #app > .work, .work { }
+  .btn-wrap { margin-top: auto; }
+  .ghost-btn, .pop-btn { display: none !important; }
+  footer { display: none; }
+}
+html[data-view="compact"] footer { display: none; }
+@media (max-width: 340px) { #app { padding: 8px 10px 12px; } .logo-img { width: 54px; height: 46px; } #copy-btn { padding: 0 10px; } }
+@media (max-width: 400px) { .copy-text { display: none; } #copy-btn::after { content: "Copy"; } }
+@media (min-width: 401px) { html[data-view="compact"] .copy-text, .copy-text { } }
+
+/* ── 5. Desktop layout ───────────────────────────────────── */
+@media (min-width: 1000px) {
+  html:not([data-view="compact"]) #app { display: grid; grid-template-columns: 244px minmax(0, 1fr); max-width: none; gap: 0; padding: 0; align-items: stretch; align-content: stretch; min-height: 100vh; }
+  html:not([data-view="compact"]) .logo-link, html:not([data-view="compact"]) .version-nav, html:not([data-view="compact"]) .tools,
+  html:not([data-view="compact"]) .waffle-select, html:not([data-view="compact"]) #category-select, html:not([data-view="compact"]) #topic-select,
+  html:not([data-view="compact"]) #level-seg, html:not([data-view="compact"]) #prompt-card, html:not([data-view="compact"]) .btn-wrap,
+  html:not([data-view="compact"]) footer, html:not([data-view="compact"]) .student-mixed-note, html:not([data-view="compact"]) .selector-note,
+  html:not([data-view="compact"]) #waffle-live, html:not([data-view="compact"]) .board-tag, html:not([data-view="compact"]) .board-foot,
+  html:not([data-view="compact"]) #app > *, html:not([data-view="compact"]) .work > *, html:not([data-view="compact"]) .board > * { order: 0; flex: 0 0 auto; }
+  html:not([data-view="compact"]) .board {
+    display: flex; flex-direction: column; background: var(--board); color: var(--board-ink); padding: 18px 12px 14px;
+    position: sticky; top: 0; height: 100vh; border-right: 1px solid rgba(14, 35, 71, 0.18); overflow: visible;
+  }
+  html:not([data-view="compact"]) .logo-link { align-self: center; margin-bottom: 4px; }
+  html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.png"); }
+  html:not([data-view="compact"]) .board-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 12.5px; text-align: center; opacity: .8; margin: 0 0 12px; }
+  html:not([data-view="compact"]) .board-foot { display: block; margin-top: auto; padding-top: 10px; font-size: 11.5px; text-align: center; opacity: .75; }
+  html:not([data-view="compact"]) .waffle-select { flex: 0 0 auto; }
+  html:not([data-view="compact"]) .waffle-trigger { display: none; }
+  html:not([data-view="compact"]) .waffle-list, html:not([data-view="compact"]) .waffle-list[hidden] {
+    display: block !important; position: static; width: auto; width: auto; box-shadow: none; background: transparent; padding: 0; max-height: none; overflow: visible;
+  }
+  html:not([data-view="compact"]) .waffle-group { margin: 14px 6px 4px; }
+  html:not([data-view="compact"]) .waffle-group:first-child { margin-top: 0; }
+  html:not([data-view="compact"]) .waffle-option { min-height: 36px; }
+  html:not([data-view="compact"]) .work { display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 22px); width: 100%; max-width: 1060px; margin: 0 auto; padding: clamp(20px, 5vh, 56px) clamp(20px, 3vw, 44px) 28px; min-width: 0; }
+  html:not([data-view="compact"]) header { display: flex; align-items: center; gap: 12px; }
+  html:not([data-view="compact"]) .tools { margin-left: auto; }
+  html:not([data-view="compact"]) .pop-btn, html:not([data-view="compact"]) .ghost-btn { display: inline-flex; }
+  html:not([data-view="compact"]) .intro { display: flex; align-items: center; gap: 10px; background: var(--chip); border-radius: 4px; padding: 2px 4px 2px 14px; font-size: 14px; }
+  html:not([data-view="compact"]) .intro p { flex: 1; }
+  html:not([data-view="compact"]) .intro strong { font-family: 'Fraunces', serif; font-weight: 700; font-size: 15.5px; }
+  html:not([data-view="compact"]) .intro button { min-width: 40px; min-height: 38px; opacity: .75; }
+  html:not([data-view="compact"]) .intro button:hover { opacity: 1; }
+  html:not([data-view="compact"]) .selector-bar, html:not([data-view="compact"]) .student-selectors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  html:not([data-view="compact"]) .student-row { display: contents; }
+  html:not([data-view="compact"]) #level-seg { flex: 0 0 auto; display: inline-flex; }
+  html:not([data-view="compact"]) .seg-text { min-height: 42px; padding: 3px 16px; }
+  html:not([data-view="compact"]) .chip-wrap { display: block; flex: 1 1 360px; min-width: 0; }
+  html:not([data-view="compact"]) #category-select, html:not([data-view="compact"]) #topic-select { display: none; }
+  html:not([data-view="compact"]) #prompt-card { padding: 18px 28px 20px 52px; gap: 12px; min-height: clamp(200px, 27vh, 340px); --perf: 32px; }
+  html:not([data-view="compact"]) #prompt-card::after { left: 32px; }
+  html:not([data-view="compact"]) .version-nav { margin-left: 0; }
+  html:not([data-view="compact"]) #prompt-card::before { width: 7px; }
+  html:not([data-view="compact"]) .ticket-head { font-size: 12px; }
+  html:not([data-view="compact"]) #prompt-text { font-size: var(--pf, clamp(24px, 1.95vw, 30px)); line-height: 1.24; }
+  html:not([data-view="compact"]) .waffle-text { font-size: var(--pf, clamp(23px, 1.75vw, 26px)); }
+  html:not([data-view="compact"]) #constraint-text { font-size: calc(var(--sf, 1) * 16px); }
+  html:not([data-view="compact"]) .goal-text { font-size: calc(var(--sf, 1) * 16.5px); }
+  html:not([data-view="compact"]) .starters-list li { font-size: calc(var(--sf, 1) * 17.5px); padding: calc(var(--sf, 1) * 5px) 0; }
+  html:not([data-view="compact"]) .btn-wrap { display: flex; justify-content: flex-start; gap: 8px; margin-top: 4px; }
+  html:not([data-view="compact"]) #next-btn { min-width: 200px; padding: 0 24px; }
+  html:not([data-view="compact"]) #copy-btn { padding: 0 16px; }
+  html:not([data-view="compact"]) footer { display: block; }
+  html:not([data-view="compact"]) .copy-text { display: inline; }
+  html:not([data-view="compact"]) #copy-btn::after { content: none; }
+}
+@media (min-width: 1000px) and (max-height: 760px) {
+  html:not([data-view="compact"]) .board-tag { display: none; }
+  html:not([data-view="compact"]) .work { gap: 9px; padding-top: 12px; padding-bottom: 12px; }
+  html:not([data-view="compact"]) footer { display: none; }
+  html:not([data-view="compact"]) #prompt-card { min-height: 0; padding-top: 12px; padding-bottom: 14px; gap: 9px; }
+  html:not([data-view="compact"]) .pop-btn, html:not([data-view="compact"]) .ghost-btn { min-height: 38px; }
+}
+@media (min-width: 1000px) and (max-height: 700px) {
+  html:not([data-view="compact"]) .intro { display: none; }
+  html:not([data-view="compact"]) .logo-img { width: 92px; height: 76px; }
+}
+/* Ticket notches (the two half-circles on the perforation) */
+#prompt-card .ticket-head::before, #prompt-card .ticket-head::after { content: none; }
+
+/* ── 6. Paywall (premium Collections; <dialog id="paywall">) ──
+   Always a cream card with navy text, so it reads the same in both themes. */
+.paywall {
+  margin: auto; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+  padding: 22px 20px 16px; border: none; border-radius: 6px; background: #FFFDF4; color: #0E2347;
+  box-shadow: inset 0 5px 0 var(--ac), 0 16px 48px rgba(0, 0, 0, 0.45); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; text-align: center;
+}
+.paywall::backdrop { background: rgba(8, 18, 40, 0.7); }
+.paywall-icons { font-size: 22px; letter-spacing: .15em; margin-bottom: 8px; }
+.paywall-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+.paywall-intro { font-size: 13.5px; color: #4A557A; line-height: 1.45; margin-bottom: 12px; }
+.paywall-points { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding: 12px; background: #F6EDD6; border-left: 3px solid var(--ac); border-radius: 2px; }
+.paywall-points li { font-size: 13px; line-height: 1.45; }
+.paywall-note { font-size: 12.5px; font-weight: 700; color: #4A557A; margin-bottom: 14px; }
+.paywall-cta, .paywall-back { display: block; width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 4px; font-family: inherit; cursor: pointer; }
+.paywall-cta { background: var(--gold); color: #0E2347; font-size: 15px; font-weight: 800; box-shadow: 0 4px 0 var(--gold-d); }
+.paywall-cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-d); }
+.paywall-cta:disabled { opacity: .7; cursor: progress; }
+.paywall-message { font-size: 12.5px; font-weight: 700; color: #B3301E; margin-top: 12px; }
+.paywall-message:empty { display: none; }
+.paywall-back { margin-top: 12px; border: 1.5px solid rgba(14, 35, 71, 0.35); background: transparent; color: #0E2347; font-size: 13.5px; font-weight: 700; }
+.paywall-back:hover { border-color: #0E2347; }
+.paywall-support { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: #4A557A; }
+.paywall-support a { color: inherit; text-decoration: underline; }
+.paywall :focus-visible { outline: 3px solid #0E2347; outline-offset: 2px; }
+
+/* ── 7. Utilities ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  #prompt-card.flash { animation: none; }
   .selector-note { transition: none; }
 }
-
-#level-select {
-  flex: 0 0 auto;
-  width: 148px;
+@media (forced-colors: active) {
+  #next-btn, .pop-btn { border: 2px solid ButtonText; }
+  .seg-input:checked + .seg-text, .chip-input:checked + .chip-text, .waffle-option[aria-selected="true"] { outline: 2px solid Highlight; }
 }
 
-#category-select {
-  flex: 1;
-  min-width: 0;
-}
-
-#level-select,
-#category-select {
-  padding: 8px 32px 8px 11px;
-  background: var(--surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239898A6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 11px center;
-  transition: border-color 0.1s ease, box-shadow 0.1s ease;
-}
-
-#level-select:hover,
-#category-select:hover { border-color: var(--text-tertiary); }
-
-#level-select:focus,
-#category-select:focus {
-  outline: none;
-  border-color: var(--btn-bg);
-  box-shadow: 0 0 0 3px var(--flash-ring);
-}
-
-#category-select.filtered {
-  border-color: var(--btn-bg);
-  color: var(--btn-bg);
-  font-weight: 600;
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233B5BDB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Same chevron in the Business accent */
-body[data-collection="business"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2334507E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Same chevron in the Kids accent */
-body[data-collection="kids"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234263EB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Same chevron in each other Collection's accent */
-body[data-collection="ielts"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C2253D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="cambridge"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236741D9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="travel"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230B7285' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="debate"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23B0266B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="medical"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230F7A55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="conversation-club"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238B5A2B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-body[data-collection="hospitality"] #category-select.filtered {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C2410C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Teacher prompt text sizing */
-body:not(.student) #prompt-text {
-  font-size: 20px;
-  margin-bottom: 18px;
-}
-
-/* Teacher badge margin */
-body:not(.student) .mode-badge {
-  margin-bottom: 14px;
-}
-
-/* Divider */
-.divider {
-  width: 100%;
-  height: 1px;
-  background: var(--border-light);
-  margin-bottom: 14px;
-}
-
-/* Constraint block */
-.constraint-block {
-  background: var(--constraint-bg);
-  border: 1px solid var(--constraint-border);
-  border-radius: 8px;
-  padding: 11px 13px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.constraint-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--constraint-label);
-}
-
-#constraint-text {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.55;
-  color: var(--constraint-text);
-}
-
-/* Copy button */
-#copy-btn {
-  align-self: flex-start;
-  margin-top: 12px;
-  padding: 5px 11px;
-  background: transparent;
-  color: var(--text-tertiary);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: color 0.1s ease, border-color 0.1s ease, background 0.1s ease;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-#copy-btn svg {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
-}
-
-#copy-btn:hover {
-  color: var(--accent-text);
-  border-color: var(--accent-border);
-  background: var(--accent-tint);
-}
-
-#copy-btn:active { transform: translateY(1px); }
-
-#copy-btn.copied {
-  color: #2E7D32;
-  border-color: #A5D6A7;
-  background: #F1F8F1;
-}
-
-#copy-btn:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 2px;
-}
-
-/* Empty state: no Waffles match the current filters (set by app.js).
-   Hide the Waffle-only parts and show Next as unavailable. */
-#prompt-card.empty .divider,
-#prompt-card.empty .constraint-block,
-#prompt-card.empty #copy-btn { display: none; }
-
-#prompt-card.empty + .btn-wrap #next-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-
-/* ── 6. Student-only ──────────────────────────────────────── */
-/* Fresh architecture: the student page shows one standalone Waffle
-   at a time — no topic strip, no category badge, no legacy prompt
-   text. Three parts only: 🧇 Waffle, 🎯 Goal, 💬 Waffle Starters. */
-
-/* Extra vertical space (e.g. on tall/large-screen viewports) collects
-   here, below the Waffle Starters, instead of being distributed above
-   or around the Waffle group. Student page only — the teacher page's
-   #prompt-card keeps its own layout. */
-.student #prompt-card::after {
-  content: '';
-  flex: 1;
-  min-height: 0;
-}
-
-/* Waffle section (🧇) — the dominant element on the page. Largest
-   type, most vertical room: this is what pulls the student's eye
-   first, and the only thing on the page framed as a task. Sized to
-   its content and anchored to the top of the card — see the
-   #prompt-card::after spacer below, which absorbs any extra height
-   so it collects under the Waffle Starters instead of around the
-   Waffle. */
-.waffle-section {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 4px 2px 10px;
-}
-
-.waffle-label {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--btn-bg);
-}
-
-.waffle-text {
-  font-family: 'Lora', Georgia, serif;
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 1.35;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
-
-/* Goal section (🎯) — one quiet supporting sentence underneath the
-   Waffle. Smaller and quieter than the Waffle text; it explains,
-   it doesn't compete. */
-.goal-section {
-  flex-shrink: 0;
-  padding: 0 2px 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.goal-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--text-tertiary);
-  margin-bottom: 4px;
-}
-
-.goal-text {
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-
-/* Waffle Starters (💬) — always visible, never collapsible.
-   Exactly three ready-to-use conversation starters inside a single
-   pale box. The starters are plain lines separated by a hairline,
-   not individual cards — the box is the container, not each item. */
-.starters-section {
-  flex-shrink: 0;
-  padding: 13px 14px 14px;
-  background: var(--starters-bg);
-  border: 1px solid var(--starters-border);
-  border-radius: 10px;
-}
-
-.starters-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--starters-label);
-  margin-bottom: 8px;
-}
-
-.starters-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.starters-list li {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  padding: 7px 0;
-}
-
-.starters-list li + li {
-  border-top: 1px solid var(--starters-border);
-}
-
-
-/* Student selectors: Collection menu, then Level and Topic rows.
-   The Collection menu and the chip row reuse the Teacher page's classes
-   (.waffle-select, .chip-wrap …); the rows below have a narrow label column
-   because the Student labels are short ("Level", "Topic", "Part", "Task"). */
-.student .waffle-select {
-  margin-bottom: 6px;
-}
-
-.student .waffle-trigger {
-  height: 38px;
-}
-
-/* "Pro" tag inside the Collection button, before the chevron */
-.student .waffle-premium-tag {
-  --premium-ink: #A8452E;
-}
-
-.student-selectors {
-  --seg-track: color-mix(in srgb, var(--text-primary) 6%, var(--bg));
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
-  padding: 0 2px;
-}
-
-.student-row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 6px;
-  align-items: center;
-}
-
-.student-row[hidden],
-.student-mixed-note[hidden] { display: none; }
-
-/* Level: a plain word with the CEFR code (or the Cambridge exam) underneath */
-.student .seg-text {
-  height: 38px;
-  align-content: center;
-  row-gap: 1px;
-  line-height: 1.1;
-}
-
-.seg-main {
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.seg-sub {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-/* A Topic still chosen but with no Waffles at this Level: shown, dashed */
-.chip.unavailable .chip-text {
-  border-style: dashed;
-}
-
-/* General English: one mixed set, so a note replaces Level and Topic */
-.student-mixed-note {
-  margin: 0;
-  padding: 8px 11px;
-  border-radius: 8px;
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-/* "No Waffles here yet" message, in place of the Waffle */
-.empty-section {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 4px 2px 10px;
-}
-
-.empty-section[hidden] { display: none; }
-
-.empty-text {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.empty-action {
-  align-self: flex-start;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--accent-border);
-  border-radius: 8px;
-  background: var(--accent-tint);
-  color: var(--accent-text);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.empty-action[hidden] { display: none; }
-
-.empty-action:hover { border-color: var(--btn-bg); }
-
-.empty-action:focus-visible {
-  outline: 2px solid var(--btn-bg);
-  outline-offset: 2px;
-}
-
-/* Read out by screen readers only (the Waffle announcements) */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-
-/* ── 7. Utilities & overrides ─────────────────────────────── */
-
-/* Narrow viewport (320–360px) */
-@media (max-width: 360px) {
-  #app {
-    padding: 12px 12px 16px;
-  }
-
-  #prompt-card {
-    padding: 14px 14px 16px;
-  }
-
-
-  .version-nav {
-    gap: 4px;
-  }
-
-  .version-link {
-    padding: 4px 7px;
-  }
-
-  .waffle-text {
-    font-size: 22px;
-  }
-
-  /* Student selectors: a little tighter, to leave the Waffle its room */
-  .student .waffle-select {
-    margin-bottom: 4px;
-  }
-
-  .student .waffle-trigger {
-    height: 34px;
-  }
-
-  .student-selectors {
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-
-  .student .seg-text {
-    height: 36px;
-  }
-
-  /* Give the card the space: smaller logo, tighter header, and no
-     keyboard hint (nobody presses Space on a phone this narrow). */
-  .student header {
-    margin-bottom: 8px;
-  }
-
-  .student .logo-img {
-    height: 36px;
-  }
-
-  .student footer {
-    display: none;
-  }
-}
-
-/* Phones (up to 375px): the level and category dropdowns share the row.
-   The level dropdown sizes to its longest label ("Intermediate (B1)") so
-   it is never cut off, and both use slimmer padding to leave room for
-   long category names. */
-@media (max-width: 375px) {
-  .paywall {
-    padding: 18px 16px 14px;
-  }
-
-  .paywall-title {
-    font-size: 16.5px;
-  }
-
-  .paywall-cta {
-    font-size: 13.5px;
-  }
-
-  #level-select {
-    width: auto;
-  }
-
-  #level-select,
-  #category-select {
-    padding: 8px 24px 8px 9px;
-    font-size: 11.5px;
-    background-position: right 8px center;
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  #next-btn,
-  #prompt-card::before {
-    transition: none;
-  }
-}
-
-/* Link to Free Range Tutors (teacher page only) */
-.footer-more { margin: 0.6rem 0 0; font-size: 12px; }
-.footer-more a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.footer-more a:hover, .footer-more a:focus-visible { text-decoration-thickness: 2px; }
+/* ── 8. Collection backgrounds (restores the original WaffleBrain page tint + pattern per Collection) ──
+   Each Collection has its own page colour (--hue = its ORIGINAL production accent, strength --tl light / --td dark)
+   and its own pattern. The generic Studio grid is switched off: one texture per page (Business keeps its graph paper).
+   The pattern is a fixed, non-interactive layer behind everything (mask = shape; colour/opacity from tokens).
+   Sidebar, cards, type and the gold button are unchanged; UI accents (--ac / --br) are unchanged. */
+body { --hue: #3B5BDB; --po: .035; --tl: 8%; --td: 16%; --fl: 1; --fd: 1; background-image: none; }
+html[data-theme="light"] body { --pat-c: var(--hue); --pat-o: min(1, calc(var(--po) * 3.2 * var(--fl)));
+  background-color: color-mix(in srgb, var(--hue) var(--tl), color-mix(in srgb, var(--page) 45%, #fff)); }
+html[data-theme="dark"]  body { --pat-c: color-mix(in srgb, var(--hue) 40%, #fff); --pat-o: min(1, calc(var(--po) * 2.6 * var(--fd)));
+  background-color: color-mix(in srgb, var(--hue) var(--td), var(--page)); }
+/* Light mode: the tinted page is a little darker than plain cream, so the small secondary text on the page
+   (footer hints, links) is darkened a touch to keep at least 4.5:1 over tint + pattern. */
+html[data-theme="light"] body { --muted: #46506E; }
+/* Footer hints sit directly on the patterned page: nudge them toward the main ink colour (both themes; fixed values, so every tool and browser reads the same colour). */
+html[data-theme="dark"] footer { color: #E6EAF2; }
+html[data-theme="light"] footer { color: #313F5F; }
+/* Narrow phones (about 320-420px): the Collection selector takes its own full-width row so names such as
+   Conversation Club / Cambridge + PREMIUM / Hospitality are not cut to one letter. */
+@media (max-width: 420px) { .waffle-select { flex-basis: 100%; } }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--pat-c); opacity: var(--pat-o);
+  -webkit-mask: var(--pat-mask); mask: var(--pat-mask); -webkit-mask-size: var(--pat-size); mask-size: var(--pat-size); }
+@media print { body::before { display: none; } }
+
+body:not([data-collection]), body[data-collection="general"] { --hue: #3B5BDB; --po: 0.035; --tl: 7%; --td: 14%; --fl: 1; --fd: 1; --pat-mask: repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#000 0 1px,transparent 1px 22px); --pat-size: auto; }
+body[data-collection="business"] { --hue: #34507E; --po: 0.03; --tl: 11%; --td: 24%; --fl: 1; --fd: 1; --pat-mask: linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px); --pat-size: 22px 22px; }
+body[data-collection="kids"] { --hue: #4263EB; --po: 0.08; --tl: 13%; --td: 30%; --fl: 1; --fd: 1; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(18 20) rotate(-10)'%3E%3Crect x='0' y='3' width='24' height='13' rx='6.5'/%3E%3Cpath d='M6 7.5v5M3.5 10h5'/%3E%3Ccircle cx='16' cy='8.5' r='1'/%3E%3Ccircle cx='19' cy='11.5' r='1'/%3E%3C/g%3E%3Cg transform='translate(118 16) rotate(12)'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5l6 6'/%3E%3C/g%3E%3Cg transform='translate(64 74) rotate(-6)'%3E%3Cpath d='M5 1h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-8l-5 4v-4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z'/%3E%3Cpath d='M7 7.5h10M7 10.5h6'/%3E%3C/g%3E%3Cg transform='translate(146 84) rotate(8)'%3E%3Cpath d='M8 1v7L2 19a2 2 0 0 0 1.8 3h14.4A2 2 0 0 0 20 19L14 8V1M6 1h10'/%3E%3Cpath d='M5 15h12'/%3E%3C/g%3E%3Cg transform='translate(22 128) rotate(14)'%3E%3Cellipse cx='11' cy='15' rx='5.5' ry='4.5'/%3E%3Ccircle cx='4' cy='8' r='2'/%3E%3Ccircle cx='9' cy='3.5' r='2'/%3E%3Ccircle cx='15' cy='3.5' r='2'/%3E%3Ccircle cx='20' cy='8' r='2'/%3E%3C/g%3E%3Cg transform='translate(104 132) rotate(-8)'%3E%3Crect x='4' y='4' width='14' height='14' rx='2.5'/%3E%3Cpath d='M8.5 4V1M13.5 4V1M8.5 21v-3M13.5 21v-3M4 8.5H1M4 13.5H1M21 8.5h-3M21 13.5h-3'/%3E%3C/g%3E%3Cpath d='M88 44v6M85 47h6'/%3E%3Cpath d='M168 40v5M165.5 42.5h5'/%3E%3Cpath d='M60 160v5M57.5 162.5h5'/%3E%3Ccircle cx='160' cy='162' r='1.5'/%3E%3Ccircle cx='44' cy='58' r='1.5'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 180px 180px; }
+body[data-collection="travel"] { --hue: #0B7285; --po: 0.1; --tl: 15%; --td: 30%; --fl: 1; --fd: 1; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M-10 120 C 40 60, 90 150, 140 70 S 200 30, 220 40' stroke-dasharray='4 6'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpath transform='translate(150 58) rotate(-35)' d='M0 5 L7 4 L11 -2 L13 -2 L11 4 L17 4 L19 1 L20 1 L19 5 L20 9 L19 9 L17 6 L11 6 L13 12 L11 12 L7 6 L0 5 Z'/%3E%3Cpath transform='translate(30 22) rotate(15)' d='M0 5 L7 4 L11 -2 L13 -2 L11 4 L17 4 L19 1 L20 1 L19 5 L20 9 L19 9 L17 6 L11 6 L13 12 L11 12 L7 6 L0 5 Z'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 200px 160px; }
+body[data-collection="debate"] { --hue: #B0266B; --po: 0.07; --tl: 12%; --td: 26%; --fl: 0.8; --fd: 0.85; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M14 14h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-14l-6 5v-5h-2a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z'/%3E%3Cpath d='M48 26h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5H48a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z'/%3E%3Cpath d='M74 74h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H82l-6 5v-5h-2a4 4 0 0 1-4-4V78a4 4 0 0 1 4-4z'/%3E%3Cpath d='M18 80h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5H18a4 4 0 0 1-4-4V84a4 4 0 0 1 4-4z'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 120px 120px; }
+body[data-collection="conversation-club"] { --hue: #8B5A2B; --po: 0.09; --tl: 15%; --td: 26%; --fl: 0.8; --fd: 0.85; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='34' cy='36' r='17'/%3E%3Ccircle cx='36' cy='38' r='14' stroke-width='0.8'/%3E%3Ccircle cx='110' cy='104' r='19'/%3E%3Ccircle cx='108' cy='102' r='16' stroke-width='0.8'/%3E%3Cpath d='M98 26a8 8 0 1 1 10 12' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 150px 150px; }
+body[data-collection="medical"] { --hue: #0F7A55; --po: 0.05; --tl: 15%; --td: 28%; --fl: 1; --fd: 1; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23000'%3E%3Cpath d='M15 10h2v5h5v2h-5v5h-2v-5h-5v-2h5z'/%3E%3Cpath d='M47 42h2v5h5v2h-5v5h-2v-5h-5v-2h5z'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 64px 64px; }
+body[data-collection="ielts"] { --hue: #C2253D; --po: 0.1; --tl: 11%; --td: 26%; --fl: 1; --fd: 1; --pat-mask: radial-gradient(#000 1px,transparent 1.4px); --pat-size: 16px 16px; }
+body[data-collection="cambridge"] { --hue: #6741D9; --po: 0.045; --tl: 12%; --td: 30%; --fl: 1; --fd: 1; --pat-mask: repeating-linear-gradient(135deg,#000 0 1px,transparent 1px 14px); --pat-size: auto; }
+body[data-collection="hospitality"] { --hue: #C2410C; --po: 0.09; --tl: 13%; --td: 26%; --fl: 1; --fd: 1; --pat-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 30a10 10 0 0 1 20 0v3H12z'/%3E%3Cpath d='M9 36h26'/%3E%3Cpath d='M22 17v-3M20 14h4'/%3E%3Cpath d='M60 78a10 10 0 0 1 20 0v3H60z'/%3E%3Cpath d='M57 84h26'/%3E%3Cpath d='M70 65v-3M68 62h4'/%3E%3C/g%3E%3C/svg%3E"); --pat-size: 96px 96px; }
+
+/* ── 8b. Colour adjustments (owner decision): Business = slate grey, Kids = lemon yellow. General and the other seven are untouched. ── */
+html[data-theme="light"] body[data-collection="business"] { background-color: #E4E8EC; --pat-c: #44525F; }
+html[data-theme="dark"]  body[data-collection="business"] { background-color: #2B3440; --pat-c: #B4C0CC; }
+html[data-theme="light"] body[data-collection="kids"] { background-color: #FFF3B5; --pat-c: #4F5BC4; }
+html[data-theme="dark"]  body[data-collection="kids"] { background-color: #544B17; --pat-c: #F2E6A8; --fd: .52; }
+/* The gold Next prompt button needs a clear edge on lemon yellow (gold on lemon is only about 1.7:1). */
+html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 4px 0 var(--gold-d), 0 0 0 2px var(--navy); }

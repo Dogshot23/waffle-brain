@@ -127,6 +127,7 @@ let allWaffles = null;      // data/waffles.json, once loaded
 let loadFailed = false;
 
 const state = { collection: 'general', level: DEFAULT_LEVEL, category: '' };
+let pendingWaffle = null;   // a Waffle asked for by the URL (pop-out), used once
 
 function findCollection(id) {
   return COLLECTIONS.find(c => c.id === id);
@@ -148,6 +149,11 @@ function readUrl() {
   state.level = LEVELS.includes(level) ? level : DEFAULT_LEVEL;
 
   state.category = isGeneral() ? '' : (params.get('category') || '');
+
+  // Optional ?waffle=… (used by the pop-out window): show this exact Waffle first.
+  // General English: its position in the 30 standalone Waffles; otherwise its id.
+  const wanted = parseInt(params.get('waffle'), 10);
+  pendingWaffle = Number.isInteger(wanted) ? wanted : null;
 }
 
 // General English keeps a plain link, like the Teacher page's Student link.
@@ -203,6 +209,7 @@ function showCardContent(show) {
 
 function renderWaffle(w) {
   currentWaffle = w;
+  if (w.id !== undefined) promptCard.dataset.waffleId = w.id; else delete promptCard.dataset.waffleId;
   showCardContent(true);
 
   // 🧇 Waffle — the speaking mission
@@ -239,6 +246,7 @@ const NO_WAFFLES_TITLE = '🧇 No Waffles here yet';
 
 function renderEmpty(message, { offerAll = false, title = NO_WAFFLES_TITLE } = {}) {
   currentWaffle = null;
+  delete promptCard.dataset.waffleId;
   showCardContent(false);
   goalSection.style.display = 'none';
   startersSection.style.display = 'none';
@@ -276,6 +284,14 @@ function refresh() {
 
   if (isGeneral()) {
     pool = WAFFLES;
+    if (pendingWaffle !== null && pool[pendingWaffle]) {
+      const w = pool[pendingWaffle];
+      pendingWaffle = null;
+      nextBtn.disabled = false;
+      renderWaffle(w);
+      return;
+    }
+    pendingWaffle = null;
     showWaffle();
     return;
   }
@@ -300,7 +316,14 @@ function refresh() {
   const matching = state.category ? atLevel.filter(w => w.category === state.category) : atLevel;
   pool = matching.map(toStudentWaffle);
 
-  if (pool.length) { showWaffle(); return; }
+  if (pool.length) {
+    const asked = pendingWaffle !== null ? pool.find(x => x.id === pendingWaffle) : null;
+    pendingWaffle = null;
+    if (asked) { nextBtn.disabled = false; renderWaffle(asked); return; }
+    showWaffle();
+    return;
+  }
+  pendingWaffle = null;
 
   const words = levelWords(state.collection, state.level);
   const levelName = words ? words.sub : state.level;
@@ -318,7 +341,17 @@ function refresh() {
 function renderCollectionList() {
   waffleList.innerHTML = '';
 
-  COLLECTIONS.filter(c => !c.locked).forEach(c => {
+  COLLECTION_GROUPS.forEach(group => COLLECTIONS.filter(c => !c.locked && c.group === group.id).forEach((c, i) => {
+    if (i === 0) {
+      const heading = document.createElement('li');
+      heading.className = 'waffle-group';
+      heading.setAttribute('role', 'presentation');
+      heading.textContent = group.title;
+      const note = document.createElement('small');
+      note.textContent = group.id === 'pro' ? 'Pro collections' : 'Free';
+      heading.appendChild(note);
+      waffleList.appendChild(heading);
+    }
     const li = document.createElement('li');
     li.className = 'waffle-option';
     li.setAttribute('role', 'option');
@@ -342,7 +375,6 @@ function renderCollectionList() {
     if (c.id === 'general') {
       const tag = document.createElement('span');
       tag.className = 'waffle-option-tag';
-      tag.setAttribute('aria-hidden', 'true');
       tag.textContent = 'Mixed';
       li.appendChild(tag);
       note.push('mixed set');
@@ -350,16 +382,13 @@ function renderCollectionList() {
     if (c.isPremium) {
       const tag = document.createElement('span');
       tag.className = 'waffle-option-premium';
-      tag.setAttribute('aria-hidden', 'true');
       tag.textContent = 'Pro';
       li.appendChild(tag);
-      note.push('Pro');
     }
-    if (note.length) li.setAttribute('aria-label', `${c.name}, ${note.join(', ')}`);
 
     li.addEventListener('click', () => selectCollection(c.id));
     waffleList.appendChild(li);
-  });
+  }));
 }
 
 function renderTrigger() {
@@ -384,7 +413,7 @@ function selectCollection(id) {
   }
   // The list is redrawn on every choice, so hand keyboard focus back to the
   // menu button (a mouse or tap leaves focus free for Space = Next).
-  if (byKeyboard) waffleTrigger.focus();
+  if (byKeyboard) WBFocusCollectionControl();
 }
 
 function openWaffleList() {
@@ -456,7 +485,7 @@ waffleList.addEventListener('keydown', (e) => {
   } else if (e.key === 'Escape') {
     e.preventDefault();
     closeWaffleList();
-    waffleTrigger.focus();
+    WBFocusCollectionControl();
   }
 });
 
@@ -537,6 +566,24 @@ function renderChips() {
   }
   scrollActiveChipIntoView(false);
   updateChipFades();
+  renderTopicSelect(list);
+}
+
+// The compact view shows the same choices as a native <select> (the chip row
+// is shown on desktop). Both write to the same state through chooseTopic().
+function renderTopicSelect(list) {
+  const sel = document.getElementById('topic-select');
+  if (!sel) return;
+  sel.innerHTML = '';
+  const opts = [['', 'All topics'], ...list.map(c => [c, c])];
+  if (state.category && !list.includes(state.category)) opts.push([state.category, state.category]);
+  opts.forEach(([value, label]) => {
+    const o = document.createElement('option');
+    o.value = value;
+    o.textContent = label;
+    sel.appendChild(o);
+  });
+  sel.value = state.category;
 }
 
 // Bring the chosen chip into view, leaving a sliver of the previous chip and
@@ -596,6 +643,11 @@ chipScroll.addEventListener('change', (e) => {
   releaseFocusAfterPointer(e.target);
 });
 
+document.getElementById('topic-select').addEventListener('change', (e) => {
+  chooseTopic(e.target.value);
+  releaseFocusAfterPointer(e.target);
+});
+
 // "Show all topics" in the empty message: an explicit choice by the student.
 emptyAllBtn.addEventListener('click', () => {
   chooseTopic('');
@@ -643,6 +695,14 @@ document.addEventListener('keydown', (e) => {
     if (!nextBtn.disabled) showWaffle();
   }
   if (e.key === 'Escape') closeWaffleList();
+});
+
+// The pop-out window (shell.js) opens on exactly this place.
+window.WBShellState = () => ({
+  collection: state.collection,
+  level:      state.level,
+  category:   state.category,
+  waffle:     !currentWaffle ? '' : (isGeneral() ? WAFFLES.indexOf(currentWaffle) : currentWaffle.id),
 });
 
 // ── Init ──────────────────────────────────────
