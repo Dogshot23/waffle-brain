@@ -10885,8 +10885,8 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family having a picnic in the rain. Ask the student what's happening and how the people feel.",
-      "constraint": "Present continuous for photos ('They're sitting', 'It's raining')."
+      "prompt": "Ask the student to imagine a family having a picnic in the rain. Ask what they are doing, what they might be saying and how the people feel.",
+      "constraint": "Present continuous for scenes ('They're sitting', 'It's raining')."
     },
     "student": {
       "prompt": "Imagine a family picnic in the rain and tell your teacher what's happening.",
@@ -10896,7 +10896,7 @@
         "It's raining, so…",
         "Do you like picnics?"
       ],
-      "constraint": "Present continuous for photos ('They're sitting', 'It's raining')."
+      "constraint": "Present continuous for scenes ('They're sitting', 'It's raining')."
     }
   },
   {
@@ -10905,7 +10905,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a busy market. Ask the student what people are doing and what they might buy.",
+      "prompt": "Ask the student to imagine a busy market. Ask what people are doing, what they might buy and what they might be saying.",
       "constraint": "Present continuous and 'maybe' ('He's buying', 'Maybe she wants')."
     },
     "student": {
@@ -10925,7 +10925,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a child's messy bedroom. Ask the student what's in it and whether their room was like that.",
+      "prompt": "Ask the student to imagine a child's messy bedroom. Ask what is in it and where things are, and whether their own room was like that.",
       "constraint": "'There is/are' and prepositions ('on the floor', 'under the bed')."
     },
     "student": {
@@ -11125,18 +11125,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of people in a big open-plan office. Ask the student to describe it and say what the job might be like.",
-      "constraint": "Speculating about photos ('They might be', 'It looks like')."
+      "prompt": "Ask the student to imagine a big open-plan office. Ask what the people might be doing and saying, and what the job might be like.",
+      "constraint": "Speculating about scenes ('They might be', 'It could be')."
     },
     "student": {
       "prompt": "Tell your teacher what it would be like to work in a big open-plan office.",
       "goal": "Find out where your teacher prefers to work.",
       "starters": [
-        "It looks like…",
+        "It might be like…",
         "It might be noisy…",
         "Would you like it?"
       ],
-      "constraint": "Speculating about photos ('They might be', 'It looks like')."
+      "constraint": "Speculating about scenes ('They might be', 'It could be')."
     }
   },
   {
@@ -11145,18 +11145,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family cooking together. Ask the student to describe it and talk about cooking at home.",
-      "constraint": "Present continuous and 'seems to' ('They seem to be enjoying')."
+      "prompt": "Ask the student to imagine a family cooking together. Ask what each person might be doing, saying and feeling, then about cooking at home.",
+      "constraint": "Present continuous and 'might be' ('They might be enjoying')."
     },
     "student": {
       "prompt": "Tell your teacher about cooking with your family and who does most of it.",
       "goal": "Find out who cooks in your teacher's home.",
       "starters": [
         "In my family…",
-        "They seem to…",
+        "They might be…",
         "Who cooks at home?"
       ],
-      "constraint": "Present continuous and 'seems to' ('They seem to be enjoying')."
+      "constraint": "Present continuous and 'might be' ('They might be enjoying')."
     }
   },
   {
@@ -11165,7 +11165,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a crowded train at rush hour. Ask the student to describe it and compare it with their own journeys.",
+      "prompt": "Ask the student to imagine a crowded train at rush hour. Ask what the passengers might be thinking and feeling, then compare it with the student's own journeys.",
       "constraint": "Paraphrasing unknown words ('It's a kind of', 'the thing you use to')."
     },
     "student": {
@@ -11365,8 +11365,8 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a street musician and an orchestra. Ask why people choose each kind of performance, then which the student would rather watch.",
-      "constraint": "Comparing photos ('Whereas', 'Both show', 'It seems to me')."
+      "prompt": "Ask the student to imagine two performances: a street musician and an orchestra. Ask what each might be like, why people choose each, then which the student would rather watch.",
+      "constraint": "Comparing scenes ('Whereas', 'Both involve', 'It seems to me')."
     },
     "student": {
       "prompt": "Tell your teacher whether you'd rather watch a street musician or an orchestra, and why.",
@@ -11376,7 +11376,7 @@
         "There's something about…",
         "Which would you choose?"
       ],
-      "constraint": "Comparing photos ('Whereas', 'Both show', 'It seems to me')."
+      "constraint": "Comparing scenes ('Whereas', 'Both involve', 'It seems to me')."
     }
   },
   {
@@ -11385,7 +11385,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: people working in a busy café and in a quiet library. Ask what's good and difficult about each place.",
+      "prompt": "Ask the student to imagine two places to work: a busy café and a quiet library. Ask what might be good and difficult about each place.",
       "constraint": "Speculation and contrast ('might find it hard', 'on the other hand')."
     },
     "student": {
@@ -11405,8 +11405,8 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a family eating together and a person eating alone at a desk. Ask why people eat in each way.",
-      "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'appear to')."
+      "prompt": "Ask the student to imagine two people eating: a family together and a person alone at a desk. Ask what each might feel and why people eat in each way.",
+      "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'probably')."
     },
     "student": {
       "prompt": "Tell your teacher how eating habits have changed and whether it matters.",
@@ -11416,7 +11416,7 @@
         "These days, people…",
         "Do you eat together much?"
       ],
-      "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'appear to')."
+      "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'probably')."
     }
   },
   {
@@ -24625,7 +24625,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of children building a snowman. Ask the student what's happening and if they like snow.",
+      "prompt": "Ask the student to imagine some children building a snowman. Ask what they might be doing, saying and feeling, and if the student likes snow.",
       "constraint": "Present continuous ('They're making', 'She's wearing')."
     },
     "student": {
@@ -24645,7 +24645,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family at a birthday party. Ask the student to say what people are doing.",
+      "prompt": "Ask the student to imagine a family at a birthday party. Ask what people are doing, saying and feeling.",
       "constraint": "Present continuous and party words."
     },
     "student": {
@@ -24665,7 +24665,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of people waiting at a bus stop in the rain. Ask the student what's happening.",
+      "prompt": "Ask the student to imagine people waiting at a bus stop in the rain. Ask what is happening, what they might be thinking and how they feel.",
       "constraint": "Present continuous and weather ('It's raining', 'They're waiting')."
     },
     "student": {
@@ -24685,7 +24685,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a busy kitchen in a restaurant. Ask the student what people are doing.",
+      "prompt": "Ask the student to imagine a busy kitchen in a restaurant. Ask what people are doing and what they might be saying to each other.",
       "constraint": "Present continuous and cooking verbs ('cutting', 'cooking')."
     },
     "student": {
@@ -24705,7 +24705,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a boy walking a big dog in the park. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a boy walking a big dog in the park. Ask what they are doing, what they can see and how they might feel.",
       "constraint": "Present continuous and 'There is'."
     },
     "student": {
@@ -24725,7 +24725,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a girl reading in a library. Ask the student what they can see.",
+      "prompt": "Ask the student to imagine a girl reading in a library. Ask what she is reading, what is around her and how she feels.",
       "constraint": "'There are', 'She's reading', 'quiet'."
     },
     "student": {
@@ -24745,7 +24745,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of people on a beach. Ask the student what they're doing and wearing.",
+      "prompt": "Ask the student to imagine people on a beach. Ask what they are doing and wearing and what they might be saying.",
       "constraint": "Present continuous and clothes words."
     },
     "student": {
@@ -24765,7 +24765,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family washing a car. Ask the student what's happening.",
+      "prompt": "Ask the student to imagine a family washing a car. Ask what each person is doing and what they might be saying.",
       "constraint": "Present continuous and 'helping'."
     },
     "student": {
@@ -24785,7 +24785,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a farmer's market with fruit and vegetables. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a farmer's market with fruit and vegetables. Ask what they can see, which colours there are and what people might buy.",
       "constraint": "Food words and colours."
     },
     "student": {
@@ -24805,7 +24805,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of friends riding bikes in the countryside. Ask the student what they see.",
+      "prompt": "Ask the student to imagine friends riding bikes in the countryside. Ask what they can see and how the friends might feel.",
       "constraint": "Present continuous and nature words ('trees', 'hills')."
     },
     "student": {
@@ -24825,7 +24825,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a classroom with a teacher and students. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a classroom with a teacher and students. Ask what the people are doing and saying.",
       "constraint": "Classroom words and present continuous."
     },
     "student": {
@@ -24845,7 +24845,7 @@
     "level": "A1A2",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family eating dinner together. Ask the student what they're eating.",
+      "prompt": "Ask the student to imagine a family eating dinner together. Ask what they are eating and what they might be talking about.",
       "constraint": "Food words and 'They're eating'."
     },
     "student": {
@@ -25585,18 +25585,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of people working in a garden together. Ask the student to describe it and say how they feel.",
-      "constraint": "Speculating ('They seem to', 'They might be')."
+      "prompt": "Ask the student to imagine people working in a garden together. Ask what they might be doing, saying and feeling.",
+      "constraint": "Speculating ('Perhaps they're', 'They might be')."
     },
     "student": {
       "prompt": "Tell your teacher about gardening or working outdoors.",
       "goal": "Find out if your teacher likes gardening.",
       "starters": [
-        "They seem to be…",
+        "Perhaps they're…",
         "They might be…",
         "Do you like gardening?"
       ],
-      "constraint": "Speculating ('They seem to', 'They might be')."
+      "constraint": "Speculating ('Perhaps they're', 'They might be')."
     }
   },
   {
@@ -25605,18 +25605,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a young person giving a presentation in class. Ask the student to describe it.",
-      "constraint": "Speculating about feelings ('She looks nervous')."
+      "prompt": "Ask the student to imagine a young person about to give a presentation in class. Ask what she might be thinking and feeling and what the others might be doing.",
+      "constraint": "Speculating about feelings ('She might be nervous')."
     },
     "student": {
       "prompt": "Tell your teacher how you feel about speaking in public.",
       "goal": "Find out if your teacher gets nervous speaking.",
       "starters": [
-        "She looks nervous…",
+        "She might be nervous…",
         "I feel…",
         "Do you get nervous?"
       ],
-      "constraint": "Speculating about feelings ('She looks nervous')."
+      "constraint": "Speculating about feelings ('She might be nervous')."
     }
   },
   {
@@ -25625,18 +25625,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family at an airport with lots of bags. Ask the student to describe it.",
-      "constraint": "Present continuous and 'It looks like'."
+      "prompt": "Ask the student to imagine a family at an airport with lots of bags. Ask what might be happening, where they might be going and how they might feel.",
+      "constraint": "Present continuous and 'It could be'."
     },
     "student": {
       "prompt": "Tell your teacher about the last time you travelled by plane.",
       "goal": "Find out your teacher's favourite way to travel.",
       "starters": [
-        "It looks like…",
+        "It could be…",
         "They've got…",
         "How do you like to travel?"
       ],
-      "constraint": "Present continuous and 'It looks like'."
+      "constraint": "Present continuous and 'It could be'."
     }
   },
   {
@@ -25645,14 +25645,14 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of friends at a music festival. Ask the student to describe the atmosphere.",
+      "prompt": "Ask the student to imagine friends at a music festival. Ask what the atmosphere might be like and what they might be saying and feeling.",
       "constraint": "Adjectives ('lively', 'crowded', 'exciting')."
     },
     "student": {
       "prompt": "Tell your teacher about a concert or festival you enjoyed.",
       "goal": "Find out about the best concert your teacher has been to.",
       "starters": [
-        "It looks lively…",
+        "It might be lively…",
         "They're probably…",
         "What's the best you've been to?"
       ],
@@ -25665,7 +25665,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a person working on a laptop in a café. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a person working on a laptop in a café. Ask who they might be, what they are working on and why they chose it.",
       "constraint": "Speculating ('Maybe he's', 'He could be')."
     },
     "student": {
@@ -25685,7 +25685,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a busy street market at night. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a busy street market at night. Ask what they might see, hear and smell and what people might be doing.",
       "constraint": "Describing scenes ('crowded', 'colourful', 'stalls')."
     },
     "student": {
@@ -25705,7 +25705,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a grandparent teaching a child to cook. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a grandparent teaching a child to cook. Ask what they might be saying and doing and how each of them might feel.",
       "constraint": "Present continuous and 'teaching someone to'."
     },
     "student": {
@@ -25713,7 +25713,7 @@
       "goal": "Find out what your teacher learned from an older person.",
       "starters": [
         "She's teaching…",
-        "They look…",
+        "They might feel…",
         "What did you learn?"
       ],
       "constraint": "Present continuous and 'teaching someone to'."
@@ -25725,7 +25725,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of people exercising in a park early in the morning. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine people exercising in a park early in the morning. Ask what they might be doing, why they are there so early and how they feel.",
       "constraint": "Speculating about time and routine ('It must be early')."
     },
     "student": {
@@ -25745,18 +25745,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a crowded beach in summer. Ask the student to describe it and give their opinion.",
-      "constraint": "Opinion phrases ('I wouldn't like', 'It looks too')."
+      "prompt": "Ask the student to imagine a crowded beach in summer. Ask what it might be like to be there, whether they would like it, and why.",
+      "constraint": "Opinion phrases ('I wouldn't like', 'It sounds too')."
     },
     "student": {
       "prompt": "Tell your teacher if you like crowded places on holiday.",
       "goal": "Find out what kind of holiday your teacher prefers.",
       "starters": [
-        "It looks too…",
+        "It sounds too…",
         "I wouldn't like…",
         "What do you prefer?"
       ],
-      "constraint": "Opinion phrases ('I wouldn't like', 'It looks too')."
+      "constraint": "Opinion phrases ('I wouldn't like', 'It sounds too')."
     }
   },
   {
@@ -25765,18 +25765,18 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of students studying together in a library. Ask the student to describe it.",
-      "constraint": "Present continuous and 'seem'."
+      "prompt": "Ask the student to imagine students studying together in a library. Ask what they might be working on and how they might feel.",
+      "constraint": "Present continuous and 'might be'."
     },
     "student": {
       "prompt": "Tell your teacher how you prefer to study.",
       "goal": "Find out how your teacher studied.",
       "starters": [
-        "They seem to be…",
+        "They might be…",
         "I prefer to…",
         "How did you study?"
       ],
-      "constraint": "Present continuous and 'seem'."
+      "constraint": "Present continuous and 'might be'."
     }
   },
   {
@@ -25785,7 +25785,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a person cycling to work in the city. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a person cycling to work in the city. Ask what the journey might be like and what the advantages and disadvantages might be.",
       "constraint": "Advantages ('It's good for', 'It's faster')."
     },
     "student": {
@@ -25805,7 +25805,7 @@
     "level": "B1",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Describe a photo of a family watching TV together. Ask the student to describe it.",
+      "prompt": "Ask the student to imagine a family watching TV together. Ask what they might be watching, saying and feeling.",
       "constraint": "Present continuous and 'enjoying'."
     },
     "student": {
@@ -26545,18 +26545,18 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a family eating at a restaurant and a family cooking at home. Ask which is more enjoyable.",
-      "constraint": "Comparing photos ('whereas', 'both', 'it seems')."
+      "prompt": "Ask the student to imagine two meals: a family eating at a restaurant and a family cooking at home. Ask what each might be like, then which is more enjoyable.",
+      "constraint": "Comparing scenes ('whereas', 'both', 'it seems')."
     },
     "student": {
       "prompt": "Tell your teacher if eating out or cooking at home is more enjoyable.",
       "goal": "Find out which your teacher prefers.",
       "starters": [
         "Whereas at home…",
-        "Both look…",
+        "Both could be…",
         "Which do you prefer?"
       ],
-      "constraint": "Comparing photos ('whereas', 'both', 'it seems')."
+      "constraint": "Comparing scenes ('whereas', 'both', 'it seems')."
     }
   },
   {
@@ -26565,7 +26565,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: someone working in an office and someone working outdoors. Ask which job is more rewarding.",
+      "prompt": "Ask the student to imagine two workers: someone working in an office and someone working outdoors. Ask what each day might be like, then which job is more rewarding.",
       "constraint": "Speculating ('might find', 'must be')."
     },
     "student": {
@@ -26585,7 +26585,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a crowded city street and a quiet village. Ask where it's better to grow up.",
+      "prompt": "Ask the student to imagine two places: a crowded city street and a quiet village. Ask what growing up in each is like, then where it's better to grow up.",
       "constraint": "Comparing ('more opportunities', 'safer', 'on the other hand')."
     },
     "student": {
@@ -26605,7 +26605,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a student studying alone and a group studying together. Ask which is more effective.",
+      "prompt": "Ask the student to imagine two students: one studying alone and a group studying together. Ask what each might gain or lose, then which is more effective.",
       "constraint": "Evaluating ('more effective', 'distracting')."
     },
     "student": {
@@ -26625,7 +26625,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: people shopping in a market and people shopping online. Ask which experience is better.",
+      "prompt": "Ask the student to imagine two shopping trips: people shopping in a market and people shopping online. Ask what each experience might be like, then which is better.",
       "constraint": "Contrasting ('whereas', 'convenient', 'personal')."
     },
     "student": {
@@ -26645,7 +26645,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a musician playing alone and a band performing. Ask what pressures each might face.",
+      "prompt": "Ask the student to imagine two musicians: one playing alone and a band performing. Ask what pressures each might face.",
       "constraint": "Speculating ('might be under pressure', 'must feel')."
     },
     "student": {
@@ -26665,7 +26665,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a child playing with a tablet and a child playing outside. Ask what each child gains.",
+      "prompt": "Ask the student to imagine two children: one playing with a tablet and one playing outside. Ask what each might be doing and feeling, then what each gains.",
       "constraint": "Evaluating benefits ('develop', 'social skills')."
     },
     "student": {
@@ -26685,7 +26685,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: someone travelling by train and someone by car. Ask which journey is more enjoyable.",
+      "prompt": "Ask the student to imagine two journeys: someone travelling by train and someone by car. Ask what each might be like, then which is more enjoyable.",
       "constraint": "Comparing experiences ('relaxing', 'freedom')."
     },
     "student": {
@@ -26705,7 +26705,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a traditional wedding and a small modern one. Ask why couples choose each.",
+      "prompt": "Ask the student to imagine two weddings: a traditional wedding and a small modern one. Ask what each might be like, then why couples choose each.",
       "constraint": "Speculating on motives ('They may want', 'It could be')."
     },
     "student": {
@@ -26725,7 +26725,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: an elderly person learning to use a computer and a teenager teaching them. Ask what each learns.",
+      "prompt": "Ask the student to imagine two people: an elderly person learning to use a computer and a teenager teaching them. Ask what each might be thinking and what each learns.",
       "constraint": "Discussing learning ('pick up', 'patience')."
     },
     "student": {
@@ -26745,7 +26745,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a volunteer cleaning a beach and someone donating money online. Ask which helps more.",
+      "prompt": "Ask the student to imagine two ways of helping: a volunteer cleaning a beach and someone donating money online. Ask what each involves, then which helps more.",
       "constraint": "Evaluating impact ('more direct', 'long-term')."
     },
     "student": {
@@ -26765,7 +26765,7 @@
     "level": "B2+",
     "category": "Long Turn",
     "teacher": {
-      "prompt": "Compare two photos: a chef in a busy kitchen and a baker at dawn. Ask which job is more demanding.",
+      "prompt": "Ask the student to imagine two jobs: a chef in a busy kitchen and a baker at dawn. Ask what each day is like, then which is more demanding.",
       "constraint": "Comparing demands ('gruelling', 'unsociable hours')."
     },
     "student": {
