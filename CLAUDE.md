@@ -172,6 +172,9 @@ delete, move or rename them without the owner's instruction):
   `--ac` (deep, for text on cream) and `--br` (bright, for chips on navy);
   buttons, focus rings, the selected menu item, the filtered category and
   the card's top edge all follow from those, on both pages. There is no
+  Each Collection also has its own page colour and background pattern (the original WaffleBrain look): section 8 of
+  `style.css` sets `--hue`, `--po` (pattern strength), `--tl`/`--td` (light/dark tint) and a mask pattern per Collection
+  (General is the default look: the Student page removes `data-collection` for it, so its rules also match `body:not([data-collection])`).
   separate Student Collection palette — a Collection looks the same accent
   colour on Teacher and Student. Student-only styling (for example the
   Waffle Starters box tint) may exist for elements that are part of the
