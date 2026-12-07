@@ -93,15 +93,15 @@ kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radi
 }
 html[data-view="compact"] #app { max-width: 460px; }
 .board, .work, header, .selector-bar, .student-selectors, .student-row { display: contents; }
-#app > * , .work > *, .board > * { order: 5; }
+:where(#app > *, .work > *, .board > *) { order: 5; }   /* zero specificity: the ordered rules below win */
 
 .logo-link { order: 1; display: flex; flex: 0 0 auto; }
 .logo-img { display: block; width: 62px; height: 52px; background: var(--logo-compact) center / contain no-repeat; }
 .version-nav { order: 2; margin-left: auto; }
 .tools { order: 3; display: flex; gap: 6px; align-items: center; }
 .board-tag, .board-foot, .intro { display: none; }
-.waffle-select { order: 4; flex: 1 1 170px; position: relative; min-width: 0; }
-#category-select, #topic-select { order: 4; flex: 1 1 170px; min-width: 0; }
+.waffle-select { order: 4; flex: 1 1 54%; position: relative; min-width: 0; }
+#category-select, #topic-select { order: 4; flex: 1 1 38%; min-width: 0; }
 .control-label, .waffle-select-label { display: none; }
 #level-seg { order: 5; flex: 1 1 100%; }
 #prompt-card { order: 6; flex: 1 1 100%; }
@@ -138,7 +138,7 @@ html[data-theme="light"] .theme-btn svg circle { fill: none; stroke: currentColo
   background: var(--select-bg); color: var(--select-ink); border-radius: 4px; font-weight: 700; font-size: 15px; text-align: left;
 }
 html[data-theme="light"] .waffle-trigger { border: 1.5px solid var(--line); }
-.waffle-trigger-icon { font-size: 16px; }
+.waffle-trigger-icon { font-size: 16px; flex: none; }
 .waffle-trigger-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .waffle-premium-tag, .waffle-option-premium { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; background: var(--navy); color: var(--cream); padding: 1px 5px; border-radius: 2px; }
 .waffle-trigger-chevron svg { width: 12px; height: 8px; display: block; }
@@ -292,7 +292,7 @@ html[data-view="compact"] footer { display: none; }
   html:not([data-view="compact"]) .waffle-select { flex: 0 0 auto; }
   html:not([data-view="compact"]) .waffle-trigger { display: none; }
   html:not([data-view="compact"]) .waffle-list, html:not([data-view="compact"]) .waffle-list[hidden] {
-    display: block !important; position: static; width: auto; box-shadow: none; background: transparent; padding: 0; max-height: none; overflow: visible;
+    display: block !important; position: static; width: auto; width: auto; box-shadow: none; background: transparent; padding: 0; max-height: none; overflow: visible;
   }
   html:not([data-view="compact"]) .waffle-group { margin: 14px 6px 4px; }
   html:not([data-view="compact"]) .waffle-group:first-child { margin-top: 0; }

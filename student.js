@@ -579,7 +579,7 @@ function renderTopicSelect(list) {
   const sel = document.getElementById('topic-select');
   if (!sel) return;
   sel.innerHTML = '';
-  const opts = [['', 'All'], ...list.map(c => [c, c])];
+  const opts = [['', 'All topics'], ...list.map(c => [c, c])];
   if (state.category && !list.includes(state.category)) opts.push([state.category, state.category]);
   opts.forEach(([value, label]) => {
     const o = document.createElement('option');

@@ -212,12 +212,12 @@ function categoriesFor(collectionId, level) {
 
 // Rebuilds the Category menu for the Collection and the CURRENT level. If
 // the selected category has no Waffles there (e.g. Kids › Gaming & Pixel
-// Worlds, then switching to B2+), the selection falls back to All Categories.
+// Worlds, then switching to B2+), the selection falls back to All activities.
 function renderCategoryOptions(collectionId) {
   const current = categorySelect.value;
   const list = categoriesFor(collectionId, currentLevel);
   categorySelect.innerHTML = '';
-  [['', 'All Categories'], ...list.map(c => [c, c])].forEach(([value, label]) => {
+  [['', 'All activities'], ...list.map(c => [c, c])].forEach(([value, label]) => {
     const opt = document.createElement('option');
     opt.value = value;
     opt.textContent = label;
@@ -659,7 +659,7 @@ levelSelect.addEventListener('change', () => {
   localStorage.setItem('wb_level', currentLevel);
   updateLevelDisplay();
   // The new level may not have the selected category: rebuild the menu
-  // (falls back to All Categories if so, and the teacher is told).
+  // (falls back to All activities if so, and the teacher is told).
   const previousCategory = getFilter();
   renderCategoryOptions(currentCollection);
   if (previousCategory && getFilter() === '') {

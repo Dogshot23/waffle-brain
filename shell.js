@@ -28,8 +28,8 @@
     if (meta) meta.setAttribute('content', THEME_COLOR[t]);
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(t === 'light'));
-      themeBtn.setAttribute('aria-label', t === 'light' ? 'Light theme. Switch to dark theme' : 'Dark theme. Switch to light theme');
-      themeBtn.title = t === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      themeBtn.setAttribute('aria-label', 'Light theme');   // fixed name + aria-pressed = state (never both change)
+      themeBtn.title = 'Switch between dark and light theme';
     }
     scheduleFit();
   }
@@ -51,7 +51,6 @@
   function syncViewBtn() {
     if (!viewBtn) return;
     viewBtn.textContent = isCompact() ? 'Full view' : 'Compact view';
-    viewBtn.setAttribute('aria-pressed', String(isCompact()));
   }
   if (viewBtn) {
     viewBtn.addEventListener('click', function () {
