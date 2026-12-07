@@ -251,4 +251,4 @@ delete, move or rename them without the owner's instruction):
   Access — $9.99" (and the matching menu note). The real Stripe price lives in
   the `PRICE_ID` Netlify variable and cannot be checked from this repo; if it
   ever changes, update `collections.js` (group note) and `index.html`.
-- `sw.js` `CACHE_VERSION` is `v3`; add any new file to `PRECACHE` and bump it.
+- `sw.js` `CACHE_VERSION` is `v4`; add any new file to `PRECACHE` and bump it.

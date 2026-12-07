@@ -16,7 +16,7 @@
 //  change here (network-first always fetches them).
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE = `wafflebrain-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -35,7 +35,6 @@ const PRECACHE = [
   'studentSupport.js',
   'data/waffles.json',
   'manifest.json',
-  'images/logo.png',
   'images/logo-clean.png',
   'images/logo-clean-light.png',
   'images/favicon.ico',
