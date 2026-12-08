@@ -5,6 +5,8 @@ main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
 h1, h2 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
 h1 { font-size: 2rem; margin: .4rem 0 .2rem; }
 h2 { font-size: 1.25rem; margin: 2rem 0 .4rem; }
+h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 1.05rem; margin: 1.2rem 0 .2rem; }
+li { margin: .35rem 0; }
 .updated { opacity: .75; font-size: .9rem; }
 a { color: #3B5BDB; }
 .back { display: inline-block; margin-bottom: .5rem; }
