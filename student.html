@@ -6,7 +6,7 @@
 <!-- Security: only this site, Google Fonts and Google Analytics may load
      scripts, styles, fonts and images. If you add an inline <style>/<script>
      or a new outside service, update this policy (see CLAUDE.md). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>WaffleBrain — Student</title>
 <meta name="description" content="Free speaking prompts for online ESL teachers: 2,300+ conversation-starting Waffles for General English, Business, Kids, IELTS, Cambridge, Travel, Debate, Medical, Hospitality and Conversation Club, at three levels from A1 to B2+.">
@@ -27,12 +27,9 @@
 <meta name="twitter:description" content="2,300+ speaking prompts for online ESL lessons — 1,600+ of them free. 10 collections, three levels from A1 to B2+. One click and your student is talking.">
 <meta name="twitter:image" content="https://wafflebrain.com/images/og-image.png">
 <meta name="twitter:image:alt" content="WaffleBrain logo with its collections of speaking prompts">
-<!-- Google tag (gtag.js); set-up in analytics.js -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-87ZVSS7Q5N"></script>
+<!-- Visit statistics (Cloudflare Web Analytics), see analytics.js -->
 <script src="analytics.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
@@ -127,7 +124,7 @@
       <button id="next-btn" disabled>Next Waffle <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
 
-    <footer>Press <kbd>Space</kbd> for a new Waffle</footer>
+    <footer>Press <kbd>Space</kbd> for a new Waffle <p class="footer-more"><a href="privacy.html">Privacy</a></p></footer>
 
     <div class="visually-hidden" id="waffle-live" role="status" aria-live="polite" aria-atomic="true"></div>
   </main>
