@@ -7,16 +7,15 @@
 //  • Online, every request still goes to the network first, so teachers
 //    always get the newest version; each fresh copy is saved for later.
 //  • Offline, the saved copy is used instead.
-//  • Google Fonts are saved too (so offline pages keep their fonts);
-//    Google Analytics and the separate /wafflebrain-kids/ app are left
-//    alone.
+//  • The fonts are served from this site and saved too, so offline
+//    pages keep them. The separate /wafflebrain-kids/ app is left alone.
 //
 //  When you add, rename or remove a file the pages need, update PRECACHE
 //  below and bump CACHE_VERSION. Ordinary content or code edits need no
 //  change here (network-first always fetches them).
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE = `wafflebrain-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -35,6 +34,13 @@ const PRECACHE = [
   'studentSupport.js',
   'data/waffles.json',
   'manifest.json',
+  'privacy.html',
+  'privacy.css',
+  'fonts/fonts.css',
+  'fonts/fraunces-latin.woff2',
+  'fonts/fraunces-latin-ext.woff2',
+  'fonts/plus-jakarta-sans-latin.woff2',
+  'fonts/plus-jakarta-sans-latin-ext.woff2',
   'images/logo-clean.png',
   'images/logo-clean-light.png',
   'images/favicon.ico',
@@ -62,18 +68,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Google Fonts: saved copy first (font files never change), else network.
-  if (FONT_HOSTS.includes(url.hostname)) {
-    event.respondWith(cacheFirst(req));
-    return;
-  }
 
   // Only this site's own files; never the separate Kids app.
   if (url.origin !== self.location.origin) return;
@@ -99,13 +97,4 @@ async function networkFirst(req) {
     }
     throw err;
   }
-}
-
-async function cacheFirst(req) {
-  const cache = await caches.open(CACHE);
-  const saved = await cache.match(req);
-  if (saved) return saved;
-  const res = await fetch(req);
-  if (res.ok || res.type === 'opaque') cache.put(req, res.clone());
-  return res;
 }
