@@ -21,8 +21,10 @@ naturally about something interesting, and to give that talk somewhere to go.
 - **The Teacher side creates the interesting situation.**
 - **The Student side turns that situation into a natural student → teacher
   conversation.** The student is talking *with* the teacher — sharing,
-  asking, comparing — not completing a hypothetical exercise, solving a
-  dilemma, performing a roleplay, or answering a standalone question.
+  asking, comparing — not completing a worksheet exercise. (Editorial
+  update, Dec 2026: a short, natural, direct question is a perfectly good
+  Student Prompt. The Goal and the Starters carry the "with the teacher"
+  part; see *Student Prompt* below.)
 
 The models:
 - **Teacher side:** the simplicity and immediacy of the General English
@@ -43,9 +45,10 @@ Every Waffle must pass all three:
    and immediately start a natural conversation?
 2. **The starter test** — Does this *start* a conversation, or does it
    *conduct* an activity?
-3. **The "with the teacher" test** (Student side) — Is it obvious the student is starting a
-   conversation *with the teacher*, and what they want to find out about the
-   teacher's side?
+3. **The "with the teacher" test** (Student side) — Taken together, do the
+   Prompt, Goal and Starters make it obvious the student can start a
+   conversation *with the teacher* and what they want to find out about the
+   teacher's side? (The Prompt alone need not mention the teacher.)
 
 If a Waffle needs several instructions, stages, explanations or teacher
 decisions before the talking can begin, it has drifted from a Waffle into an
@@ -100,21 +103,31 @@ This is the model to use.
   *"Student names at least 3 items"*.
 
 ### Student Prompt
-- One short, natural invitation to talk **with the teacher**.
-- Preferred forms: *Ask your teacher about…*, *Tell your teacher about…*,
-  *Tell your teacher what…*, *Ask your teacher what they think about…*,
-  *Describe to your teacher…*, *Explain to your teacher…*,
-  *Talk to your teacher about…*.
-- Other natural constructions are fine when they sound better — *Talk about
-  a time…*, *Describe something you…*, *Explain what you would…* — as long as
-  it is clear the student is talking with the teacher. The rule is about
-  conversational function, not a fixed template; do not force every prompt
-  into "Ask your teacher" / "Tell your teacher".
-- Not a standalone question for the student to answer ("Would you try
-  them?"), not a worksheet instruction, not a roleplay set-up.
-- The scenario can live here in a few words when needed:
-  *"Tell your teacher what you'd do if a boy kicked a robot that keeps saying
-  'Help, please.'"*
+- One short, natural prompt that the student can answer and then talk
+  about **with the teacher**.
+- **Natural direct questions are generally preferred** and need nothing added:
+  *Do you think kids should get paid for doing chores?* · *Which is more
+  important: being clever or being kind?* · *What do you like to take photos
+  of?* · *What would you do if…?*
+- Use a natural mixture of forms across a Collection: direct and open
+  discussion questions; storytelling invitations (*Tell me about a time
+  you…*, *Have you ever…?*, *Think of a time when…*, *Describe…*);
+  hypotheticals; short speaking challenges. Do not swap one repetitive
+  template for another.
+- Keep an **explicit instruction** where it genuinely helps the learner:
+  roleplay, storytelling, complex hypothetical situations and multi-part
+  speaking tasks (*Roleplay: you are in a café. Order…*).
+- Do **not** add redundant framing such as "Tell your teacher…", "Explain
+  your opinion to your teacher…" or "Discuss your answer with your teacher…".
+  The separate **YOUR GOAL** panel gives the communicative objective and the
+  Starters give language support.
+- **Keep a reference to the teacher** where the student is genuinely
+  discovering something about the teacher or starting a conversation with
+  them (*Ask your teacher what they do when…*, *Is it harder to be young now
+  than when your teacher was young?*).
+- Use natural British English (international usage is accepted). Keep the
+  proficiency level, age and pedagogical purpose of the Waffle.
+- Never a worksheet instruction.
 
 ### Student Goal
 A **conversation goal**, not a learning objective or activity outcome.
@@ -173,8 +186,8 @@ teacher script, or mini lesson — on either side.
 - activity objectives, success criteria or quotas ("mention at least
   three…", "put them in order") — including in the Student Goal
 - long lists of options for the student to process
-- Student Prompts that are standalone questions or exercises rather than a
-  conversation with the teacher
+- Student Prompts that read like worksheet exercises, or that pile on
+  instructions around an otherwise complete question
 - Starters that are grammar or sentence-completion frames
 
 A short roleplay set-up is fine on the Teacher side when it is one sentence
@@ -292,13 +305,17 @@ model; most existing records pre-date it.
 X, then challenge Y), `Quick:` and `Stuck:` lines. That is a teacher script.
 Reduce it to one Teacher Prompt; let the teacher's own follow-up do the rest.
 
-**Drift example — Student side:** *"Your friend always leaves the game when
-they're losing. What would you say to them?"* with Starters
-*"I think…, because…"* and no Goal. That is a standalone question for the
-student to answer. Make it a conversation with the teacher: *"Tell your
-teacher what you'd say to a friend who always quits when they're losing."* ·
-Goal: *Find out what your teacher would say.* · Starters: *"I'd just say…"* ·
-*"It's not fun when…"* · *"What would you do?"*
+**Drift example — Student side (updated Dec 2026):** *"Your friend always
+leaves the game when they're losing. What would you say to them?"* with
+Starters *"I think…, because…"* and no Goal. The prompt is fine as it is; the
+drift is the missing Goal and the sentence-frame Starters. Fix it with a Goal
+and conversational Starters: Goal: *Find out what your teacher would say.* ·
+Starters: *"I'd just say…"* · *"It's not fun when…"* · *"What would you do?"*
+
+**Direct-question example (Dec 2026)** — Kids · B1: Student Prompt: *Do you
+think kids should get paid for doing chores?* · Goal: *Find out if your teacher
+got pocket money.* · Starters: *"Kids should…"* · *"It's fair because…"* ·
+*"Did you get pocket money?"*
 
 ---
 
@@ -327,3 +344,18 @@ Goal: *Find out what your teacher would say.* · Starters: *"I'd just say…"* �
   - `WaffleBrain Prompt Rewrite/` (the 2026-07 conversion style guides)
   - `data/waffle_system_spec.md` (old menu spec; its use of "Waffle" to mean
     a Collection is obsolete)
+
+---
+
+## Editorial update — December 2026 (linguistic pass)
+
+- Student Prompts were mechanically generated from Teacher Prompts
+  ("Tell your teacher if…", "Talk to your teacher about whether…"). They were
+  rewritten as natural, direct British English. This document now
+  allows — and generally prefers — natural standalone questions on the Student
+  side.
+- The sentence "Student Prompt = a standalone question is not allowed" in
+  earlier versions is withdrawn; the "with the teacher" idea now lives
+  mainly in the Goal and the Starters.
+- Rollback: the pre-edit database is `audit_linguistic/backup/waffles_ORIGINAL_main_3f24924.json`
+  (identical to production `main` at 3f24924).
