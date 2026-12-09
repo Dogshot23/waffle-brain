@@ -442,7 +442,6 @@ function renderPrompt(entry) {
 // plain link (the standalone Student Waffles).
 function updateStudentLink() {
   if (!studentLink) return;
-  if (currentCollection === 'general') { studentLink.href = 'student.html'; return; }
   const params = new URLSearchParams({ collection: currentCollection, level: currentLevel });
   if (getFilter()) params.set('category', getFilter());
   studentLink.href = `student.html?${params}`;

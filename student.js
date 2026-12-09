@@ -18,10 +18,11 @@
 //  teacher text or Language Focus. (A record without a Goal or Starters has
 //  those sections hidden.)
 //
-//  General English is a special case. Its 30 Student Waffles live in
-//  studentSupport.js, are not tagged with a Level or Topic, and are shown as
-//  one mixed set; the Level and Topic controls are replaced by a note. (The
-//  520 General English records in waffles.json are not used here.)
+//  General English works like every other Collection (Level + Topic, 520
+//  records). Its original 30 standalone Student Waffles (studentSupport.js)
+//  are kept as one extra Topic, "Classic Waffles", offered at every Level.
+//  Old links keep working: the plain student.html opens General English, and
+//  an old pop-out link (?waffle=N with no level) opens that Classic Waffle.
 //
 //  A Level + Topic with no Waffles (e.g. Kids › Gaming & Pixel Worlds at
 //  B2+) shows a "No Waffles here yet" message. It never falls back to
@@ -103,6 +104,7 @@ function levelWords(collectionId, level) {
 // Chips are the categories that really have Waffles for the Collection +
 // Level, in the order they first appear in waffles.json — except that these
 // (shared by General English and Business) keep the Teacher page's order.
+const CLASSIC = 'Classic Waffles';   // the 30 standalone Waffles (studentSupport.js)
 const TOPIC_ORDER = ['Everyday Situations', 'Simple Roleplay', 'Describe',
                      'Choose and Create', 'Explain and Show', 'Guided Stories'];
 
@@ -114,8 +116,10 @@ function topicsFor(collectionId, level) {
     const i = TOPIC_ORDER.indexOf(c);
     return i === -1 ? TOPIC_ORDER.length + firstSeen.indexOf(c) : i;
   };
-  return [...new Set(inCollection.filter(w => w.level === level).map(w => w.category))]
+  const topics = [...new Set(inCollection.filter(w => w.level === level).map(w => w.category))]
     .sort((a, b) => rank(a) - rank(b));
+  if (collectionId === 'general') topics.push(CLASSIC);
+  return topics;
 }
 
 function topicLabelFor(collection) {
@@ -134,6 +138,7 @@ function findCollection(id) {
 }
 
 const isGeneral = () => state.collection === 'general';
+const isClassic = () => isGeneral() && state.category === CLASSIC;
 
 // Reads ?collection=…&level=…&category=… An unknown Collection is treated as
 // General English; a missing or unknown Level becomes the default Level (it is
@@ -148,17 +153,17 @@ function readUrl() {
   const level = (params.get('level') || '').replace(' ', '+');
   state.level = LEVELS.includes(level) ? level : DEFAULT_LEVEL;
 
-  state.category = isGeneral() ? '' : (params.get('category') || '');
+  state.category = params.get('category') || '';
 
   // Optional ?waffle=… (used by the pop-out window): show this exact Waffle first.
   // General English: its position in the 30 standalone Waffles; otherwise its id.
   const wanted = parseInt(params.get('waffle'), 10);
   pendingWaffle = Number.isInteger(wanted) ? wanted : null;
+  // Old pop-out link: General English, no level = a position in the 30 Classic Waffles.
+  if (isGeneral() && !params.has('level') && !state.category && pendingWaffle !== null) state.category = CLASSIC;
 }
 
-// General English keeps a plain link, like the Teacher page's Student link.
 function currentSearch() {
-  if (isGeneral()) return '';
   const params = new URLSearchParams({ collection: state.collection, level: state.level });
   if (state.category) params.set('category', state.category);
   return `?${params}`;
@@ -279,10 +284,11 @@ function toStudentWaffle(w) {
 }
 
 function refresh() {
+  mixedNote.hidden = !isClassic();
   waffleHistory.length = 0;
   currentWaffle = null;
 
-  if (isGeneral()) {
+  if (isClassic()) {
     pool = WAFFLES;
     if (pendingWaffle !== null && pool[pendingWaffle]) {
       const w = pool[pendingWaffle];
@@ -372,13 +378,6 @@ function renderCollectionList() {
     li.append(icon, label);
 
     const note = [];
-    if (c.id === 'general') {
-      const tag = document.createElement('span');
-      tag.className = 'waffle-option-tag';
-      tag.textContent = 'Mixed';
-      li.appendChild(tag);
-      note.push('mixed set');
-    }
     if (c.isPremium) {
       const tag = document.createElement('span');
       tag.className = 'waffle-option-premium';
@@ -666,10 +665,9 @@ emptyAllBtn.addEventListener('click', () => {
 function renderAll() {
   renderTrigger();
   renderCollectionList();
-  // General English: one mixed set, so no Level / Topic controls.
-  levelRow.hidden = topicRow.hidden = isGeneral();
-  mixedNote.hidden = !isGeneral();
-  if (!isGeneral()) { renderLevelSeg(); renderChips(); }
+  levelRow.hidden = topicRow.hidden = false;
+  mixedNote.hidden = !isClassic();   // Classic Waffles are level-agnostic
+  renderLevelSeg(); renderChips();
 }
 
 // ── Keyboard focus after mouse use ────────────
@@ -702,7 +700,7 @@ window.WBShellState = () => ({
   collection: state.collection,
   level:      state.level,
   category:   state.category,
-  waffle:     !currentWaffle ? '' : (isGeneral() ? WAFFLES.indexOf(currentWaffle) : currentWaffle.id),
+  waffle:     !currentWaffle ? '' : (isClassic() ? WAFFLES.indexOf(currentWaffle) : currentWaffle.id),
 });
 
 // ── Init ──────────────────────────────────────
@@ -721,11 +719,11 @@ fetch('data/waffles.json')
   })
   .then(data => {
     allWaffles = data;
-    if (!isGeneral()) { renderChips(); refresh(); }
+    renderChips(); refresh();
   })
   .catch(err => {
     loadFailed = true;
-    if (!isGeneral()) refresh();
+    refresh();
     console.error('[WaffleBrain]', err);
   });
 

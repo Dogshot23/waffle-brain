@@ -247,7 +247,7 @@ delete, move or rename them without the owner's instruction):
   Level, Activity and all state logic are unchanged and keep their old IDs.
 - Pop-out: opens `index.html|student.html?collection&level&category&waffle=<id>&view=compact`
   in a small window. `?waffle=` is used once, only if it belongs to that
-  Collection/level/category (Student General = index into its 30 Waffles).
+  Collection/level/category (Student General: an id, except the "Classic Waffles" topic = index into the 30 studentSupport.js Waffles).
 - Prompt text is only shrunk down to sensible floors (Teacher 22px desktop /
   19px compact); beyond that the page scrolls naturally.
 - Price wording: the only price in the app is the paywall button "Unlock Lifetime
