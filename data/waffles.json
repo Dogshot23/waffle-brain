@@ -311,11 +311,11 @@
     "student": {
       "prompt": "A tourist is visiting your town. Explain where they should go, what they should see and how they should travel.",
       "constraint": "Student uses 'should' to give at least 2 recommendations with a reason.",
-      "goal": "Find out what your teacher would like to visit.",
+      "goal": "Give a plan your teacher could follow around your town.",
       "starters": [
-        "First, you should see…",
-        "Take the…",
-        "Do you want to visit my town?"
+        "First, you should see...",
+        "Then take the...",
+        "Does that sound good?"
       ]
     }
   },
@@ -9271,11 +9271,11 @@
     "student": {
       "prompt": "Create a new tradition for your family or friend group.",
       "constraint": "Compare it with an existing tradition and explain what gap it fills.",
-      "goal": "Find out if your teacher has a favourite tradition.",
+      "goal": "Invent a tradition your teacher would want to join.",
       "starters": [
-        "Every year we could…",
-        "It would bring…",
-        "Do you have a tradition?"
+        "Every year we could...",
+        "It would bring us...",
+        "Would you join in?"
       ]
     }
   },
@@ -12849,12 +12849,12 @@
       "constraint": "Polite requests and complaints ('Could you tell me…?', 'I'd like to know…')."
     },
     "student": {
-      "prompt": "How would you complain to a supplier whose delivery is a week late?",
-      "goal": "See how your teacher would complain about a late order.",
+      "prompt": "Your supplier's delivery is a week late. Call them to find out what happened and when it will arrive.",
+      "goal": "Find out when your delivery will arrive.",
       "starters": [
-        "I'd call and say…",
-        "I'd stay polite, but…",
-        "Would you get angry?"
+        "Could you tell me what happened?",
+        "I'd like to know when…",
+        "Can you send it sooner?"
       ],
       "constraint": "Polite requests and complaints ('Could you tell me…?', 'I'd like to know…')."
     }
@@ -12869,12 +12869,12 @@
       "constraint": "Giving advice ('You should', 'You'd better', 'If I were you')."
     },
     "student": {
-      "prompt": "What's the best advice you'd give someone on their first day at your company?",
-      "goal": "Find out what advice your teacher got on their first day.",
+      "prompt": "A new colleague is nervous on their first day at your company. Give them some tips.",
+      "goal": "Help a nervous new colleague feel better.",
       "starters": [
         "If I were you, I'd…",
         "You should definitely…",
-        "What was your first day like?"
+        "What worries you most?"
       ],
       "constraint": "Giving advice ('You should', 'You'd better', 'If I were you')."
     }
@@ -13109,12 +13109,12 @@
       "constraint": "Negotiation verbs ('propose', 'compromise', 'meet halfway', 'agree to')."
     },
     "student": {
-      "prompt": "How would you ask for a pay rise, and what would you accept instead?",
-      "goal": "Find out how your teacher would negotiate a raise.",
+      "prompt": "You would like a pay rise. Ask your manager for one. If the answer is no, see what else you can get.",
+      "goal": "Get something useful from your manager.",
       "starters": [
-        "I'd propose…",
-        "If money's not possible…",
-        "Have you ever asked for one?"
+        "I'd like to talk about my pay.",
+        "If a rise isn't possible, could we…?",
+        "Would you consider…?"
       ],
       "constraint": "Negotiation verbs ('propose', 'compromise', 'meet halfway', 'agree to')."
     }
@@ -13129,12 +13129,12 @@
       "constraint": "Conditional bargaining ('If you…, we could…', 'provided that', 'as long as')."
     },
     "student": {
-      "prompt": "How would you respond if a big client demanded a 20% discount?",
-      "goal": "Find out where your teacher would draw the line.",
+      "prompt": "A big client wants a 20% discount, or they will go elsewhere. You are the supplier. Respond to the client.",
+      "goal": "Keep the client without losing too much.",
       "starters": [
-        "As long as they…",
+        "I appreciate you telling me.",
         "We could offer…",
-        "Would you just say yes?"
+        "As long as you…"
       ],
       "constraint": "Conditional bargaining ('If you…, we could…', 'provided that', 'as long as')."
     }
@@ -14049,12 +14049,12 @@
       "constraint": "'There is/are' and prepositions ('on the floor', 'under the bed')."
     },
     "student": {
-      "prompt": "What was your bedroom like when you were a child?",
+      "prompt": "Imagine a child's messy bedroom. What is in it, and where are things?",
       "goal": "Find out if your teacher was a tidy child.",
       "starters": [
-        "There were toys…",
-        "Under my bed…",
-        "Were you tidy?"
+        "There are toys…",
+        "Under the bed…",
+        "Was your room like that?"
       ],
       "constraint": "'There is/are' and prepositions ('on the floor', 'under the bed')."
     }
@@ -14269,12 +14269,12 @@
       "constraint": "Present continuous and 'might be' ('They might be enjoying')."
     },
     "student": {
-      "prompt": "Do you ever cook with your family? Who does most of the cooking?",
+      "prompt": "Imagine a family cooking together. What might each person be doing, saying and feeling?",
       "goal": "Find out who cooks in your teacher's home.",
       "starters": [
-        "In my family…",
         "They might be…",
-        "Who cooks at home?"
+        "She's probably saying…",
+        "Who cooks at your home?"
       ],
       "constraint": "Present continuous and 'might be' ('They might be enjoying')."
     }
@@ -14289,11 +14289,11 @@
       "constraint": "Paraphrasing unknown words ('It's a kind of', 'the thing you use to')."
     },
     "student": {
-      "prompt": "What's the busiest journey you regularly make? What's it like?",
-      "goal": "Compare your journeys with your teacher's.",
+      "prompt": "Imagine a crowded train at rush hour. What might the passengers be thinking and feeling?",
+      "goal": "Compare it with your teacher's journeys.",
       "starters": [
-        "It's always packed…",
-        "It's a kind of…",
+        "They might be thinking…",
+        "They look…",
         "Is your journey busy?"
       ],
       "constraint": "Paraphrasing unknown words ('It's a kind of', 'the thing you use to')."
@@ -14529,11 +14529,11 @@
       "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'probably')."
     },
     "student": {
-      "prompt": "How have eating habits changed, and does it matter?",
+      "prompt": "Imagine two people eating: a family together and a person alone at a desk. How might each feel, and why?",
       "goal": "Find out how often your teacher eats with others.",
       "starters": [
         "They must be…",
-        "These days, people…",
+        "They could be feeling…",
         "Do you eat together much?"
       ],
       "constraint": "Speculating on feelings ('They must be', 'could be feeling', 'probably')."
@@ -14669,12 +14669,12 @@
       "constraint": "Asking for things ('Can I have…?', 'How much is…?')."
     },
     "student": {
-      "prompt": "How would you buy a train ticket in a new country?",
-      "goal": "Find out how your teacher usually travels.",
+      "prompt": "You're at a train station. Buy a return ticket to the next city.",
+      "goal": "Buy a return ticket.",
       "starters": [
-        "Can I have…?",
+        "Can I have a return ticket…?",
         "How much is it?",
-        "Do you like trains?"
+        "What time is the next train?"
       ],
       "constraint": "Asking for things ('Can I have…?', 'How much is…?')."
     }
@@ -14709,12 +14709,12 @@
       "constraint": "Giving directions ('Go straight', 'Turn left', 'It's next to')."
     },
     "student": {
-      "prompt": "Explain how to get from your home to your favourite café.",
-      "goal": "Find out if your teacher gets lost easily.",
+      "prompt": "A tourist is lost and asks you the way. Help them find the nearest station.",
+      "goal": "Help the tourist find the station.",
       "starters": [
         "Go straight…",
         "Turn left at…",
-        "Do you get lost?"
+        "Where do you want to go?"
       ],
       "constraint": "Giving directions ('Go straight', 'Turn left', 'It's next to')."
     }
@@ -14729,12 +14729,12 @@
       "constraint": "Polite requests ('I have a booking', 'Could I have…?')."
     },
     "student": {
-      "prompt": "What's the best hotel or place you've ever stayed in?",
-      "goal": "Find out where your teacher likes to stay on holiday.",
+      "prompt": "You arrive at your hotel. Check in with the receptionist.",
+      "goal": "Check in at the hotel.",
       "starters": [
-        "It had…",
-        "My room was…",
-        "Where do you like to stay?"
+        "I have a booking…",
+        "Could I have…?",
+        "What time is breakfast?"
       ],
       "constraint": "Polite requests ('I have a booking', 'Could I have…?')."
     }
@@ -14789,12 +14789,12 @@
       "constraint": "Ordering food ('I'd like', 'Can I have…?', 'The bill, please')."
     },
     "student": {
-      "prompt": "What would you order for breakfast in a café?",
-      "goal": "Find out what your teacher orders in cafés.",
+      "prompt": "You're in a café for breakfast. Order your food from the waiter.",
+      "goal": "Order a good breakfast.",
       "starters": [
         "I'd like…",
         "Can I have…?",
-        "What do you usually order?"
+        "What do you recommend?"
       ],
       "constraint": "Ordering food ('I'd like', 'Can I have…?', 'The bill, please')."
     }
@@ -14849,12 +14849,12 @@
       "constraint": "Describing objects: colour, size and material ('a big blue bag')."
     },
     "student": {
-      "prompt": "What would you do if your suitcase didn't arrive?",
-      "goal": "Find out if your teacher has ever lost a bag.",
+      "prompt": "Your suitcase didn't arrive. Tell the airline worker what it looks like.",
+      "goal": "Describe your suitcase so they can find it.",
       "starters": [
         "It's a big…",
-        "I'd go to…",
-        "Did you ever lose a bag?"
+        "It has a…",
+        "Can you find it?"
       ],
       "constraint": "Describing objects: colour, size and material ('a big blue bag')."
     }
@@ -14929,12 +14929,12 @@
       "constraint": "Politely refusing ('No, thanks, I'll just', 'I don't think I need')."
     },
     "student": {
-      "prompt": "How do you deal with people trying to sell you extras?",
-      "goal": "Find out if your teacher ever says yes to extras.",
+      "prompt": "You're hiring a car. You only want the basic one. Talk to the car-hire agent.",
+      "goal": "Politely say no and get the basic car.",
       "starters": [
-        "No thanks, I'll just…",
+        "No, thanks, I'll just…",
         "I don't think I need…",
-        "Do you ever say yes?"
+        "How much is the basic car?"
       ],
       "constraint": "Politely refusing ('No, thanks, I'll just', 'I don't think I need')."
     }
@@ -14969,12 +14969,12 @@
       "constraint": "Polite complaints ('I'm afraid there's a problem', 'Would it be possible…?')."
     },
     "student": {
-      "prompt": "How would you politely ask to change a hotel room?",
-      "goal": "Find out if your teacher complains in hotels.",
+      "prompt": "Your hotel room is next to a noisy lift. Ask the receptionist to move you.",
+      "goal": "Politely get a different room.",
       "starters": [
         "I'm afraid there's a problem…",
         "Would it be possible…?",
-        "Do you complain in hotels?"
+        "Is there another room free?"
       ],
       "constraint": "Polite complaints ('I'm afraid there's a problem', 'Would it be possible…?')."
     }
@@ -15029,12 +15029,12 @@
       "constraint": "Polite complaints ('Excuse me, I ordered', 'I think there's a mistake')."
     },
     "student": {
-      "prompt": "What do you do when a restaurant gets your order wrong?",
-      "goal": "Find out if your teacher sends food back.",
+      "prompt": "The waiter brings you the wrong dish. Politely send it back.",
+      "goal": "Politely get the right dish.",
       "starters": [
         "Excuse me, I ordered…",
-        "I usually just…",
-        "Do you send food back?"
+        "I think there's a mistake.",
+        "Could I have… instead?"
       ],
       "constraint": "Polite complaints ('Excuse me, I ordered', 'I think there's a mistake')."
     }
@@ -16109,7 +16109,7 @@
       "constraint": "Simple questions ('What's the problem?', 'How long…?', 'Does it hurt?')."
     },
     "student": {
-      "prompt": "Which questions do you ask when a patient first arrives?",
+      "prompt": "A patient has come to see you. Ask them what's wrong.",
       "goal": "Find out what's wrong with your patient.",
       "starters": [
         "What's the problem?",
@@ -16129,7 +16129,7 @@
       "constraint": "Body parts and 'Where does it hurt?'."
     },
     "student": {
-      "prompt": "How do you find out where a patient is hurt?",
+      "prompt": "A patient has hurt their arm. Find out where it hurts and what happened.",
       "goal": "Find out what happened to your patient's arm.",
       "starters": [
         "Where does it hurt?",
@@ -16149,7 +16149,7 @@
       "constraint": "Personal details ('Can I have your…?', 'How do you spell…?')."
     },
     "student": {
-      "prompt": "What information do you need when a patient arrives?",
+      "prompt": "A patient is checking in at reception. Get their name, date of birth and phone number.",
       "goal": "Get your patient's name, date of birth and phone number.",
       "starters": [
         "Can I have your…?",
@@ -16189,7 +16189,7 @@
       "constraint": "Times and frequency ('twice a day', 'after meals', 'before bed')."
     },
     "student": {
-      "prompt": "Explain how you tell patients when to take their medicine.",
+      "prompt": "Your patient is confused about their tablets. Explain when to take them.",
       "goal": "Make sure your patient understands when to take the tablets.",
       "starters": [
         "Take it twice a day…",
@@ -16349,7 +16349,7 @@
       "constraint": "Follow-up questions ('How often…?', 'What makes it worse?')."
     },
     "student": {
-      "prompt": "How do you get clear answers from a patient who is vague?",
+      "prompt": "A patient has headaches but gives few details. Ask clear questions to find out more.",
       "goal": "Get clear details about your patient's headaches.",
       "starters": [
         "How often…?",
@@ -16369,8 +16369,8 @@
       "constraint": "Reassuring ('Don't worry', 'You'll just feel', 'It won't take long')."
     },
     "student": {
-      "prompt": "What do you say to calm a nervous patient?",
-      "goal": "Find out if your teacher is scared of needles.",
+      "prompt": "Your patient is nervous about a blood test. Reassure them.",
+      "goal": "Calm your nervous patient.",
       "starters": [
         "Don't worry…",
         "It won't take long…",
@@ -16389,8 +16389,8 @@
       "constraint": "Polite refusal and explanation ('I'm afraid', 'They won't work for')."
     },
     "student": {
-      "prompt": "How do you explain that antibiotics won't help a cold?",
-      "goal": "Find out if your teacher knew that.",
+      "prompt": "A patient wants antibiotics for a cold. Explain why they won't help.",
+      "goal": "Explain why antibiotics won't help.",
       "starters": [
         "I'm afraid…",
         "They won't work for…",
@@ -16409,12 +16409,12 @@
       "constraint": "Instructions with modals ('You must', 'You shouldn't', 'Try to')."
     },
     "student": {
-      "prompt": "What should and shouldn't patients do when they go home after an operation?",
-      "goal": "Find out if your teacher follows medical advice.",
+      "prompt": "Your patient is going home after an operation. Explain what to do and not do this week.",
+      "goal": "Make sure your patient knows what to do.",
       "starters": [
+        "You must…",
         "You shouldn't…",
-        "Try to…",
-        "Do you always follow advice?"
+        "Do you have any questions?"
       ],
       "constraint": "Instructions with modals ('You must', 'You shouldn't', 'Try to')."
     }
@@ -16489,8 +16489,8 @@
       "constraint": "Handover language ('He was admitted with', 'Keep an eye on')."
     },
     "student": {
-      "prompt": "What makes a good handover between shifts?",
-      "goal": "Find out what your colleague needs from a handover.",
+      "prompt": "Your colleague is starting the next shift. Hand over one patient clearly.",
+      "goal": "Give a clear handover.",
       "starters": [
         "Keep an eye on…",
         "The main thing is…",
@@ -16589,12 +16589,12 @@
       "constraint": "Non-judgemental questioning ('Roughly how much…?', 'Many people find')."
     },
     "student": {
-      "prompt": "How do you get honest answers from patients about sensitive habits?",
-      "goal": "Find out if your teacher is honest with their doctor.",
+      "prompt": "You're asking a patient about their lifestyle. Find out the truth about alcohol, without judging.",
+      "goal": "Get an honest answer without judging.",
       "starters": [
         "Many people find…",
         "Roughly how much…?",
-        "Are you honest with your doctor?"
+        "Does that sound right to you?"
       ],
       "constraint": "Non-judgemental questioning ('Roughly how much…?', 'Many people find')."
     }
@@ -16609,12 +16609,12 @@
       "constraint": "De-escalating ('I completely understand', 'What I can do is')."
     },
     "student": {
-      "prompt": "How do you calm down an angry relative?",
-      "goal": "Find out how your teacher handles angry people.",
+      "prompt": "A relative is angry that their mother has waited six hours. Calm them down.",
+      "goal": "Calm the relative.",
       "starters": [
         "I completely understand…",
         "What I can do is…",
-        "How do you stay calm?"
+        "Can I explain what's happening?"
       ],
       "constraint": "De-escalating ('I completely understand', 'What I can do is')."
     }
@@ -16629,12 +16629,12 @@
       "constraint": "Breaking bad news gently ('I'm afraid the results show')."
     },
     "student": {
-      "prompt": "How do you prepare to give a patient bad news?",
-      "goal": "Find out how your teacher would want to hear it.",
+      "prompt": "Your patient is here for test results, and the news is serious. Break it to them with care.",
+      "goal": "Break the news with care.",
       "starters": [
         "I'm afraid the results…",
-        "I'd make sure…",
-        "Would you want it straight?"
+        "I'd like to explain…",
+        "Would you like someone with you?"
       ],
       "constraint": "Breaking bad news gently ('I'm afraid the results show')."
     }
@@ -16649,12 +16649,12 @@
       "constraint": "Explaining risk ('There's a chance that', 'It's entirely your decision')."
     },
     "student": {
-      "prompt": "How do you respond when a patient refuses treatment?",
-      "goal": "See whether your teacher would follow the advice.",
+      "prompt": "Your patient refuses the treatment you recommend. Explain the risks without pressure.",
+      "goal": "Explain the risks and respect their decision.",
       "starters": [
         "It's entirely your decision…",
         "There's a chance that…",
-        "Would you refuse?"
+        "Can I explain the risks?"
       ],
       "constraint": "Explaining risk ('There's a chance that', 'It's entirely your decision')."
     }
@@ -19129,12 +19129,12 @@
       "constraint": "Shop phrases ('Can I help you?', 'That's…')."
     },
     "student": {
-      "prompt": "What do you say to a customer at work?",
-      "goal": "Find out what your teacher likes about good service.",
+      "prompt": "A customer comes into your shop or office. Find out what they want to buy.",
+      "goal": "Help the customer find what they want.",
       "starters": [
         "Can I help you?",
-        "That's…",
-        "What makes good service?"
+        "Would you like…?",
+        "How much do you want to spend?"
       ],
       "constraint": "Shop phrases ('Can I help you?', 'That's…')."
     }
@@ -19149,12 +19149,12 @@
       "constraint": "Introducing yourself ('I'm here for…', 'My name is')."
     },
     "student": {
-      "prompt": "What do you say when you arrive for a job interview?",
-      "goal": "Find out about your teacher's job interviews.",
+      "prompt": "You arrive early for a job interview. Talk to the receptionist.",
+      "goal": "Tell the receptionist why you're here.",
       "starters": [
         "Hello, I'm here for…",
         "My name is…",
-        "Was your interview scary?"
+        "Where should I wait?"
       ],
       "constraint": "Introducing yourself ('I'm here for…', 'My name is')."
     }
@@ -19189,12 +19189,12 @@
       "constraint": "Asking and answering ('Who is it for?', 'Sign here')."
     },
     "student": {
-      "prompt": "What happens when a delivery comes to your work?",
-      "goal": "Find out if your teacher orders things online.",
+      "prompt": "A delivery driver arrives at your office with a big box. Talk to them.",
+      "goal": "Find out who the box is for.",
       "starters": [
         "Who is it for?",
-        "Please sign…",
-        "Do you order online?"
+        "Please sign here…",
+        "Can I help you?"
       ],
       "constraint": "Asking and answering ('Who is it for?', 'Sign here')."
     }
@@ -19229,12 +19229,12 @@
       "constraint": "Phone phrases ('She's not here', 'Can I take a message?')."
     },
     "student": {
-      "prompt": "How do you answer the phone at work?",
-      "goal": "Find out how your teacher answers the phone.",
+      "prompt": "A customer phones your office and asks for someone who is out. Help them.",
+      "goal": "Help the customer politely.",
       "starters": [
         "Hello, this is…",
         "Can I take a message?",
-        "How do you answer?"
+        "Who would you like to speak to?"
       ],
       "constraint": "Phone phrases ('She's not here', 'Can I take a message?')."
     }
@@ -19289,12 +19289,12 @@
       "constraint": "Ordering ('I'd like', 'Could we have')."
     },
     "student": {
-      "prompt": "What would you order at a business lunch?",
-      "goal": "Find out what your teacher would order.",
+      "prompt": "You're at a business lunch with a client. Order for them from the waiter.",
+      "goal": "Order lunch for your client.",
       "starters": [
         "I'd like…",
         "Could we have…?",
-        "What would you have?"
+        "What would you like?"
       ],
       "constraint": "Ordering ('I'd like', 'Could we have')."
     }
@@ -19329,12 +19329,12 @@
       "constraint": "Shopping phrases ('How much is it?', 'I'll take it')."
     },
     "student": {
-      "prompt": "What present would you buy for a colleague?",
-      "goal": "Find out what gifts your teacher likes.",
+      "prompt": "You're in a shop buying a present for a colleague. Talk to the shop assistant.",
+      "goal": "Buy a good present for your colleague.",
       "starters": [
         "How much is…?",
         "I'll take…",
-        "What gifts do you like?"
+        "What would you suggest?"
       ],
       "constraint": "Shopping phrases ('How much is it?', 'I'll take it')."
     }
@@ -20149,7 +20149,7 @@
       "constraint": "Past continuous and past simple ('I was opening it when')."
     },
     "student": {
-      "prompt": "Have you ever had a presentation go wrong? What happened?",
+      "prompt": "Imagine your presentation file disappears one minute before you speak. What happens next?",
       "goal": "Find out if your teacher has ever had a presentation disaster.",
       "starters": [
         "I was opening it when…",
@@ -20229,7 +20229,7 @@
       "constraint": "Past simple and reported speech ('She said that')."
     },
     "student": {
-      "prompt": "Has a customer ever thanked you in a special way? What happened?",
+      "prompt": "A customer leaves an envelope for you with a big thank-you. What happened?",
       "goal": "Find out about the best thank-you your teacher has had.",
       "starters": [
         "She said that…",
@@ -27749,7 +27749,7 @@
       "constraint": "Present continuous ('They're making', 'She's wearing')."
     },
     "student": {
-      "prompt": "Have you ever played in the snow? What did you do?",
+      "prompt": "Imagine some children building a snowman. What are they doing and saying? How do they feel?",
       "goal": "Find out if your teacher likes snow.",
       "starters": [
         "They're making…",
@@ -27769,7 +27769,7 @@
       "constraint": "Present continuous and party words."
     },
     "student": {
-      "prompt": "What happens at birthday parties in your family?",
+      "prompt": "Imagine a family at a birthday party. What are people doing and saying? How do they feel?",
       "goal": "Find out about parties in your teacher's family.",
       "starters": [
         "They're eating…",
@@ -27789,7 +27789,7 @@
       "constraint": "Present continuous and weather ('It's raining', 'They're waiting')."
     },
     "student": {
-      "prompt": "What do you do when you wait for a bus in the rain?",
+      "prompt": "Imagine people waiting at a bus stop in the rain. What is happening? What are they thinking?",
       "goal": "Find out how your teacher travels in bad weather.",
       "starters": [
         "They're waiting…",
@@ -27809,7 +27809,7 @@
       "constraint": "Present continuous and cooking verbs ('cutting', 'cooking')."
     },
     "student": {
-      "prompt": "Do you cook at home? What do you make?",
+      "prompt": "Imagine a busy restaurant kitchen. What are the people doing? What are they saying to each other?",
       "goal": "Find out if your teacher likes cooking.",
       "starters": [
         "He's cutting…",
@@ -27829,7 +27829,7 @@
       "constraint": "Present continuous and 'There is'."
     },
     "student": {
-      "prompt": "Do you have a pet? If not, what pet do you want?",
+      "prompt": "Imagine a boy walking a big dog in the park. What are they doing? What can you see?",
       "goal": "Find out if your teacher has a pet.",
       "starters": [
         "He's walking…",
@@ -27849,7 +27849,7 @@
       "constraint": "'There are', 'She's reading', 'quiet'."
     },
     "student": {
-      "prompt": "Where do you like to read?",
+      "prompt": "Imagine a girl reading in a library. What is she reading? What is around her? How does she feel?",
       "goal": "Find out where your teacher likes to read.",
       "starters": [
         "She's reading…",
@@ -27869,7 +27869,7 @@
       "constraint": "Present continuous and clothes words."
     },
     "student": {
-      "prompt": "What do you do at the beach?",
+      "prompt": "Imagine people on a beach. What are they doing and wearing? What are they saying?",
       "goal": "Find out if your teacher likes the beach.",
       "starters": [
         "They're swimming…",
@@ -27889,7 +27889,7 @@
       "constraint": "Present continuous and 'helping'."
     },
     "student": {
-      "prompt": "How do you help your family at home?",
+      "prompt": "Imagine a family washing a car. What is each person doing? What are they saying?",
       "goal": "Find out how your teacher helped at home.",
       "starters": [
         "They're washing…",
@@ -27909,7 +27909,7 @@
       "constraint": "Food words and colours."
     },
     "student": {
-      "prompt": "What fruit and vegetables do you like?",
+      "prompt": "Imagine a farmer's market with fruit and vegetables. What can you see? What colours are there? What do people buy?",
       "goal": "Find out your teacher's favourite fruit.",
       "starters": [
         "There are red…",
@@ -27929,7 +27929,7 @@
       "constraint": "Present continuous and nature words ('trees', 'hills')."
     },
     "student": {
-      "prompt": "Do you like riding a bike? Where do you ride?",
+      "prompt": "Imagine friends riding bikes in the countryside. What can you see? How do the friends feel?",
       "goal": "Find out if your teacher rides a bike.",
       "starters": [
         "They're riding…",
@@ -27949,7 +27949,7 @@
       "constraint": "Classroom words and present continuous."
     },
     "student": {
-      "prompt": "What's your classroom like?",
+      "prompt": "Imagine a classroom with a teacher and students. What are the people doing and saying?",
       "goal": "Find out about your teacher's classroom.",
       "starters": [
         "The teacher is…",
@@ -27969,7 +27969,7 @@
       "constraint": "Food words and 'They're eating'."
     },
     "student": {
-      "prompt": "What do you eat for dinner at home, and when?",
+      "prompt": "Imagine a family eating dinner together. What are they eating? What are they talking about?",
       "goal": "Find out when your teacher eats dinner.",
       "starters": [
         "They're eating…",
@@ -28709,7 +28709,7 @@
       "constraint": "Speculating ('Perhaps they're', 'They might be')."
     },
     "student": {
-      "prompt": "Do you like gardening or working outdoors? Why?",
+      "prompt": "Imagine people working in a garden together. What might they be doing, saying and feeling?",
       "goal": "Find out if your teacher likes gardening.",
       "starters": [
         "Perhaps they're…",
@@ -28729,7 +28729,7 @@
       "constraint": "Speculating about feelings ('She might be nervous')."
     },
     "student": {
-      "prompt": "How do you feel about speaking in public?",
+      "prompt": "Imagine a young girl about to give a presentation in class. What might she be thinking and feeling? What are the others doing?",
       "goal": "Find out if your teacher gets nervous speaking.",
       "starters": [
         "She might be nervous…",
@@ -28749,7 +28749,7 @@
       "constraint": "Present continuous and 'It could be'."
     },
     "student": {
-      "prompt": "When did you last travel by plane? What was it like?",
+      "prompt": "Imagine a family at an airport with lots of bags. What might be happening? Where might they be going, and how might they feel?",
       "goal": "Find out your teacher's favourite way to travel.",
       "starters": [
         "It could be…",
@@ -28769,7 +28769,7 @@
       "constraint": "Adjectives ('lively', 'crowded', 'exciting')."
     },
     "student": {
-      "prompt": "What's the best concert or festival you've been to?",
+      "prompt": "Imagine friends at a music festival. What might the atmosphere be like? What might they be saying and feeling?",
       "goal": "Find out about the best concert your teacher has been to.",
       "starters": [
         "It might be lively…",
@@ -28789,7 +28789,7 @@
       "constraint": "Speculating ('Maybe he's', 'He could be')."
     },
     "student": {
-      "prompt": "Where do you like to study or work?",
+      "prompt": "Imagine a person working on a laptop in a café. Who might they be, what are they working on, and why did they choose this place?",
       "goal": "Find out where your teacher prefers to work.",
       "starters": [
         "He could be…",
@@ -28809,7 +28809,7 @@
       "constraint": "Describing scenes ('crowded', 'colourful', 'stalls')."
     },
     "student": {
-      "prompt": "Describe a market you like.",
+      "prompt": "Imagine a busy street market at night. What might you see, hear and smell? What might people be doing?",
       "goal": "Find out if your teacher likes markets.",
       "starters": [
         "It's really colourful…",
@@ -28829,7 +28829,7 @@
       "constraint": "Present continuous and 'teaching someone to'."
     },
     "student": {
-      "prompt": "What's something an older person taught you?",
+      "prompt": "Imagine a grandparent teaching a child to cook. What might they be saying and doing? How might each of them feel?",
       "goal": "Find out what your teacher learned from an older person.",
       "starters": [
         "She's teaching…",
@@ -28849,7 +28849,7 @@
       "constraint": "Speculating about time and routine ('It must be early')."
     },
     "student": {
-      "prompt": "How do you keep fit?",
+      "prompt": "Imagine people exercising in a park early in the morning. What might they be doing, and why so early? How do they feel?",
       "goal": "Find out how your teacher keeps fit.",
       "starters": [
         "It must be early…",
@@ -28889,7 +28889,7 @@
       "constraint": "Present continuous and 'might be'."
     },
     "student": {
-      "prompt": "How do you prefer to study?",
+      "prompt": "Imagine students studying together in a library. What might they be working on? How might they feel?",
       "goal": "Find out how your teacher studied.",
       "starters": [
         "They might be…",
@@ -28909,7 +28909,7 @@
       "constraint": "Advantages ('It's good for', 'It's faster')."
     },
     "student": {
-      "prompt": "What's cycling like in your city?",
+      "prompt": "Imagine a person cycling to work in the city. What might the journey be like? What are the advantages and disadvantages?",
       "goal": "Find out if your teacher cycles.",
       "starters": [
         "It's good for…",
@@ -28929,7 +28929,7 @@
       "constraint": "Present continuous and 'enjoying'."
     },
     "student": {
-      "prompt": "Do you watch TV with your family? What do you watch?",
+      "prompt": "Imagine a family watching TV together. What might they be watching, saying and feeling?",
       "goal": "Find out what your teacher watches with family.",
       "starters": [
         "They're enjoying…",
@@ -29849,7 +29849,7 @@
       "constraint": "Discussing learning ('pick up', 'patience')."
     },
     "student": {
-      "prompt": "Have you ever taught technology to an older person?",
+      "prompt": "Imagine an older person learning to use a computer, with a teenager teaching them. What might each be thinking? What does each learn?",
       "goal": "Find out who taught your teacher technology.",
       "starters": [
         "They pick up…",
@@ -31209,12 +31209,12 @@
       "constraint": "Numbers and 'too heavy', 'You have to pay'."
     },
     "student": {
-      "prompt": "What would you do if your bag was too heavy at the airport?",
-      "goal": "Find out if your teacher packs too much.",
+      "prompt": "You work at an airport check-in desk. A passenger's bag is too heavy. Help them.",
+      "goal": "Find a solution for the heavy bag.",
       "starters": [
-        "It's too heavy…",
-        "I'd take out…",
-        "Do you pack too much?"
+        "Your bag is too heavy.",
+        "You have to pay…",
+        "Can you take something out?"
       ],
       "constraint": "Numbers and 'too heavy', 'You have to pay'."
     }
@@ -31489,12 +31489,12 @@
       "constraint": "Questions and details ('How many days?', 'automatic')."
     },
     "student": {
-      "prompt": "What questions would you ask when hiring a car?",
-      "goal": "Find out if your teacher has driven abroad.",
+      "prompt": "You work at a car hire counter. A tourist wants to hire a car. Help them choose one.",
+      "goal": "Find the right car for your customer.",
       "starters": [
-        "How much is…?",
-        "Is insurance included?",
-        "Have you driven abroad?"
+        "How many days?",
+        "Do you want an automatic?",
+        "Can I see your licence?"
       ],
       "constraint": "Questions and details ('How many days?', 'automatic')."
     }
@@ -31949,12 +31949,12 @@
       "constraint": "Negotiating ('It's fairer if', 'Do you mind if')."
     },
     "student": {
-      "prompt": "How would you split a bill fairly?",
-      "goal": "Find out how your teacher splits bills.",
+      "prompt": "You're out with a friend. You only had a salad, but they want to split the bill equally. Talk about it.",
+      "goal": "Agree a fair way to pay.",
       "starters": [
         "It's fairer if…",
         "Do you mind if…?",
-        "How do you split it?"
+        "I only had a salad."
       ],
       "constraint": "Negotiating ('It's fairer if', 'Do you mind if')."
     }
@@ -42509,12 +42509,12 @@
       "constraint": "Giving simple information ('The password is…', 'You can use it in…')."
     },
     "student": {
-      "prompt": "Ask your teacher what they check first when they arrive at a hotel.",
-      "goal": "Find out what your teacher needs most in a hotel.",
+      "prompt": "You work at a hotel. A guest has a question about the Wi-Fi. Help them.",
+      "goal": "Help the guest get online.",
       "starters": [
-        "The Wi-Fi is free.",
-        "I always check the bed.",
-        "What do you check first?"
+        "The password is…",
+        "You can use it in…",
+        "Is there anything else?"
       ],
       "constraint": "Giving simple information ('The password is…', 'You can use it in…')."
     }
@@ -42549,12 +42549,12 @@
       "constraint": "Offering help ('Can I help you?', 'Shall I take your bag?')."
     },
     "student": {
-      "prompt": "Ask your teacher about the heaviest bag they have ever carried on a trip.",
-      "goal": "Find out where your teacher was going.",
+      "prompt": "You work at a hotel. A guest arrives with heavy bags. Say hello and offer help.",
+      "goal": "Welcome the guest and help.",
       "starters": [
-        "How heavy was it?",
-        "Did anyone help you?",
-        "Where were you going?"
+        "Welcome to our hotel.",
+        "Can I carry your bags?",
+        "Which room is it?"
       ],
       "constraint": "Offering help ('Can I help you?', 'Shall I take your bag?')."
     }
@@ -42589,12 +42589,12 @@
       "constraint": "Arranging things ('What time?', 'I'll call a taxi.')."
     },
     "student": {
-      "prompt": "Ask your teacher about the earliest flight they ever caught.",
-      "goal": "Find out why your teacher travelled so early.",
+      "prompt": "You work at a hotel. A guest needs a taxi very early. Help them arrange it.",
+      "goal": "Book the taxi.",
       "starters": [
-        "Why so early?",
-        "Were you tired?",
-        "Where did you fly to?"
+        "What time is the taxi?",
+        "Where are you going?",
+        "I'll call it now."
       ],
       "constraint": "Arranging things ('What time?', 'I'll call a taxi.')."
     }
@@ -42609,12 +42609,12 @@
       "constraint": "Phone requests ('Of course', 'I'll send them now')."
     },
     "student": {
-      "prompt": "What do you always ask for when you stay somewhere new?",
-      "goal": "See if your teacher asks for extras too.",
+      "prompt": "You work at a hotel. A guest phones the front desk. Answer the call and help.",
+      "goal": "Help the guest by phone.",
       "starters": [
-        "I always ask for a pillow.",
-        "Do you ask for extras?",
-        "Is that too much?"
+        "Front desk, can I help?",
+        "What do you need?",
+        "I'll bring it now."
       ],
       "constraint": "Phone requests ('Of course', 'I'll send them now')."
     }
@@ -42629,12 +42629,12 @@
       "constraint": "Recommending ('You can try…', 'It's near…')."
     },
     "student": {
-      "prompt": "Ask your teacher to recommend a place to eat in their town.",
-      "goal": "Find out what food your teacher loves most.",
+      "prompt": "You work at a hotel. A guest wants a good, cheap place to eat nearby. Give your advice.",
+      "goal": "Recommend a place to eat.",
       "starters": [
-        "Where should I eat?",
-        "Is it cheap?",
-        "What do you order there?"
+        "Try the café on…",
+        "It's cheap and tasty.",
+        "Do you like pizza?"
       ],
       "constraint": "Recommending ('You can try…', 'It's near…')."
     }
@@ -42649,12 +42649,12 @@
       "constraint": "Times and options ('Check-out is at eleven', 'You can leave your bags')."
     },
     "student": {
-      "prompt": "Ask your teacher what they do on check-out day: do they leave early or stay until the last minute, and why?",
-      "goal": "Find out how your teacher spends check-out day.",
+      "prompt": "You work at a hotel. A guest asks about check-out. Tell them the time and what they can do.",
+      "goal": "Explain check-out clearly.",
       "starters": [
-        "I leave early.",
-        "I stay until the last minute.",
-        "What about your bags?"
+        "Check-out is at…",
+        "You can leave your bags.",
+        "Do you need more time?"
       ],
       "constraint": "Times and options ('Check-out is at eleven', 'You can leave your bags')."
     }
@@ -42669,12 +42669,12 @@
       "constraint": "Reassuring and asking ('Don't worry', 'What's your room number?')."
     },
     "student": {
-      "prompt": "Have you ever lost something on a trip?",
-      "goal": "Find out how your teacher felt when they lost something.",
+      "prompt": "You work at a hotel. A guest has a problem with their room key. Ask questions and help.",
+      "goal": "Sort out the key problem.",
       "starters": [
-        "I lost my phone once.",
-        "I was very worried.",
-        "Have you lost something?"
+        "What's your room number?",
+        "When did you last have it?",
+        "I'll make a new one."
       ],
       "constraint": "Reassuring and asking ('Don't worry', 'What's your room number?')."
     }
@@ -42689,12 +42689,12 @@
       "constraint": "Places in a building ('on the second floor', 'next to the lift')."
     },
     "student": {
-      "prompt": "Which floor do you prefer in a hotel, high or low, and why?",
-      "goal": "Find out which floor your teacher prefers, and why.",
+      "prompt": "You work at a hotel. A guest asks where things are in the hotel. Tell them.",
+      "goal": "Help the guest find places.",
       "starters": [
-        "I like a high floor.",
-        "The view is better.",
-        "Which floor do you like?"
+        "The gym is on…",
+        "Take the lift to…",
+        "Can I show you?"
       ],
       "constraint": "Places in a building ('on the second floor', 'next to the lift')."
     }
@@ -42709,12 +42709,12 @@
       "constraint": "Checking details ('6:30 tomorrow, is that right?')."
     },
     "student": {
-      "prompt": "How do you usually wake up when you travel, and have you ever overslept?",
-      "goal": "Find out if your teacher ever oversleeps on trips.",
+      "prompt": "You work at a hotel. A guest phones the front desk. Help them and check the details.",
+      "goal": "Arrange the call correctly.",
       "starters": [
-        "I use my phone alarm.",
-        "I once overslept.",
-        "Do you ever oversleep?"
+        "What time, please?",
+        "What's your room number?",
+        "Let me check that."
       ],
       "constraint": "Checking details ('6:30 tomorrow, is that right?')."
     }
@@ -42749,12 +42749,12 @@
       "constraint": "Offering and warning ('Take an umbrella', 'It's going to rain')."
     },
     "student": {
-      "prompt": "Ask your teacher what they like to do on a rainy day when they travel, and why.",
-      "goal": "Find out your teacher's favourite rainy-day plan.",
+      "prompt": "You work at a hotel. A guest is going out in the rain. Say something helpful.",
+      "goal": "Help the guest in the rain.",
       "starters": [
-        "I visit a museum.",
-        "I stay in a café.",
-        "What do you do?"
+        "Do you have an umbrella?",
+        "Take one of ours.",
+        "Can I call a taxi?"
       ],
       "constraint": "Offering and warning ('Take an umbrella', 'It's going to rain')."
     }
@@ -42769,12 +42769,12 @@
       "constraint": "Friendly goodbyes ('I hope you enjoyed your stay', 'Safe travels!')."
     },
     "student": {
-      "prompt": "Ask your teacher about a place where the staff were really kind to them.",
-      "goal": "Find out what made the staff so kind.",
+      "prompt": "You work at a hotel. A guest is leaving after a short stay. Say goodbye in a friendly way.",
+      "goal": "Say a friendly goodbye.",
       "starters": [
-        "Where was it?",
-        "What did they do?",
-        "Would you go back?"
+        "I hope you enjoyed your stay.",
+        "Have a safe trip.",
+        "Will you come back?"
       ],
       "constraint": "Friendly goodbyes ('I hope you enjoyed your stay', 'Safe travels!')."
     }
@@ -42789,12 +42789,12 @@
       "constraint": "Spelling names ('How do you spell that?', 'B as in boy')."
     },
     "student": {
-      "prompt": "What happens when you give your name on the phone? Is it easy to spell?",
-      "goal": "Find out if your teacher's name is hard to spell.",
+      "prompt": "You work at a hotel. A guest phones and gives their name. Check you have the spelling right.",
+      "goal": "Get the name right.",
       "starters": [
-        "People often spell my name wrong.",
-        "B as in boy.",
-        "Is your name easy to spell?"
+        "Can you spell that?",
+        "Is that A or E?",
+        "Let me check."
       ],
       "constraint": "Spelling names ('How do you spell that?', 'B as in boy')."
     }
@@ -42809,12 +42809,12 @@
       "constraint": "Explaining and offering alternatives ('Unfortunately…', 'What I can do is…')."
     },
     "student": {
-      "prompt": "Think of a time when a hotel or shop refused your request. How did you react?",
-      "goal": "Find out how your teacher reacts when they are refused.",
+      "prompt": "You work at a hotel. A guest wants a free upgrade, but the hotel is almost full. Explain politely and offer another option.",
+      "goal": "Keep the guest happy.",
       "starters": [
-        "They said it wasn't possible.",
-        "I understood, but I was upset.",
-        "What would you have done?"
+        "I'm sorry, we're nearly full.",
+        "What I can offer is…",
+        "Would that be OK?"
       ],
       "constraint": "Explaining and offering alternatives ('Unfortunately…', 'What I can do is…')."
     }
@@ -42829,12 +42829,12 @@
       "constraint": "Clarifying politely ('I'm afraid it isn't included', 'Let me check your booking')."
     },
     "student": {
-      "prompt": "What do you check before you pay for a hotel, tour or ticket?",
-      "goal": "Find out what your teacher checks before paying.",
+      "prompt": "You work at a hotel. A guest thinks breakfast is free, but it is not included. Explain politely.",
+      "goal": "Clear it up politely.",
       "starters": [
-        "I read the small print.",
-        "I always ask first.",
-        "What do you check?"
+        "I'm afraid breakfast isn't included.",
+        "Let me check your booking.",
+        "Would you like to add it?"
       ],
       "constraint": "Clarifying politely ('I'm afraid it isn't included', 'Let me check your booking')."
     }
@@ -42889,12 +42889,12 @@
       "constraint": "Offering help and asking details ('Would you like us to…?')."
     },
     "student": {
-      "prompt": "Ask your teacher what they do with their bags during a long wait before a flight, and how they spend the time.",
-      "goal": "Find out how your teacher spends a long wait at an airport.",
+      "prompt": "You work at a hotel. A guest has a night flight and needs somewhere for their luggage after check-out. Find out what they need and offer help.",
+      "goal": "Solve the luggage problem.",
       "starters": [
-        "Where do you leave your bags?",
-        "I once waited eight hours.",
-        "How do you spend the time?"
+        "We can keep your bags.",
+        "What time is your flight?",
+        "Is that all right?"
       ],
       "constraint": "Offering help and asking details ('Would you like us to…?')."
     }
@@ -42909,12 +42909,12 @@
       "constraint": "Checking understanding ('Do you mean…?', 'Let me show you')."
     },
     "student": {
-      "prompt": "Can you remember a time when you couldn't understand someone while travelling?",
-      "goal": "Find out how your teacher communicates in a language they don't speak.",
+      "prompt": "You work at a hotel. A guest speaks very little English. Help them with simple words, gestures or pictures.",
+      "goal": "Make the guest understand.",
       "starters": [
-        "I didn't understand a word.",
-        "I used my hands.",
-        "How do you manage?"
+        "Please come with me.",
+        "Do you understand?",
+        "I'll show you."
       ],
       "constraint": "Checking understanding ('Do you mean…?', 'Let me show you')."
     }
@@ -42929,12 +42929,12 @@
       "constraint": "Honest information ('There is a ramp', 'Let me check')."
     },
     "student": {
-      "prompt": "Which places are easy to enter for everyone, and which are difficult?",
-      "goal": "See if your teacher notices hard-to-enter places.",
+      "prompt": "You work at a hotel. A guest asks how easy the hotel is to get around. Find out what they need and answer honestly.",
+      "goal": "Give an honest answer.",
       "starters": [
-        "There's a step at the door.",
-        "It's easy for everyone.",
-        "Have you noticed that?"
+        "What do you need?",
+        "There is a ramp at…",
+        "The lift is…"
       ],
       "constraint": "Honest information ('There is a ramp', 'Let me check')."
     }
@@ -42949,12 +42949,12 @@
       "constraint": "Welcoming someone back ('Welcome back', 'Would you like the same room?')."
     },
     "student": {
-      "prompt": "Ask your teacher about a place where they feel like a regular.",
-      "goal": "Find out what makes your teacher feel welcome somewhere.",
+      "prompt": "You work at a hotel. A guest returns after a year. Welcome them warmly, without being too personal.",
+      "goal": "Make the guest feel welcome.",
       "starters": [
-        "They remember my order.",
-        "Everyone knows me there.",
-        "Do you have a favourite place?"
+        "Welcome back!",
+        "It's lovely to see you.",
+        "How was your journey?"
       ],
       "constraint": "Welcoming someone back ('Welcome back', 'Would you like the same room?')."
     }
@@ -42969,12 +42969,12 @@
       "constraint": "Explaining a rule politely ('It's our policy', 'It helps everyone rest')."
     },
     "student": {
-      "prompt": "Can you remember a hotel or hostel rule you thought was sensible, and one you thought was silly?",
-      "goal": "Find out which rule your teacher finds most annoying.",
+      "prompt": "You work at a hotel. Visitors are not allowed in rooms after 10 p.m. A guest asks about it. Explain the rule politely.",
+      "goal": "Explain the rule kindly.",
       "starters": [
-        "It makes sense because of noise.",
-        "Some rules are silly.",
-        "Which rule annoys you?"
+        "I'm sorry, but the rule is…",
+        "It's for everyone's comfort.",
+        "Could you meet in the lobby?"
       ],
       "constraint": "Explaining a rule politely ('It's our policy', 'It helps everyone rest')."
     }
@@ -43069,12 +43069,12 @@
       "constraint": "Managing a busy moment ('One moment, please', 'Please wait over here')."
     },
     "student": {
-      "prompt": "Have you ever seen an airport, hotel or restaurant handle a long queue well or badly?",
-      "goal": "Find out how patient your teacher is in queues.",
+      "prompt": "You work at a hotel. A coach of forty tourists arrives at once. Speak to them and keep check-in fast and calm.",
+      "goal": "Keep the lobby calm.",
       "starters": [
-        "They opened another desk.",
-        "Nobody explained the delay.",
-        "Have you seen it done well?"
+        "Welcome, everyone.",
+        "Please have your passports ready.",
+        "Thank you for waiting."
       ],
       "constraint": "Managing a busy moment ('One moment, please', 'Please wait over here')."
     }
@@ -43089,12 +43089,12 @@
       "constraint": "Being honest without promising ('I can't promise, but I'll try')."
     },
     "student": {
-      "prompt": "Can you remember a time when someone promised you something and couldn't do it?",
-      "goal": "Find out if your teacher trusts \"I'll try\".",
+      "prompt": "You work at a hotel. A guest asks you to promise a late check-out, but the room might not be ready. Answer honestly.",
+      "goal": "Be honest without upsetting them.",
       "starters": [
-        "They promised, but nothing happened.",
-        "I was disappointed.",
-        "Do you trust promises?"
+        "I'll do my best, but…",
+        "I can't promise yet.",
+        "Can I call you later?"
       ],
       "constraint": "Being honest without promising ('I can't promise, but I'll try')."
     }
@@ -43249,12 +43249,12 @@
       "constraint": "Managing expectations ('Due to high demand…', 'You may have to wait')."
     },
     "student": {
-      "prompt": "What's a place that is worth waiting for?",
-      "goal": "Find out the longest your teacher would wait.",
+      "prompt": "It's the busiest weekend of the year at the hotel. A guest is waiting longer than usual. Explain honestly and keep them happy.",
+      "goal": "Manage the guest's expectations.",
       "starters": [
-        "Some places are worth it.",
-        "I'd wait an hour, maybe.",
-        "What's the longest you've waited?"
+        "I'm sorry for the wait.",
+        "We're very busy today.",
+        "Can I offer you a coffee?"
       ],
       "constraint": "Managing expectations ('Due to high demand…', 'You may have to wait')."
     }
@@ -43309,12 +43309,12 @@
       "constraint": "Softening bad news ('I'm afraid…', 'The good news is…')."
     },
     "student": {
-      "prompt": "How do you prefer to hear bad news?",
-      "goal": "Find out how your teacher likes to hear bad news.",
+      "prompt": "You work at a hotel. A guest's tour is cancelled because of bad weather. Tell them and suggest a good alternative.",
+      "goal": "Give bad news kindly.",
       "starters": [
-        "Just be direct with me.",
-        "I need a moment first.",
-        "How do you prefer it?"
+        "I'm afraid the tour is cancelled.",
+        "The weather is too bad.",
+        "Would you like something else?"
       ],
       "constraint": "Softening bad news ('I'm afraid…', 'The good news is…')."
     }
@@ -43429,12 +43429,12 @@
       "constraint": "Dates and nights ('from the fifth to the eighth', 'three nights')."
     },
     "student": {
-      "prompt": "Tell me about your next holiday: the dates, how many nights and where you will stay.",
-      "goal": "Find out about your teacher's next holiday.",
+      "prompt": "You work at a hotel. A guest wants a room. Check the dates and how many nights.",
+      "goal": "Get the booking details right.",
       "starters": [
-        "I leave on the fifth.",
-        "I'm staying for three nights.",
-        "When is your next holiday?"
+        "Which dates, please?",
+        "So that's … nights.",
+        "Is that correct?"
       ],
       "constraint": "Dates and nights ('from the fifth to the eighth', 'three nights')."
     }
@@ -43489,12 +43489,12 @@
       "constraint": "Prices and totals ('It's 80 a night', 'The total is 160')."
     },
     "student": {
-      "prompt": "Ask your teacher how much they usually pay for one night in a hotel.",
-      "goal": "Find out how much your teacher pays for a hotel.",
+      "prompt": "You work at a hotel. A guest asks how much a room is. Give the price for one night and for two.",
+      "goal": "Tell the guest the price.",
       "starters": [
-        "Is it expensive?",
-        "I pay about 60.",
-        "How much do you pay?"
+        "It's … a night.",
+        "For two nights, it's…",
+        "Is that OK?"
       ],
       "constraint": "Prices and totals ('It's 80 a night', 'The total is 160')."
     }
@@ -43509,12 +43509,12 @@
       "constraint": "Check-in questions ('What's your name?', 'Can I see your passport?')."
     },
     "student": {
-      "prompt": "Ask your teacher if they have ever forgotten their passport or ID.",
-      "goal": "Find out what happened when your teacher forgot their ID.",
+      "prompt": "You work at a hotel. A guest arrives and says they have a booking. Ask what you need to know.",
+      "goal": "Check in the guest.",
       "starters": [
-        "Where did you leave it?",
-        "What did you do?",
-        "I once forgot mine."
+        "Welcome to the hotel.",
+        "What's your name?",
+        "Can I see your passport?"
       ],
       "constraint": "Check-in questions ('What's your name?', 'Can I see your passport?')."
     }
@@ -43529,12 +43529,12 @@
       "constraint": "Numbers of people ('two adults and one child')."
     },
     "student": {
-      "prompt": "Who do you usually travel with, and what do you enjoy about travelling with them?",
-      "goal": "Find out who your teacher travels with and what they enjoy.",
+      "prompt": "You work at a hotel. A guest wants a room. Check who is coming and what they need.",
+      "goal": "Find the right room.",
       "starters": [
-        "I travel with my family.",
-        "We enjoy exploring together.",
-        "Who do you travel with?"
+        "How many people?",
+        "Is there a child?",
+        "Does the child need a bed?"
       ],
       "constraint": "Numbers of people ('two adults and one child')."
     }
@@ -43549,12 +43549,12 @@
       "constraint": "Paying ('Cash or card?', 'Here is your receipt')."
     },
     "student": {
-      "prompt": "Ask your teacher how they usually pay when they travel, and why they choose that way.",
-      "goal": "Find out how and why your teacher pays that way.",
+      "prompt": "You work at a hotel. A guest wants to pay. Ask how they would like to pay and give the receipt.",
+      "goal": "Take the payment.",
       "starters": [
-        "I pay by card.",
-        "I always have cash.",
-        "Why do you pay that way?"
+        "How would you like to pay?",
+        "Card or cash?",
+        "Here is your receipt."
       ],
       "constraint": "Paying ('Cash or card?', 'Here is your receipt')."
     }
@@ -43589,12 +43589,12 @@
       "constraint": "Apologising and offering ('I'm sorry, we're full')."
     },
     "student": {
-      "prompt": "Have you ever arrived somewhere and found it full?",
-      "goal": "Find out if your teacher ever had nowhere to stay.",
+      "prompt": "You work at a hotel. A caller wants a room tonight, but you are full. Say sorry and suggest another night.",
+      "goal": "Offer another night.",
       "starters": [
-        "Everything was full.",
-        "We slept in the car.",
-        "Did you ever find a room?"
+        "I'm sorry, we're full.",
+        "Can you come tomorrow?",
+        "Is that OK?"
       ],
       "constraint": "Apologising and offering ('I'm sorry, we're full')."
     }
@@ -43609,12 +43609,12 @@
       "constraint": "Cancelling ('What's the name?', 'Which date?')."
     },
     "student": {
-      "prompt": "Ask your teacher about a trip or booking they cancelled.",
-      "goal": "Discover why your teacher cancelled it.",
+      "prompt": "You work at a hotel. A guest phones to cancel a booking. Ask for what you need.",
+      "goal": "Cancel the booking.",
       "starters": [
-        "Why did you cancel?",
-        "I was too tired.",
-        "I cancelled a weekend trip."
+        "What's your name?",
+        "What's the date?",
+        "I'll cancel it now."
       ],
       "constraint": "Cancelling ('What's the name?', 'Which date?')."
     }
@@ -43629,12 +43629,12 @@
       "constraint": "Times and offers ('Check-in is at three', 'You can leave your bags')."
     },
     "student": {
-      "prompt": "Ask your teacher what they do when they arrive in a city too early.",
-      "goal": "Find out how your teacher spends spare time in a new city.",
+      "prompt": "You work at a hotel. A guest arrives before check-in time. Explain and offer to help.",
+      "goal": "Help the early guest.",
       "starters": [
-        "I walk around the city.",
-        "I find a café.",
-        "What do you usually do?"
+        "Check-in is at three.",
+        "I can keep your bags.",
+        "Would you like a coffee?"
       ],
       "constraint": "Times and offers ('Check-in is at three', 'You can leave your bags')."
     }
@@ -43649,12 +43649,12 @@
       "constraint": "Checking requests ('A quiet room, OK?', 'On a high floor?')."
     },
     "student": {
-      "prompt": "Do you prefer a quiet or a lively place to stay, and why?",
-      "goal": "Discover whether your teacher likes quiet or busy places.",
+      "prompt": "You work at a hotel. A guest asks for a certain kind of room. Listen and check you understand.",
+      "goal": "Check the request is right.",
       "starters": [
-        "I like quiet places.",
-        "I like a lot of people.",
-        "Which do you prefer?"
+        "Can you repeat that?",
+        "So you'd like…",
+        "Is that correct?"
       ],
       "constraint": "Checking requests ('A quiet room, OK?', 'On a high floor?')."
     }
@@ -43689,12 +43689,12 @@
       "constraint": "Late arrivals ('at midnight', 'We are open all night')."
     },
     "student": {
-      "prompt": "Ask your teacher about a time they arrived at a hotel very late. What happened at the desk?",
-      "goal": "Find out what happened when your teacher arrived late at a hotel.",
+      "prompt": "You work at a hotel. A guest will arrive late. Write down the time and say someone will be there.",
+      "goal": "Confirm the late arrival.",
       "starters": [
-        "Was the desk open?",
-        "I arrived after midnight.",
-        "What did you do?"
+        "What time will you arrive?",
+        "Someone will be here.",
+        "Let me write that down."
       ],
       "constraint": "Late arrivals ('at midnight', 'We are open all night')."
     }
@@ -43729,12 +43729,12 @@
       "constraint": "Checking and correcting ('Just to check…', 'I have it down as…')."
     },
     "student": {
-      "prompt": "Have you ever got dates or numbers mixed up? What happened?",
-      "goal": "See if your teacher has ever missed something because of a mix-up.",
+      "prompt": "You work at a hotel. The booking says one date, but the guest says another. Sort out the mix-up politely.",
+      "goal": "Find the right dates.",
       "starters": [
-        "I wrote the wrong date.",
-        "I nearly missed my flight.",
-        "Ever had a mix-up?"
+        "Let me check the booking.",
+        "Which date did you book?",
+        "I'm sorry for the confusion."
       ],
       "constraint": "Checking and correcting ('Just to check…', 'I have it down as…')."
     }
@@ -43769,12 +43769,12 @@
       "constraint": "Comparing and recommending ('This one has…, but…')."
     },
     "student": {
-      "prompt": "What would you pay extra for on a special trip: a view, more space or a good location?",
-      "goal": "Find out what your teacher would pay extra for.",
+      "prompt": "You work at a hotel. A couple is celebrating an anniversary. Compare a room with a sea view and a larger room, and recommend one.",
+      "goal": "Recommend the best room.",
       "starters": [
-        "The view is worth it.",
-        "I'd rather have space.",
-        "What would you pay for?"
+        "This room has a sea view.",
+        "That one is bigger.",
+        "Which do you prefer?"
       ],
       "constraint": "Comparing and recommending ('This one has…, but…')."
     }
@@ -43809,12 +43809,12 @@
       "constraint": "Explaining changes ('The new rate is…', 'The difference is…')."
     },
     "student": {
-      "prompt": "Think of a time you changed a travel plan. What happened?",
-      "goal": "Find out how your teacher feels about changing plans.",
+      "prompt": "You work at a hotel. A guest wants to change their dates, but the new dates cost more. Explain the difference clearly.",
+      "goal": "Explain the extra cost.",
       "starters": [
-        "I had to move my flight.",
-        "It cost extra.",
-        "Do you mind changing plans?"
+        "The new dates cost more.",
+        "The difference is…",
+        "Is that OK?"
       ],
       "constraint": "Explaining changes ('The new rate is…', 'The difference is…')."
     }
@@ -43829,12 +43829,12 @@
       "constraint": "Asking for missing information ('Could you tell me…?', 'We still need…')."
     },
     "student": {
-      "prompt": "What annoys you about booking online, and which details do you find unnecessary?",
-      "goal": "Find out what your teacher finds annoying about online forms.",
+      "prompt": "You work at a hotel. An email asks for a room, but the dates are missing. Say what you would write back.",
+      "goal": "Ask for the missing details.",
       "starters": [
-        "Forms take too long.",
-        "They ask too much.",
-        "What annoys you online?"
+        "Thank you for your email.",
+        "Could you tell us the dates?",
+        "We look forward to hearing from you."
       ],
       "constraint": "Asking for missing information ('Could you tell me…?', 'We still need…')."
     }
@@ -43869,12 +43869,12 @@
       "constraint": "Explaining politely ('We ask all guests')."
     },
     "student": {
-      "prompt": "Ask your teacher in what situations they have to show ID.",
-      "goal": "Find out if your teacher minds showing ID.",
+      "prompt": "You work at a hotel. A guest is unhappy about showing ID at check-in. Explain why the hotel asks for it.",
+      "goal": "Calm the guest and explain.",
       "starters": [
-        "I show it at the bank.",
-        "It doesn't bother me.",
-        "Does it bother you?"
+        "It's for security.",
+        "It protects you.",
+        "Do you have any questions?"
       ],
       "constraint": "Explaining politely ('We ask all guests')."
     }
@@ -43889,12 +43889,12 @@
       "constraint": "Deciding what to do ('Before we release it, I'd call…')."
     },
     "student": {
-      "prompt": "Describe a time you waited for someone who was very late, and what you decided to do.",
-      "goal": "Find out how long your teacher waits for a late friend.",
+      "prompt": "You work at a hotel. A guest has not arrived by 10 p.m. and the room could go to someone else. Phone them and decide what to do.",
+      "goal": "Decide what to do.",
       "starters": [
-        "I called them twice.",
-        "I left after an hour.",
-        "How long do you wait?"
+        "Are you still coming?",
+        "Where are you now?",
+        "I can keep it until…"
       ],
       "constraint": "Deciding what to do ('Before we release it, I'd call…')."
     }
@@ -43909,12 +43909,12 @@
       "constraint": "Offering options ('If you'd like, we have…', 'It's only a little extra')."
     },
     "student": {
-      "prompt": "When would you accept an upgrade offer, and when would you refuse?",
-      "goal": "Find out when your teacher would say yes to an upgrade.",
+      "prompt": "You work at a hotel. A room with a bigger bed is free for a small extra charge. Offer it to a guest without pressure.",
+      "goal": "Offer it without pressure.",
       "starters": [
-        "I'd accept for a bigger bed.",
-        "It depends on the price.",
-        "When would you say yes?"
+        "A bigger bed is free.",
+        "It's a small extra charge.",
+        "Would you like it?"
       ],
       "constraint": "Offering options ('If you'd like, we have…', 'It's only a little extra')."
     }
@@ -43949,12 +43949,12 @@
       "constraint": "Asking for repetition ('Could you say that again?')."
     },
     "student": {
-      "prompt": "Have you ever had a bad phone or video connection? What did you do?",
-      "goal": "See how your teacher deals with bad connections.",
+      "prompt": "You work at a hotel. The phone line is bad and you can't hear the caller's name clearly. Check the details politely.",
+      "goal": "Get the details right.",
       "starters": [
-        "I couldn't hear anything.",
-        "I just waited.",
-        "How do you cope?"
+        "Sorry, the line is bad.",
+        "Could you say that again?",
+        "Can you spell your name?"
       ],
       "constraint": "Asking for repetition ('Could you say that again?')."
     }
@@ -43989,12 +43989,12 @@
       "constraint": "Clarifying differences ('That may be because…', 'Let me check your booking')."
     },
     "student": {
-      "prompt": "Ask your teacher whether they book through websites or directly.",
-      "goal": "Learn how your teacher finds the best price.",
+      "prompt": "You work at a hotel. A guest booked on a website and the price is different from your quote. Explain and clear it up.",
+      "goal": "Explain the price difference.",
       "starters": [
-        "I compare prices first.",
-        "I book directly.",
-        "How do you book?"
+        "Let me check your booking.",
+        "The website price is different.",
+        "Which website did you use?"
       ],
       "constraint": "Clarifying differences ('That may be because…', 'Let me check your booking')."
     }
@@ -44309,12 +44309,12 @@
       "constraint": "Simple problems ('I'm sorry', 'I'll fix it')."
     },
     "student": {
-      "prompt": "What do you do when a room is too hot or too cold?",
-      "goal": "Find out how your teacher cools down or warms up.",
+      "prompt": "You work at a hotel. A guest has a problem with the temperature in their room. Say what you can do.",
+      "goal": "Help the guest feel comfortable.",
       "starters": [
-        "I open the window.",
-        "I use a fan.",
-        "How do you cool down?"
+        "I'm sorry about that.",
+        "I can bring a fan.",
+        "Would you like another room?"
       ],
       "constraint": "Simple problems ('I'm sorry', 'I'll fix it')."
     }
@@ -44329,12 +44329,12 @@
       "constraint": "Apologising ('I'm very sorry', 'I'll talk to them')."
     },
     "student": {
-      "prompt": "Ask your teacher which is worse in a hotel: a noisy room or a dirty room.",
-      "goal": "Find out what bothers your teacher most.",
+      "prompt": "You work at a hotel. A guest says the room next door is noisy. Say sorry and say what you will do.",
+      "goal": "Solve the noise problem.",
       "starters": [
-        "A noisy room is worse.",
-        "Dirty is worse for me.",
-        "Which is worse for you?"
+        "I'm very sorry.",
+        "I'll talk to them.",
+        "Can I move you?"
       ],
       "constraint": "Apologising ('I'm very sorry', 'I'll talk to them')."
     }
@@ -44349,12 +44349,12 @@
       "constraint": "Offering a fix ('I'll bring a new one', 'Is that OK?')."
     },
     "student": {
-      "prompt": "What's the worst meal you've had in a restaurant?",
-      "goal": "Find out what went wrong.",
+      "prompt": "You work in a restaurant. A guest has a problem with their soup. Say sorry and offer a new one.",
+      "goal": "Make the guest happy.",
       "starters": [
-        "It was cold and salty.",
-        "The waiter was rude.",
-        "What was your worst meal?"
+        "I'm so sorry.",
+        "I'll bring a new one.",
+        "Would you like some bread?"
       ],
       "constraint": "Offering a fix ('I'll bring a new one', 'Is that OK?')."
     }
@@ -44369,12 +44369,12 @@
       "constraint": "Asking about a problem ('What's wrong?', 'I'll send someone')."
     },
     "student": {
-      "prompt": "Was anything ever broken in a hotel room or flat where you stayed?",
-      "goal": "Find out if your teacher had problems on trips.",
+      "prompt": "You work at a hotel. The TV in room 204 does not work. Ask the guest and say what you will do.",
+      "goal": "Fix the TV problem.",
       "starters": [
-        "The shower was broken.",
-        "They fixed it fast.",
-        "Did you have problems?"
+        "What's wrong with it?",
+        "I'll send someone now.",
+        "Is that OK?"
       ],
       "constraint": "Asking about a problem ('What's wrong?', 'I'll send someone')."
     }
@@ -44389,12 +44389,12 @@
       "constraint": "Checking ('Let me check', 'I see the problem')."
     },
     "student": {
-      "prompt": "Tell me about a time a shop gave you the wrong change.",
-      "goal": "Find out if your teacher checks their bills.",
+      "prompt": "You work at a hotel. A guest says the bill is wrong. Check it and say what you see.",
+      "goal": "Check the bill together.",
       "starters": [
-        "The change was wrong.",
-        "I always count it.",
-        "Do you check your bill?"
+        "Let me look.",
+        "What is wrong?",
+        "I see the problem."
       ],
       "constraint": "Checking ('Let me check', 'I see the problem')."
     }
@@ -44409,12 +44409,12 @@
       "constraint": "Saying when ('in ten minutes', 'right now')."
     },
     "student": {
-      "prompt": "Ask your teacher what must be clean for them to feel happy in a room.",
-      "goal": "Find out what your teacher notices first in a room.",
+      "prompt": "You work at a hotel. A guest says the bathroom is not clean. Say sorry and say when it will be clean.",
+      "goal": "Fix the problem quickly.",
       "starters": [
-        "I look at the bathroom.",
-        "A clean bed is important.",
-        "What do you notice first?"
+        "I'm very sorry.",
+        "We'll clean it now.",
+        "It will be ready in…"
       ],
       "constraint": "Saying when ('in ten minutes', 'right now')."
     }
@@ -44429,12 +44429,12 @@
       "constraint": "Short reasons ('We are very busy', 'Sorry for the wait')."
     },
     "student": {
-      "prompt": "How long do you wait for food in a restaurant before you get upset?",
-      "goal": "Find out how patient your teacher is.",
+      "prompt": "You work at a hotel. A guest waited a long time for room service. Say sorry and give a short reason.",
+      "goal": "Calm the guest.",
       "starters": [
-        "Ten minutes is fine.",
-        "After thirty, I leave.",
-        "How long do you wait?"
+        "I'm so sorry.",
+        "The kitchen is busy.",
+        "It's on the way."
       ],
       "constraint": "Short reasons ('We are very busy', 'Sorry for the wait')."
     }
@@ -44449,12 +44449,12 @@
       "constraint": "Giving choices ('You can… or you can…')."
     },
     "student": {
-      "prompt": "Ask your teacher what makes a hotel shower really good.",
-      "goal": "Find out what your teacher enjoys most about a hotel bathroom.",
+      "prompt": "You work at a hotel. A guest has no hot water in the shower. Give them two choices.",
+      "goal": "Offer two choices.",
       "starters": [
-        "I love hot water.",
-        "Water pressure matters.",
-        "What do you like?"
+        "I'm sorry about that.",
+        "You can move room.",
+        "Or I can send someone."
       ],
       "constraint": "Giving choices ('You can… or you can…')."
     }
@@ -44469,12 +44469,12 @@
       "constraint": "Describing objects ('It's black', 'It's small and long')."
     },
     "student": {
-      "prompt": "What do you always check before you leave a hotel room?",
-      "goal": "Find out what your teacher checks before leaving.",
+      "prompt": "You work at a hotel. A guest lost something in their room. Ask what it looks like and where it was.",
+      "goal": "Find the lost thing.",
       "starters": [
-        "I check the charger.",
-        "I look under the bed.",
-        "What do you check?"
+        "What does it look like?",
+        "Where was it?",
+        "I'll check now."
       ],
       "constraint": "Describing objects ('It's black', 'It's small and long')."
     }
@@ -44489,12 +44489,12 @@
       "constraint": "Offering to change ('I can move you', 'Let me check')."
     },
     "student": {
-      "prompt": "Have you ever got the wrong order or the wrong size? What happened?",
-      "goal": "Find out what your teacher did about it.",
+      "prompt": "You work at a hotel. A guest has twin beds but wanted a double. Explain and offer to change it.",
+      "goal": "Give the guest the right room.",
       "starters": [
-        "I got the wrong size.",
-        "I took it back.",
-        "Did you complain?"
+        "I'm sorry about that.",
+        "I can change your room.",
+        "Is that OK?"
       ],
       "constraint": "Offering to change ('I can move you', 'Let me check')."
     }
@@ -44509,12 +44509,12 @@
       "constraint": "Simple fixes ('Is it on?', 'Please try again')."
     },
     "student": {
-      "prompt": "Ask your teacher what they do when the internet stops working.",
-      "goal": "Find out how patient your teacher is with technology.",
+      "prompt": "You work at a hotel. A guest says the Wi-Fi does not work. Ask questions and suggest a fix.",
+      "goal": "Fix the Wi-Fi problem.",
       "starters": [
-        "I turn it off and on.",
-        "I call my provider.",
-        "How do you fix it?"
+        "What's your room number?",
+        "Try turning it off and on.",
+        "Is it working now?"
       ],
       "constraint": "Simple fixes ('Is it on?', 'Please try again')."
     }
@@ -44529,12 +44529,12 @@
       "constraint": "Giving simple bad news ('I'm sorry, it's closed', 'You can try…')."
     },
     "student": {
-      "prompt": "Have you ever gone to a place that was closed?",
-      "goal": "Find out what your teacher did instead.",
+      "prompt": "You work at a hotel. The pool is closed today. Tell a guest, say sorry and suggest something else to do.",
+      "goal": "Suggest something else.",
       "starters": [
-        "It was closed for a holiday.",
-        "We found a café.",
-        "What did you do instead?"
+        "I'm sorry, the pool is closed.",
+        "You could visit the…",
+        "Would you like that?"
       ],
       "constraint": "Giving simple bad news ('I'm sorry, it's closed', 'You can try…')."
     }
@@ -44549,12 +44549,12 @@
       "constraint": "Replying to thanks ('You're welcome', 'It's my pleasure')."
     },
     "student": {
-      "prompt": "Think of a time you thanked someone for good service. Who was it?",
-      "goal": "Find out who your teacher thanked recently.",
+      "prompt": "You work at a hotel. A happy guest thanks you for your help. Answer them.",
+      "goal": "Reply kindly.",
       "starters": [
-        "The waiter was kind.",
-        "I left a note.",
-        "Who did you thank?"
+        "You're welcome!",
+        "I'm happy to help.",
+        "Enjoy your stay."
       ],
       "constraint": "Replying to thanks ('You're welcome', 'It's my pleasure')."
     }
@@ -44569,12 +44569,12 @@
       "constraint": "Offering help ('Are you OK?', 'Shall I call a doctor?')."
     },
     "student": {
-      "prompt": "Ask your teacher what they do when they feel sick while travelling.",
-      "goal": "Find out who your teacher calls first.",
+      "prompt": "You work at a hotel. A guest feels ill in the lobby. Ask questions and offer help.",
+      "goal": "Help the guest.",
       "starters": [
-        "I call my family.",
-        "I go to a pharmacy.",
-        "Who do you call?"
+        "Are you OK?",
+        "Please sit down.",
+        "Shall I call a doctor?"
       ],
       "constraint": "Offering help ('Are you OK?', 'Shall I call a doctor?')."
     }
@@ -44589,12 +44589,12 @@
       "constraint": "Polite phrases ('One moment, please', 'I'll get the manager')."
     },
     "student": {
-      "prompt": "Tell me about a time you wanted to speak to a manager.",
-      "goal": "See if your teacher has ever asked for a manager.",
+      "prompt": "You work at a hotel. An angry guest wants to speak to the manager. Say what you say and what you do.",
+      "goal": "Calm the guest.",
       "starters": [
-        "I once asked for one.",
-        "It was a long wait.",
-        "Have you asked for one?"
+        "I'm very sorry.",
+        "I'll get the manager.",
+        "Please sit down."
       ],
       "constraint": "Polite phrases ('One moment, please', 'I'll get the manager')."
     }
@@ -44609,12 +44609,12 @@
       "constraint": "Apologising and fixing ('I'm sorry about that', 'I'll arrange it now')."
     },
     "student": {
-      "prompt": "Can you remember a time when a service didn't happen when you expected it?",
-      "goal": "Find out how your teacher reacts when promised service does not arrive.",
+      "prompt": "You work at a hotel. A guest returns to find their room has not been cleaned. Apologise, explain and make it right.",
+      "goal": "Make it right for the guest.",
       "starters": [
-        "Nobody came at all.",
-        "I felt ignored.",
-        "Does that upset you?"
+        "I'm so sorry.",
+        "There was a problem.",
+        "I'll send someone now."
       ],
       "constraint": "Apologising and fixing ('I'm sorry about that', 'I'll arrange it now')."
     }
@@ -44649,12 +44649,12 @@
       "constraint": "Investigating ('Let me look into it', 'I can see that…')."
     },
     "student": {
-      "prompt": "Describe a time you were charged for something you did not get.",
-      "goal": "Hear what your teacher would do in that situation.",
+      "prompt": "You work at a hotel. A guest says a minibar charge on their bill is wrong. Check it and reply.",
+      "goal": "Sort out the charge.",
       "starters": [
-        "I paid twice by mistake.",
-        "I asked for a refund.",
-        "What would you do?"
+        "Let me check the bill.",
+        "Did you use the minibar?",
+        "I'll take it off."
       ],
       "constraint": "Investigating ('Let me look into it', 'I can see that…')."
     }
@@ -44709,12 +44709,12 @@
       "constraint": "Staying fair ('I'll look into it', 'I understand how you feel')."
     },
     "student": {
-      "prompt": "Have you ever had noisy neighbours? What happened?",
-      "goal": "Find out how your teacher deals with noisy neighbours.",
+      "prompt": "You work at a hotel. A guest complains about the loud family in the next room. Handle it fairly for both sides.",
+      "goal": "Solve the noise problem.",
       "starters": [
-        "They played music at night.",
-        "I knocked on the door.",
-        "How did it end?"
+        "I'm sorry about the noise.",
+        "I'll talk to them.",
+        "Can I offer you…?"
       ],
       "constraint": "Staying fair ('I'll look into it', 'I understand how you feel')."
     }
@@ -44749,12 +44749,12 @@
       "constraint": "Responding to feedback ('Thank you for telling us', 'We're sorry that…')."
     },
     "student": {
-      "prompt": "Do you write reviews after good or bad experiences?",
-      "goal": "Find out when your teacher writes reviews.",
+      "prompt": "You work at a hotel. A guest left an online review saying the staff were rude. Say aloud how you would reply.",
+      "goal": "Write a polite reply.",
       "starters": [
-        "I only write good ones.",
-        "Bad service makes me write.",
-        "When do you write one?"
+        "Thank you for your review.",
+        "We're sorry to hear that.",
+        "We'd like to put it right."
       ],
       "constraint": "Responding to feedback ('Thank you for telling us', 'We're sorry that…')."
     }
@@ -44769,12 +44769,12 @@
       "constraint": "Taking ownership ('I'll find out', 'Let me connect you')."
     },
     "student": {
-      "prompt": "Has someone ever passed your problem on to somebody else? What happened?",
-      "goal": "Hear how your teacher finally got it solved.",
+      "prompt": "A hotel receptionist says to an unhappy guest, 'That's not my department.' What is wrong with that? What should they say instead?",
+      "goal": "Find a better answer.",
       "starters": [
-        "I was sent to three people.",
-        "Nobody helped.",
-        "Did you get it solved?"
+        "That isn't helpful.",
+        "They should say…",
+        "I'll find someone who can help."
       ],
       "constraint": "Taking ownership ('I'll find out', 'Let me connect you')."
     }
@@ -44789,12 +44789,12 @@
       "constraint": "Offering practical help ('We can provide…', 'Would you like to…?')."
     },
     "student": {
-      "prompt": "Ask your teacher what they would buy first if their luggage was lost.",
-      "goal": "Find out how your teacher would cope without their luggage.",
+      "prompt": "You work at a hotel. A guest's suitcase has not arrived with their flight. Help with practical things.",
+      "goal": "Help the guest practically.",
       "starters": [
-        "I'd buy a toothbrush first.",
-        "I'd borrow clothes.",
-        "What would you buy?"
+        "I'm sorry about your bag.",
+        "We can call the airport.",
+        "Do you need a toothbrush?"
       ],
       "constraint": "Offering practical help ('We can provide…', 'Would you like to…?')."
     }
@@ -44809,12 +44809,12 @@
       "constraint": "Admitting a misunderstanding ('I think I misunderstood', 'Let me start again')."
     },
     "student": {
-      "prompt": "Tell me about a time you misunderstood someone and realised later.",
-      "goal": "Find out if your teacher has had a funny misunderstanding.",
+      "prompt": "You work at a hotel. Halfway through a guest's complaint, you realise you misunderstood the problem. Say so and correct it.",
+      "goal": "Correct the mistake politely.",
       "starters": [
-        "I understood the wrong word.",
-        "We both laughed later.",
-        "Have you had one?"
+        "Sorry, I misunderstood.",
+        "Let me check.",
+        "Do I understand now?"
       ],
       "constraint": "Admitting a misunderstanding ('I think I misunderstood', 'Let me start again')."
     }
@@ -44849,12 +44849,12 @@
       "constraint": "Reporting urgently ('For your safety…', 'We'd like to move you')."
     },
     "student": {
-      "prompt": "Ask your teacher what they check first to feel safe in a new place.",
-      "goal": "Find out what makes your teacher feel safe when travelling.",
+      "prompt": "You work at a hotel. A balcony door lock in a guest's room is broken. Tell the guest and offer a safe alternative.",
+      "goal": "Keep the guest safe.",
       "starters": [
-        "I check the door lock.",
-        "I find the exits.",
-        "What do you check?"
+        "I'm sorry, the lock is broken.",
+        "It isn't safe.",
+        "I can offer another room."
       ],
       "constraint": "Reporting urgently ('For your safety…', 'We'd like to move you')."
     }
@@ -44869,12 +44869,12 @@
       "constraint": "Following up ('I wanted to check that…', 'Is everything OK now?')."
     },
     "student": {
-      "prompt": "Has a company ever followed up with you after a problem?",
-      "goal": "Find out if your teacher was impressed by it.",
+      "prompt": "You work at a hotel. A guest's problem was fixed yesterday. Follow up so they know you take them seriously.",
+      "goal": "Show you care.",
       "starters": [
-        "They called me the next day.",
-        "I was surprised.",
-        "Would that impress you?"
+        "Is everything OK now?",
+        "I wanted to check.",
+        "Is there anything else?"
       ],
       "constraint": "Following up ('I wanted to check that…', 'Is everything OK now?')."
     }
@@ -44889,12 +44889,12 @@
       "constraint": "Acknowledging repeated problems ('You're right', 'I'm sorry it happened again')."
     },
     "student": {
-      "prompt": "Think of a company or service that kept making the same mistake. What did you do?",
-      "goal": "Hear how your teacher finally got it fixed.",
+      "prompt": "You work at a hotel. A guest says, 'This is the third time I have asked.' Respond to a problem that keeps happening.",
+      "goal": "Fix the repeated problem.",
       "starters": [
-        "They kept sending wrong bills.",
-        "I lost my patience.",
-        "How did you fix yours?"
+        "I'm very sorry.",
+        "Let me find the cause.",
+        "I'll call you this afternoon."
       ],
       "constraint": "Acknowledging repeated problems ('You're right', 'I'm sorry it happened again')."
     }
@@ -45229,12 +45229,12 @@
       "constraint": "Taking an order ('Would you like…?', 'And to drink?')."
     },
     "student": {
-      "prompt": "What do you usually order in a restaurant?",
-      "goal": "Find out what your teacher usually orders.",
+      "prompt": "You work in a restaurant. A guest chooses a dish. Repeat the order and ask about a drink.",
+      "goal": "Take the order.",
       "starters": [
-        "I always order fish.",
-        "I like trying new food.",
-        "What do you order?"
+        "So, the chicken?",
+        "Anything to drink?",
+        "Is that all?"
       ],
       "constraint": "Taking an order ('Would you like…?', 'And to drink?')."
     }
@@ -45269,12 +45269,12 @@
       "constraint": "Allergy words ('Does it contain…?', 'Let me ask the kitchen')."
     },
     "student": {
-      "prompt": "Ask your teacher if there is any food they cannot eat.",
-      "goal": "Find out which food your teacher avoids.",
+      "prompt": "You work in a restaurant. A guest asks if a dish has nuts. Answer honestly and say who you will check with.",
+      "goal": "Keep the guest safe.",
       "starters": [
-        "I can't eat shellfish.",
-        "I don't like mushrooms.",
-        "What can't you eat?"
+        "I'm not sure.",
+        "I'll ask the chef.",
+        "Do you have an allergy?"
       ],
       "constraint": "Allergy words ('Does it contain…?', 'Let me ask the kitchen')."
     }
@@ -45309,12 +45309,12 @@
       "constraint": "Bills ('Here is your bill', 'Together or separately?')."
     },
     "student": {
-      "prompt": "Ask your teacher how they pay when they eat out with friends.",
-      "goal": "Find out if your teacher splits the bill.",
+      "prompt": "You work in a restaurant. A table wants to pay. Bring the bill and ask how they want to pay.",
+      "goal": "Take the payment.",
       "starters": [
-        "We usually split it.",
-        "One person pays.",
-        "Do you split the bill?"
+        "Here is your bill.",
+        "Together or separately?",
+        "Card or cash?"
       ],
       "constraint": "Bills ('Here is your bill', 'Together or separately?')."
     }
@@ -45329,12 +45329,12 @@
       "constraint": "Directions and food words ('over there', 'boiled or fried')."
     },
     "student": {
-      "prompt": "How do you like your eggs, and what else do you take from a breakfast buffet?",
-      "goal": "Find out what your teacher takes from a buffet.",
+      "prompt": "You work in a restaurant. A guest asks where the eggs are at breakfast. Answer and say how they are cooked.",
+      "goal": "Help at the buffet.",
       "starters": [
-        "I like them fried.",
-        "I take fruit and bread.",
-        "What do you take?"
+        "The eggs are over there.",
+        "They are fried.",
+        "Would you like some?"
       ],
       "constraint": "Directions and food words ('over there', 'boiled or fried')."
     }
@@ -45349,12 +45349,12 @@
       "constraint": "Numbers and orders ('Table five', 'two soups, one salad')."
     },
     "student": {
-      "prompt": "How do you order food in a busy restaurant? Do you wait, call the waiter or use an app?",
-      "goal": "Find out how your teacher orders when a place is busy.",
+      "prompt": "You are a waiter. Tell the kitchen what table five wants. Say the order clearly.",
+      "goal": "Give a clear order.",
       "starters": [
-        "I call the waiter.",
-        "I wait quietly.",
-        "How do you order?"
+        "Table five wants…",
+        "Two soups…",
+        "One salad, please."
       ],
       "constraint": "Numbers and orders ('Table five', 'two soups, one salad')."
     }
@@ -45389,12 +45389,12 @@
       "constraint": "Apologising and suggesting ('I'm sorry, we have no fish', 'I recommend the…')."
     },
     "student": {
-      "prompt": "Has a restaurant ever not had the food you wanted?",
-      "goal": "Find out what your teacher ordered instead.",
+      "prompt": "You work in a restaurant. A guest wants fish, but it is finished today. Say sorry and suggest another dish.",
+      "goal": "Offer another dish.",
       "starters": [
-        "They had no more rice.",
-        "I ordered soup.",
-        "What did you have?"
+        "I'm sorry, the fish is finished.",
+        "Would you like the chicken?",
+        "It's very good."
       ],
       "constraint": "Apologising and suggesting ('I'm sorry, we have no fish', 'I recommend the…')."
     }
@@ -45409,12 +45409,12 @@
       "constraint": "Offering ('We have a children's menu', 'Would you like a high chair?')."
     },
     "student": {
-      "prompt": "Ask your teacher what children like to eat in their country.",
-      "goal": "Find out what a children's menu looks like there.",
+      "prompt": "You work in a restaurant. A guest has a small child. Say what you can offer for the child.",
+      "goal": "Find food for the child.",
       "starters": [
-        "Children like pasta.",
-        "My nephew loves chips.",
-        "What do children eat there?"
+        "We have a children's menu.",
+        "Does she like pasta?",
+        "Would you like a small portion?"
       ],
       "constraint": "Offering ('We have a children's menu', 'Would you like a high chair?')."
     }
@@ -45429,12 +45429,12 @@
       "constraint": "Phone orders ('What's your room number?', 'It'll take twenty minutes')."
     },
     "student": {
-      "prompt": "Ask your teacher if they ever order room service or food delivery late at night.",
-      "goal": "Find out what your teacher orders late at night.",
+      "prompt": "You work at a hotel. A guest phones room service late at night. Take the order and the room number.",
+      "goal": "Take the order.",
       "starters": [
-        "I order pizza.",
-        "I never order late.",
-        "Do you order food?"
+        "Room service, can I help?",
+        "What would you like?",
+        "What's your room number?"
       ],
       "constraint": "Phone orders ('What's your room number?', 'It'll take twenty minutes')."
     }
@@ -45449,11 +45449,11 @@
       "constraint": "Describing taste ('a little spicy', 'not spicy')."
     },
     "student": {
-      "prompt": "Have you ever tried a very spicy dish? Did you like it?",
-      "goal": "Find out if your teacher likes spicy food.",
+      "prompt": "You work in a restaurant. A guest asks if a dish is spicy. Answer and offer a milder dish.",
+      "goal": "Find a dish they like.",
       "starters": [
-        "It was too spicy.",
-        "I loved it.",
+        "It's a little spicy.",
+        "We have a milder one.",
         "Do you like spicy food?"
       ],
       "constraint": "Describing taste ('a little spicy', 'not spicy')."
@@ -45529,12 +45529,12 @@
       "constraint": "Checking requirements ('Do you eat…?', 'This one is suitable')."
     },
     "student": {
-      "prompt": "How does it feel to eat out with a special diet?",
-      "goal": "Find out if your teacher has any food rules.",
+      "prompt": "You work in a restaurant. A vegetarian and a guest who avoids gluten sit at the same table. Check what each can eat and suggest dishes.",
+      "goal": "Find a dish for each guest.",
       "starters": [
-        "It's hard to find choices.",
-        "People forget about it.",
-        "Do you eat everything?"
+        "Do you eat fish?",
+        "This has no gluten.",
+        "I'd suggest this."
       ],
       "constraint": "Checking requirements ('Do you eat…?', 'This one is suitable')."
     }
@@ -45549,12 +45549,12 @@
       "constraint": "Recommending ('I'd suggest…', 'It goes well with…')."
     },
     "student": {
-      "prompt": "Ask your teacher what they like to drink with their favourite meal.",
-      "goal": "Discover what drink goes best with your teacher's favourite meal.",
+      "prompt": "You work in a restaurant. A guest asks you to recommend a drink to go with fish. Recommend one without being pushy.",
+      "goal": "Recommend a good drink.",
       "starters": [
-        "I love tea with spicy food.",
-        "Water is enough for me.",
-        "What do you drink with dinner?"
+        "A white wine goes well.",
+        "Or sparkling water.",
+        "Would you like to try it?"
       ],
       "constraint": "Recommending ('I'd suggest…', 'It goes well with…')."
     }
@@ -45589,12 +45589,12 @@
       "constraint": "Informing colleagues ('We're running low on…', 'It'll be refilled in…')."
     },
     "student": {
-      "prompt": "Have you ever been to an event where the food ran out?",
-      "goal": "Hear what your teacher did when the food ran out.",
+      "prompt": "You work in a restaurant. A buffet dish is almost empty at the busiest time. Speak to the kitchen, then to the guests.",
+      "goal": "Solve the food problem.",
       "starters": [
-        "There was nothing left.",
-        "We went to a restaurant.",
-        "Did you go hungry?"
+        "We need more soup.",
+        "How long will it take?",
+        "It will be ready soon."
       ],
       "constraint": "Informing colleagues ('We're running low on…', 'It'll be refilled in…')."
     }
@@ -45609,12 +45609,12 @@
       "constraint": "Asking about preferences ('What's it like?', 'Do you prefer it sweet?')."
     },
     "student": {
-      "prompt": "Ask your teacher about a special drink they have ordered, or would like to order, that was not on the menu.",
-      "goal": "Find out if your teacher ever asks for special drinks.",
+      "prompt": "You work in a café. A guest asks for a special coffee that is not on the menu. Find out what they want and say what you can offer instead.",
+      "goal": "Find something they will like.",
       "starters": [
-        "Did they make it?",
-        "I asked for oat milk.",
-        "Would you ask for something special?"
+        "What kind of coffee?",
+        "We don't have that.",
+        "I can make…"
       ],
       "constraint": "Asking about preferences ('What's it like?', 'Do you prefer it sweet?')."
     }
@@ -45669,12 +45669,12 @@
       "constraint": "Checking quality ('Is everything OK with your meal?')."
     },
     "student": {
-      "prompt": "Have you ever pretended to enjoy a meal?",
-      "goal": "Find out if your teacher has done the same.",
+      "prompt": "You work in a restaurant. A guest has barely touched their meal. Ask if everything is all right, without sounding critical.",
+      "goal": "Check the guest is happy.",
       "starters": [
-        "I smiled and finished it.",
-        "I didn't want to be rude.",
-        "Have you done that?"
+        "Is everything all right?",
+        "How is your meal?",
+        "Can I get you something else?"
       ],
       "constraint": "Checking quality ('Is everything OK with your meal?')."
     }
@@ -45769,12 +45769,12 @@
       "constraint": "Planning ('What time?', 'Would you like flowers?')."
     },
     "student": {
-      "prompt": "Have you ever planned a surprise for someone, or had one planned for you?",
-      "goal": "Find out if your teacher likes surprises.",
+      "prompt": "You work in a restaurant. A guest wants to arrange a surprise dinner for their partner. Ask what you need to know and suggest ideas.",
+      "goal": "Plan a perfect surprise.",
       "starters": [
-        "I planned a surprise party.",
-        "I was so shocked.",
-        "Do you like surprises?"
+        "When is the dinner?",
+        "What does your partner like?",
+        "How about a quiet table?"
       ],
       "constraint": "Planning ('What time?', 'Would you like flowers?')."
     }
@@ -45789,12 +45789,12 @@
       "constraint": "Limited options ('The kitchen closes at…', 'We can still offer…')."
     },
     "student": {
-      "prompt": "Ask your teacher about a time they arrived at a restaurant just before the kitchen closed. What happened?",
-      "goal": "Find out what happened when your teacher arrived late at a restaurant.",
+      "prompt": "You work in a restaurant. The kitchen closes in ten minutes and a late table arrives. Say what is still available.",
+      "goal": "Serve the late guests.",
       "starters": [
-        "Did they let you eat?",
-        "We ordered very quickly.",
-        "What did you order?"
+        "I'm sorry, the kitchen closes soon.",
+        "We still have…",
+        "What would you like?"
       ],
       "constraint": "Limited options ('The kitchen closes at…', 'We can still offer…')."
     }
@@ -46129,12 +46129,12 @@
       "constraint": "Short work messages ('Room 305 needs…', 'Please bring…')."
     },
     "student": {
-      "prompt": "Ask your teacher what small things they would like to find in a hotel room.",
-      "goal": "Find out what small thing your teacher always wants.",
+      "prompt": "You work at hotel reception. Tell housekeeping that a room needs extra towels. Give a short message.",
+      "goal": "Give a clear message.",
       "starters": [
-        "I like a big towel.",
-        "A kettle is perfect.",
-        "What do you like?"
+        "Room 305 needs…",
+        "Extra towels, please.",
+        "Thank you."
       ],
       "constraint": "Short work messages ('Room 305 needs…', 'Please bring…')."
     }
@@ -46149,12 +46149,12 @@
       "constraint": "Greeting colleagues ('Good morning', 'What's the plan today?')."
     },
     "student": {
-      "prompt": "Ask your teacher how they start their working day.",
-      "goal": "Find out your teacher's morning routine at work.",
+      "prompt": "It's the start of your shift at the hotel. Greet your colleagues and ask what the plan is for today.",
+      "goal": "Start the day well.",
       "starters": [
-        "I start with coffee.",
-        "I check my messages.",
-        "How do you start?"
+        "Good morning, everyone!",
+        "How are you?",
+        "What's the plan today?"
       ],
       "constraint": "Greeting colleagues ('Good morning', 'What's the plan today?')."
     }
@@ -46229,12 +46229,12 @@
       "constraint": "Thanking ('Thank you so much', 'That was really kind')."
     },
     "student": {
-      "prompt": "Has a friend or colleague helped you recently? How?",
-      "goal": "Find out who has helped your teacher recently.",
+      "prompt": "A colleague finished your job for you. Say thank you.",
+      "goal": "Thank your colleague.",
       "starters": [
-        "My friend helped me move.",
-        "She was so kind.",
-        "Who helped you?"
+        "Thank you so much!",
+        "That was very kind.",
+        "Can I help you later?"
       ],
       "constraint": "Thanking ('Thank you so much', 'That was really kind')."
     }
@@ -46289,12 +46289,12 @@
       "constraint": "Present continuous ('I'm in the kitchen', 'I'm cleaning')."
     },
     "student": {
-      "prompt": "Ask your teacher where they are and what they are doing right now.",
-      "goal": "Find out what your teacher is doing at this moment.",
+      "prompt": "You work at a hotel. Your manager phones and asks where you are. Say where you are and what you are doing.",
+      "goal": "Answer your manager.",
       "starters": [
-        "Where are you now?",
-        "Are you busy?",
-        "What are you doing?"
+        "I'm in the lobby.",
+        "I'm helping a guest.",
+        "Do you need me?"
       ],
       "constraint": "Present continuous ('I'm in the kitchen', 'I'm cleaning')."
     }
@@ -46309,12 +46309,12 @@
       "constraint": "Excuses and times ('I'm sorry I'm late', 'I'll be there at nine')."
     },
     "student": {
-      "prompt": "Tell me about a time you were late.",
-      "goal": "Find out if your teacher is usually on time.",
+      "prompt": "You are late for your shift. Phone a colleague, explain and say when you will arrive.",
+      "goal": "Say sorry and give a time.",
       "starters": [
+        "Sorry, I'm late.",
         "The bus was late.",
-        "I missed my alarm.",
-        "Are you often late?"
+        "I'll be there at…"
       ],
       "constraint": "Excuses and times ('I'm sorry I'm late', 'I'll be there at nine')."
     }
@@ -46349,12 +46349,12 @@
       "constraint": "Invitations ('Shall we have lunch?', 'Let's sit here')."
     },
     "student": {
-      "prompt": "Ask your teacher who they have lunch with during a shift, and what they talk about.",
-      "goal": "Find out who your teacher spends breaks with.",
+      "prompt": "It's your break. Invite a colleague to lunch and suggest where to sit.",
+      "goal": "Invite your colleague.",
       "starters": [
-        "I eat with my team.",
-        "We talk about work.",
-        "Who do you eat with?"
+        "Would you like lunch?",
+        "Let's sit by the window.",
+        "Where do you want to sit?"
       ],
       "constraint": "Invitations ('Shall we have lunch?', 'Let's sit here')."
     }
@@ -46369,12 +46369,12 @@
       "constraint": "Praising ('Good job!', 'You did that very well')."
     },
     "student": {
-      "prompt": "What did you do well this week?",
-      "goal": "Find out what your teacher is proud of this week.",
+      "prompt": "A colleague did a very good job. Say something kind to them.",
+      "goal": "Say something kind.",
       "starters": [
-        "I finished a big task.",
-        "I helped a customer.",
-        "What are you proud of?"
+        "Well done!",
+        "That was great.",
+        "How did you do it?"
       ],
       "constraint": "Praising ('Good job!', 'You did that very well')."
     }
@@ -46429,12 +46429,12 @@
       "constraint": "Clarifying ('Just to make sure…', 'Do you mean…?')."
     },
     "student": {
-      "prompt": "Can you remember a time when you didn't understand an instruction but didn't ask?",
-      "goal": "Find out if your teacher asks when they are confused.",
+      "prompt": "Your supervisor gives you a quick, unclear instruction. Check what they meant, without sounding unsure.",
+      "goal": "Check what was meant.",
       "starters": [
-        "I didn't want to look silly.",
-        "I guessed instead.",
-        "Do you ask questions?"
+        "Just to check…",
+        "Do you mean…?",
+        "Could you say that again?"
       ],
       "constraint": "Clarifying ('Just to make sure…', 'Do you mean…?')."
     }
@@ -46449,12 +46449,12 @@
       "constraint": "Accepting or declining ('I can do that', 'I'm afraid I can't')."
     },
     "student": {
-      "prompt": "Ask your teacher how they decide whether to say yes to a favour at short notice.",
-      "goal": "Find out if your teacher finds it hard to say no.",
+      "prompt": "A colleague asks you to cover their shift at short notice. Say yes, or say no politely.",
+      "goal": "Reply to your colleague.",
       "starters": [
-        "I usually say yes.",
-        "I need time to think.",
-        "Is saying no hard?"
+        "Sure, I can help.",
+        "I'm sorry, I can't.",
+        "When is the shift?"
       ],
       "constraint": "Accepting or declining ('I can do that', 'I'm afraid I can't')."
     }
@@ -46569,12 +46569,12 @@
       "constraint": "Clearing up responsibility ('I thought you…', 'From now on, let's…')."
     },
     "student": {
-      "prompt": "Can you remember a time when two people each thought the other would do a job?",
-      "goal": "Hear how your teacher sorted it out.",
+      "prompt": "You and a colleague each thought the other would clean the lobby. Sort out who is responsible.",
+      "goal": "Agree who does what.",
       "starters": [
-        "Nobody did the dishes.",
-        "We made a list.",
-        "How did you solve it?"
+        "I thought you would.",
+        "Let's decide now.",
+        "Who does it tomorrow?"
       ],
       "constraint": "Clearing up responsibility ('I thought you…', 'From now on, let's…')."
     }
@@ -46669,12 +46669,12 @@
       "constraint": "Asking about priorities ('Which should I do first?')."
     },
     "student": {
-      "prompt": "Think of a day when you had too many jobs at once. What did you do?",
-      "goal": "Find out how your teacher gets through a busy day.",
+      "prompt": "You have two tasks with the same deadline. Ask your supervisor which to do first.",
+      "goal": "Decide which task is first.",
       "starters": [
-        "Everything was urgent.",
-        "I made a quick plan.",
-        "How do you get through it?"
+        "I have two jobs.",
+        "Which is more urgent?",
+        "Can I do this first?"
       ],
       "constraint": "Asking about priorities ('Which should I do first?')."
     }
@@ -47009,12 +47009,12 @@
       "constraint": "Numbers and plans ('Twenty guests arrive', 'Ten leave')."
     },
     "student": {
-      "prompt": "Think of a busy day at work or school. What did you need to remember?",
-      "goal": "Find out what your teacher had to remember.",
+      "prompt": "You work at a hotel. Tell the team the plan for today: how many guests arrive and how many leave.",
+      "goal": "Give the team the plan.",
       "starters": [
-        "I had many things to do.",
-        "I wrote everything down.",
-        "What did you need to remember?"
+        "Today, … guests arrive.",
+        "… guests leave.",
+        "Any questions?"
       ],
       "constraint": "Numbers and plans ('Twenty guests arrive', 'Ten leave')."
     }
@@ -47249,12 +47249,12 @@
       "constraint": "Counting and needs ('We have ten…', 'We need more…')."
     },
     "student": {
-      "prompt": "What do you run out of most often at home, and how do you know when you need more?",
-      "goal": "Find out what your teacher runs out of most.",
+      "prompt": "You work in housekeeping. Count the towels and soap in the storeroom and say what the team needs.",
+      "goal": "Report what is needed.",
       "starters": [
-        "I run out of soap.",
-        "I check the cupboard.",
-        "What do you run out of?"
+        "We have … towels.",
+        "We need more soap.",
+        "Is that OK?"
       ],
       "constraint": "Counting and needs ('We have ten…', 'We need more…')."
     }
@@ -47469,12 +47469,12 @@
       "constraint": "Welcoming new staff ('Your shift starts at…', 'If you need help, ask…')."
     },
     "student": {
-      "prompt": "Have you ever had a temporary or summer job?",
-      "goal": "Find out if your teacher has had a summer job.",
+      "prompt": "The hotel has new summer staff. It's their first day. Tell them what is important to know.",
+      "goal": "Welcome the new staff.",
       "starters": [
-        "I worked at a camp.",
-        "It was hard work.",
-        "Did you have one?"
+        "Welcome to the team.",
+        "First, you must…",
+        "Do you have any questions?"
       ],
       "constraint": "Welcoming new staff ('Your shift starts at…', 'If you need help, ask…')."
     }
@@ -47569,12 +47569,12 @@
       "constraint": "Planning change and thanking ('We'll miss you', 'From next week…')."
     },
     "student": {
-      "prompt": "Think of a time a colleague or teacher left. What changed?",
-      "goal": "Find out how your teacher felt when someone left.",
+      "prompt": "A good receptionist is leaving. Say how to reorganise the team and say thank you.",
+      "goal": "Plan for the change.",
       "starters": [
-        "Everything felt different.",
-        "We threw a party.",
-        "How did you feel?"
+        "Thank you for everything.",
+        "We'll miss you.",
+        "Who will take the early shift?"
       ],
       "constraint": "Planning change and thanking ('We'll miss you', 'From next week…')."
     }
