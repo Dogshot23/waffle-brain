@@ -207,7 +207,7 @@ const CHECKS = {
   'section-labels':       'Teacher Prompt has section labels (Ask:/Teacher:/Quick:/Stuck:…)',
   'list-steps':           'numbered or bulleted steps in a prompt',
   'activity-mechanics':   'activity-mechanics language (rules, rounds, points, score…)',
-  'student-not-with-teacher': 'Student Prompt not directed at the teacher (standalone question?)',
+  'student-not-with-teacher': 'neither the Student Prompt nor the Goal involves the teacher',
   'goal-long':            'Student Goal over ' + LIMITS.goal + ' words',
   'goal-activity-style':  'Student Goal looks like an activity objective, not about the teacher',
   'goal-repeats-prompt':  'Student Goal repeats the Student Prompt',
@@ -235,7 +235,8 @@ waffles.forEach(w => {
   if (list) hit('list-steps', `"${list.split('\n').find(l => LIST_LINE.test(l)).trim().slice(0, 50)}"`);
   const mech = [tp, sp].map(t => typeof t === 'string' && t.match(MECHANICS)).find(Boolean);
   if (mech) hit('activity-mechanics', `"${mech[0]}"`);
-  if (typeof sp === 'string' && !WITH_TEACHER.test(sp) && !TALK_OPENER.test(sp.trim()))
+  // Dec 2026: a natural standalone question is fine; the Goal carries the "with the teacher" part.
+  if (typeof sp === 'string' && !WITH_TEACHER.test(sp) && !TALK_OPENER.test(sp.trim()) && !(typeof w.student.goal === 'string' && /teacher/i.test(w.student.goal)))
     hit('student-not-with-teacher', `"${sp.slice(0, 50)}${sp.length > 50 ? '…' : ''}"`);
   const goal = w.student.goal;
   if (typeof goal === 'string' && goal.trim()) {
