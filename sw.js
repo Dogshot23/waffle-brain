@@ -15,7 +15,7 @@
 //  change here (network-first always fetches them).
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE = `wafflebrain-${CACHE_VERSION}`;
 
 const PRECACHE = [
