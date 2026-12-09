@@ -17074,7 +17074,7 @@
       "starters": [
         "I was walking…",
         "In the end…",
-        "Do you get lost?"
+        "Are you good at finding your way around?"
       ],
       "constraint": "Past simple and past continuous ('I was walking when')."
     }
@@ -17710,7 +17710,7 @@
     },
     "student": {
       "prompt": "A friend is sad because they weren't picked for the team. Cheer them up.",
-      "goal": "Cheer your friend up.",
+      "goal": "Help your friend feel more confident.",
       "starters": [
         "Don't worry…",
         "You're really good at…",
