@@ -4249,9 +4249,9 @@
       "constraint": "Student explains their position clearly and responds to the company's counter-proposal."
     },
     "student": {
-      "prompt": "Explain why you think a phone contract's early cancellation fee is unfair, and listen to what the company proposes instead.",
+      "prompt": "Your phone company wants a high fee if you cancel your contract early. Explain why you think this is unfair.",
       "constraint": "Student explains their position clearly and responds to the company's counter-proposal.",
-      "goal": "Hear what your teacher's company would offer instead.",
+      "goal": "Get the fee reduced.",
       "starters": [
         "I'd like to cancel, but…",
         "I don't think the fee is fair…",
@@ -7949,13 +7949,13 @@
       "constraint": "Acknowledge their feelings before explaining your reasoning."
     },
     "student": {
-      "prompt": "Play the conversation where you handle a friend who is upset that you didn't invite them to something.",
+      "prompt": "A friend is upset that you didn't invite them to something. Explain why, and calm them down.",
       "constraint": "Acknowledge their feelings before explaining your reasoning.",
-      "goal": "Hear how your teacher would calm an upset friend.",
+      "goal": "Calm your friend down.",
       "starters": [
         "I can see you're hurt…",
         "It wasn't about you…",
-        "Would you have told them?"
+        "Let me explain…"
       ]
     }
   },
@@ -10549,7 +10549,7 @@
       "constraint": "Explaining preferences and trade-offs; because / but."
     },
     "student": {
-      "prompt": "Your company offers two options for Fridays: work from home all day, or come to the office but finish at 3pm.",
+      "prompt": "Which would you choose for Fridays: work from home all day, or go to the office and finish at 3pm?",
       "goal": "Choose your perfect Friday.",
       "starters": [
         "I'd choose..., because...",
@@ -14089,8 +14089,8 @@
       "constraint": "Making suggestions ('Let's', 'Why not…?', 'I don't agree')."
     },
     "student": {
-      "prompt": "What should a new student in town visit first?",
-      "goal": "Find out where your teacher would take a newcomer.",
+      "prompt": "Decide with your teacher what a new student in town should visit first: the park, the library or the sports centre.",
+      "goal": "Agree on one place together.",
       "starters": [
         "Let's say…",
         "Why not the…?",
@@ -14309,8 +14309,8 @@
       "constraint": "Discussing options ('That's a good idea, but', 'What do you think about…?')."
     },
     "student": {
-      "prompt": "What's the best way to get students exercising more?",
-      "goal": "Find out which idea your teacher thinks works.",
+      "prompt": "A college wants students to exercise more. Discuss with your teacher which idea is best: a free gym, sports clubs or walking groups.",
+      "goal": "Agree on the best idea together.",
       "starters": [
         "What do you think about…?",
         "That's a good idea, but…",
@@ -14329,8 +14329,8 @@
       "constraint": "Suggesting and agreeing ('Why don't they…?', 'I agree', 'Maybe not')."
     },
     "student": {
-      "prompt": "What's the best way for a friend to spend a weekend in your city?",
-      "goal": "Find out what your teacher would recommend.",
+      "prompt": "A friend has a free weekend in your city. Decide with your teacher what they should do.",
+      "goal": "Agree on a plan for your friend.",
       "starters": [
         "Why don't they…?",
         "Maybe not, because…",
@@ -15089,12 +15089,12 @@
       "constraint": "Asking about options ('What are my options?', 'Will I be…?')."
     },
     "student": {
-      "prompt": "How would you react if your flight was cancelled until tomorrow?",
-      "goal": "Find out how your teacher deals with delays.",
+      "prompt": "Your flight is cancelled until tomorrow. Speak to the gate agent and find out your options.",
+      "goal": "Find out your options.",
       "starters": [
         "What are my options?",
-        "I'd try to stay…",
-        "Has it happened to you?"
+        "Can I get another flight?",
+        "Will the airline pay for a hotel?"
       ],
       "constraint": "Asking about options ('What are my options?', 'Will I be…?')."
     }
@@ -15189,7 +15189,7 @@
       "constraint": "Tactful challenges ('I might be wrong, but', 'Isn't there a quicker way?')."
     },
     "student": {
-      "prompt": "How would you handle a taxi driver taking a long route?",
+      "prompt": "A taxi driver is taking a very long route. Challenge them politely without making a scene.",
       "goal": "Challenge the driver politely without making a scene.",
       "starters": [
         "I might be wrong, but…",
@@ -15229,7 +15229,7 @@
       "constraint": "Negotiating compensation ('I'd expect at least', 'That's not acceptable')."
     },
     "student": {
-      "prompt": "What would you expect if a hotel gave your room to someone else?",
+      "prompt": "A hotel manager has overbooked and given your room to someone else. Negotiate fair compensation.",
       "goal": "Negotiate proper compensation from the hotel manager.",
       "starters": [
         "I'd expect at least…",
@@ -16009,12 +16009,12 @@
       "constraint": "Hypothetical consequences ('Were it introduced', 'would inevitably')."
     },
     "student": {
-      "prompt": "What would happen if everyone got a basic income?",
-      "goal": "Find out what your teacher would do with it.",
+      "prompt": "Your teacher thinks a basic income for everyone would make people lazy. Argue back.",
+      "goal": "Persuade your teacher.",
       "starters": [
-        "It would inevitably…",
-        "Were it introduced…",
-        "Would you still work?"
+        "I see your point, but…",
+        "On the contrary…",
+        "Would you stop working?"
       ],
       "constraint": "Hypothetical consequences ('Were it introduced', 'would inevitably')."
     }
@@ -17709,12 +17709,12 @@
       "constraint": "Cheering someone up ('Don't worry', 'Next time', 'You're good at')."
     },
     "student": {
-      "prompt": "How would you cheer up a friend who wasn't picked for a team?",
-      "goal": "Find out how your teacher cheers people up.",
+      "prompt": "A friend is sad because they weren't picked for the team. Cheer them up.",
+      "goal": "Cheer your friend up.",
       "starters": [
         "Don't worry…",
         "You're really good at…",
-        "What would you say?"
+        "How are you feeling?"
       ],
       "constraint": "Cheering someone up ('Don't worry', 'Next time', 'You're good at')."
     }
@@ -19169,12 +19169,12 @@
       "constraint": "Saying no politely ('Sorry, I can't', 'Maybe tomorrow?')."
     },
     "student": {
-      "prompt": "How do you say no to lunch when you're busy?",
-      "goal": "Find out how your teacher says no politely.",
+      "prompt": "A colleague invites you to lunch, but you're too busy today. Say no politely.",
+      "goal": "Say no politely.",
       "starters": [
         "Sorry, I can't…",
         "Maybe tomorrow?",
-        "How do you say no?"
+        "I'm too busy today."
       ],
       "constraint": "Saying no politely ('Sorry, I can't', 'Maybe tomorrow?')."
     }
@@ -19209,12 +19209,12 @@
       "constraint": "Days and times ('How about Tuesday?', 'I'm free')."
     },
     "student": {
-      "prompt": "When are you free for meetings next week?",
-      "goal": "Find out when your teacher is free.",
+      "prompt": "Your manager asks when you can meet next week. Suggest a time.",
+      "goal": "Agree a meeting time.",
       "starters": [
         "How about Tuesday?",
         "I'm free at…",
-        "When are you free?"
+        "Is that OK for you?"
       ],
       "constraint": "Days and times ('How about Tuesday?', 'I'm free')."
     }
@@ -19249,12 +19249,12 @@
       "constraint": "Questions with 'Where' and prepositions."
     },
     "student": {
-      "prompt": "How would you help a colleague find their keys?",
-      "goal": "Find out where your teacher loses things.",
+      "prompt": "A colleague has lost their keys. Help them look.",
+      "goal": "Help find the keys.",
       "starters": [
         "Where did you…?",
         "Look under…",
-        "Do you lose your keys?"
+        "When did you last have them?"
       ],
       "constraint": "Questions with 'Where' and prepositions."
     }
@@ -19269,12 +19269,12 @@
       "constraint": "Instructions ('Click', 'Type', 'The password is')."
     },
     "student": {
-      "prompt": "How does a visitor get wifi at your work?",
-      "goal": "Find out if your teacher has good wifi.",
+      "prompt": "A visitor needs the wifi. Explain how to connect.",
+      "goal": "Help the visitor connect.",
       "starters": [
         "Click on…",
         "The password is…",
-        "Is your wifi good?"
+        "Is it working?"
       ],
       "constraint": "Instructions ('Click', 'Type', 'The password is')."
     }
@@ -19309,12 +19309,12 @@
       "constraint": "'Why?' and simple reasons."
     },
     "student": {
-      "prompt": "Would you swap desks with a colleague?",
-      "goal": "Find out where your teacher likes to sit.",
+      "prompt": "A colleague wants to swap desks. Decide what to say.",
+      "goal": "Decide: swap or not?",
       "starters": [
         "Why do you want…?",
         "I like my…",
-        "Where do you like to sit?"
+        "Can we try it for a week?"
       ],
       "constraint": "'Why?' and simple reasons."
     }
@@ -20189,7 +20189,7 @@
       "constraint": "Narrative tenses ('had just', 'was talking')."
     },
     "student": {
-      "prompt": "Imagine you were stuck in a lift with your boss's boss for an hour. What happened?",
+      "prompt": "Imagine you were stuck in a lift with the company's CEO for an hour. What happened?",
       "goal": "Find out what your teacher would talk about.",
       "starters": [
         "We had just…",
@@ -28949,8 +28949,8 @@
       "constraint": "Discussing ideas ('That might work', 'I'm not sure about')."
     },
     "student": {
-      "prompt": "How can we get young people into libraries?",
-      "goal": "Find out what would get your teacher into a library.",
+      "prompt": "A town wants more young people to use the library. Decide with your teacher: games, cafés or free classes?",
+      "goal": "Agree on the best idea.",
       "starters": [
         "That might work…",
         "I'm not sure about…",
@@ -28989,8 +28989,8 @@
       "constraint": "Comparing options ('more educational', 'more fun')."
     },
     "student": {
-      "prompt": "What's the best place for a class trip?",
-      "goal": "Find out where your teacher would take a class.",
+      "prompt": "Plan a class trip with your teacher. Choose one place together: museum, beach or theme park.",
+      "goal": "Agree on one place.",
       "starters": [
         "It's more educational…",
         "But it's more fun…",
@@ -29029,8 +29029,8 @@
       "constraint": "Comparing and choosing ('I'd go for', 'more relaxing')."
     },
     "student": {
-      "prompt": "What's the best way to spend a family weekend?",
-      "goal": "Find out how your teacher spends weekends.",
+      "prompt": "Choose with your teacher the best way for a family to spend a weekend: city, countryside or at home.",
+      "goal": "Agree on the best weekend.",
       "starters": [
         "I'd go for…",
         "It's more relaxing…",
@@ -29909,7 +29909,7 @@
       "constraint": "Evaluating proposals ('That would only work if', 'more realistic')."
     },
     "student": {
-      "prompt": "What's the best way to reduce city traffic?",
+      "prompt": "A city wants to reduce traffic. Discuss with your teacher which idea would work best: tolls, free buses or bike schemes.",
       "goal": "See if you and your teacher can agree.",
       "starters": [
         "That would only work if…",
@@ -30409,12 +30409,12 @@
       "constraint": "Questions ('Does this bus go to…?', 'How much?')."
     },
     "student": {
-      "prompt": "How do you ask for the right bus?",
-      "goal": "Find out if your teacher likes taking buses.",
+      "prompt": "You want the bus to the city centre. Ask the driver if this bus goes there.",
+      "goal": "Check you're on the right bus.",
       "starters": [
         "Does this bus go…?",
         "How much is…?",
-        "Do you take buses?"
+        "Where do I get off?"
       ],
       "constraint": "Questions ('Does this bus go to…?', 'How much?')."
     }
@@ -30469,12 +30469,12 @@
       "constraint": "Directions ('It's on the left', 'next to')."
     },
     "student": {
-      "prompt": "How do you get from your home to the nearest bank?",
-      "goal": "Find out if your teacher gives good directions.",
+      "prompt": "A tourist asks you where the nearest bank is. Give directions.",
+      "goal": "Help the tourist find the bank.",
       "starters": [
         "It's on the left…",
         "Go past…",
-        "Are you good with directions?"
+        "Is that clear?"
       ],
       "constraint": "Directions ('It's on the left', 'next to')."
     }
@@ -30529,12 +30529,12 @@
       "constraint": "'Can you take me to…?', 'How long?'."
     },
     "student": {
-      "prompt": "What do you say to a taxi driver?",
-      "goal": "Find out if your teacher takes taxis.",
+      "prompt": "You're in a taxi. Tell the driver where you want to go.",
+      "goal": "Get to your place.",
       "starters": [
         "Can you take me to…?",
         "How long will it take?",
-        "Do you take taxis?"
+        "How much is it?"
       ],
       "constraint": "'Can you take me to…?', 'How long?'."
     }
@@ -30669,12 +30669,12 @@
       "constraint": "Questions ('What time is…?', 'Where is…?')."
     },
     "student": {
-      "prompt": "What do you ask when you arrive at a hotel?",
-      "goal": "Find out what your teacher asks at hotels.",
+      "prompt": "You arrive at a hotel. Ask the receptionist what time breakfast is.",
+      "goal": "Find out the breakfast time.",
       "starters": [
         "What time is…?",
         "Where is the…?",
-        "What do you ask?"
+        "Is it free?"
       ],
       "constraint": "Questions ('What time is…?', 'Where is…?')."
     }
@@ -30789,12 +30789,12 @@
       "constraint": "Directions indoors ('upstairs', 'at the end of')."
     },
     "student": {
-      "prompt": "How would you help a guest find their room?",
-      "goal": "Find out if your teacher gets lost in hotels.",
+      "prompt": "A hotel guest can't find their room. Help them.",
+      "goal": "Help the guest find the room.",
       "starters": [
         "It's upstairs…",
         "At the end of…",
-        "Do you get lost?"
+        "What's your room number?"
       ],
       "constraint": "Directions indoors ('upstairs', 'at the end of')."
     }
@@ -30889,12 +30889,12 @@
       "constraint": "Ordering ('I'd like', 'Can I have…?')."
     },
     "student": {
-      "prompt": "What would you order for lunch in a café?",
-      "goal": "Find out what your teacher orders for lunch.",
+      "prompt": "You're in a café. Order your lunch from the waiter.",
+      "goal": "Order a good lunch.",
       "starters": [
         "I'd like…",
         "Can I have…?",
-        "What would you order?"
+        "What do you recommend?"
       ],
       "constraint": "Ordering ('I'd like', 'Can I have…?')."
     }
@@ -30989,12 +30989,12 @@
       "constraint": "'What do you have?', 'Is there…?'."
     },
     "student": {
-      "prompt": "What do you ask about a menu?",
-      "goal": "Find out what your teacher looks for on a menu.",
+      "prompt": "You're in a café. Ask the worker about the menu.",
+      "goal": "Find out what's on the menu.",
       "starters": [
         "What do you have?",
         "Is there…?",
-        "What do you look for?"
+        "What do you recommend?"
       ],
       "constraint": "'What do you have?', 'Is there…?'."
     }
@@ -31129,12 +31129,12 @@
       "constraint": "Complaining politely ('It's too cold', 'Can you help?')."
     },
     "student": {
-      "prompt": "What would you say if your hotel room was too cold?",
-      "goal": "Find out what your teacher does about room problems.",
+      "prompt": "Your hotel room is too cold. Tell the receptionist and ask for help.",
+      "goal": "Get your room warmer.",
       "starters": [
         "It's too…",
         "Can you help?",
-        "What would you do?"
+        "Can I have another blanket?"
       ],
       "constraint": "Complaining politely ('It's too cold', 'Can you help?')."
     }
@@ -31369,8 +31369,8 @@
       "constraint": "Asking about alternatives ('Is there another way to…?')."
     },
     "student": {
-      "prompt": "What would you ask if your train was delayed?",
-      "goal": "Find out how your teacher deals with delays.",
+      "prompt": "Your train is delayed. Ask the station worker about another option.",
+      "goal": "Find another way to travel.",
       "starters": [
         "Is there another way…?",
         "When's the next…?",
@@ -31849,12 +31849,12 @@
       "constraint": "Asking about food ('What's in it?', 'Is it spicy?')."
     },
     "student": {
-      "prompt": "What do you ask before ordering something new?",
-      "goal": "Find out what your teacher always asks.",
+      "prompt": "A waiter recommends the special. Ask questions before you order.",
+      "goal": "Decide if you want the special.",
       "starters": [
         "What's in it?",
         "Is it spicy?",
-        "What do you ask?"
+        "Does it come with…?"
       ],
       "constraint": "Asking about food ('What's in it?', 'Is it spicy?')."
     }
@@ -32089,12 +32089,12 @@
       "constraint": "Describing symptoms ('I've got', 'since this morning')."
     },
     "student": {
-      "prompt": "How would you explain being ill in a pharmacy abroad?",
-      "goal": "Find out if your teacher has been ill abroad.",
+      "prompt": "You have a bad headache and you're abroad. Explain how you feel to the pharmacist.",
+      "goal": "Get help for your headache.",
       "starters": [
         "I've got…",
         "Since this morning…",
-        "Have you been ill abroad?"
+        "What do you recommend?"
       ],
       "constraint": "Describing symptoms ('I've got', 'since this morning')."
     }
@@ -32209,12 +32209,12 @@
       "constraint": "Explaining urgency ('I really need', 'Is there anywhere')."
     },
     "student": {
-      "prompt": "What would you do if your hotel had no wifi?",
-      "goal": "Find out if your teacher works on holiday.",
+      "prompt": "Your hotel room has no wifi and you need to work. Speak to the hotel manager.",
+      "goal": "Solve the wifi problem.",
       "starters": [
         "I really need…",
         "Is there anywhere…?",
-        "Do you work on holiday?"
+        "Could I use another room?"
       ],
       "constraint": "Explaining urgency ('I really need', 'Is there anywhere')."
     }
@@ -36149,12 +36149,12 @@
       "constraint": "Questions ('Where does it hurt?', 'Since when?')."
     },
     "student": {
-      "prompt": "What do you ask a patient with a stomach ache?",
-      "goal": "Find out how your teacher describes pain.",
+      "prompt": "You're a doctor. Your patient has a stomach ache. Ask where it hurts and since when.",
+      "goal": "Find out what is wrong.",
       "starters": [
         "Where does it hurt?",
         "Since when?",
-        "How do you describe pain?"
+        "Is it a bad pain?"
       ],
       "constraint": "Questions ('Where does it hurt?', 'Since when?')."
     }
@@ -36169,12 +36169,12 @@
       "constraint": "'Do you have…?', 'How long?'."
     },
     "student": {
-      "prompt": "How do you check a patient with a fever?",
-      "goal": "Find out what your teacher does when they have a fever.",
+      "prompt": "You're a doctor. Your patient has a high temperature. Ask simple questions.",
+      "goal": "Find out how the patient feels.",
       "starters": [
         "Do you have…?",
         "How long…?",
-        "What do you do?"
+        "Do you feel hot or cold?"
       ],
       "constraint": "'Do you have…?', 'How long?'."
     }
@@ -36189,12 +36189,12 @@
       "constraint": "Past simple questions ('What happened?', 'Did you fall?')."
     },
     "student": {
-      "prompt": "How do you ask a patient what happened?",
-      "goal": "Find out if your teacher has hurt their knee.",
+      "prompt": "You're a doctor. Your patient fell and hurt their knee. Ask what happened.",
+      "goal": "Find out how it happened.",
       "starters": [
         "What happened?",
         "Did you fall?",
-        "Have you hurt your knee?"
+        "Where does it hurt?"
       ],
       "constraint": "Past simple questions ('What happened?', 'Did you fall?')."
     }
@@ -36209,12 +36209,12 @@
       "constraint": "'Do you sleep…?', 'What time…?'."
     },
     "student": {
-      "prompt": "What do you ask a patient who can't sleep?",
-      "goal": "Find out how well your teacher sleeps.",
+      "prompt": "You're a doctor. Your patient can't sleep. Ask about their nights.",
+      "goal": "Find out why they can't sleep.",
       "starters": [
         "What time do you…?",
         "Do you wake up…?",
-        "Do you sleep well?"
+        "Do you feel tired in the day?"
       ],
       "constraint": "'Do you sleep…?', 'What time…?'."
     }
@@ -36229,12 +36229,12 @@
       "constraint": "Symptom words ('cough', 'sore', 'tired')."
     },
     "student": {
-      "prompt": "What do you ask a patient with a cough?",
-      "goal": "Find out what your teacher does for a cough.",
+      "prompt": "You're a doctor. Your patient has a cough. Ask questions and listen.",
+      "goal": "Find out how bad the cough is.",
       "starters": [
         "How long have you…?",
         "Is it worse at…?",
-        "What do you take?"
+        "Do you take anything?"
       ],
       "constraint": "Symptom words ('cough', 'sore', 'tired')."
     }
@@ -36249,12 +36249,12 @@
       "constraint": "'Are you allergic to…?', 'What happens?'."
     },
     "student": {
-      "prompt": "How do you ask patients about allergies?",
-      "goal": "Find out if your teacher has allergies.",
+      "prompt": "You're a doctor. Your patient is allergic to something. Ask what, and how bad it is.",
+      "goal": "Find out what the patient is allergic to.",
       "starters": [
         "Are you allergic to…?",
         "What happens?",
-        "Do you have allergies?"
+        "Is it very bad?"
       ],
       "constraint": "'Are you allergic to…?', 'What happens?'."
     }
@@ -36269,12 +36269,12 @@
       "constraint": "Numbers and 'How bad is it?'."
     },
     "student": {
-      "prompt": "How do you ask about pain from 1 to 10?",
-      "goal": "Find out if your teacher gets headaches.",
+      "prompt": "You're a doctor. Your patient has a headache. Ask how bad it is, from 1 to 10.",
+      "goal": "Find out how bad it is.",
       "starters": [
         "How bad is it?",
         "From one to ten…",
-        "Do you get headaches?"
+        "When did it start?"
       ],
       "constraint": "Numbers and 'How bad is it?'."
     }
@@ -36289,12 +36289,12 @@
       "constraint": "'When did it start?', 'How many days?'."
     },
     "student": {
-      "prompt": "What do you ask a patient who needs a sick note?",
-      "goal": "Find out how sick notes work in your teacher's country.",
+      "prompt": "You're a doctor. Your patient needs a sick note for work. Ask some questions first.",
+      "goal": "Find out what to write in the note.",
       "starters": [
         "When did it start?",
         "How many days…?",
-        "How does it work there?"
+        "Do you feel better?"
       ],
       "constraint": "'When did it start?', 'How many days?'."
     }
@@ -36309,12 +36309,12 @@
       "constraint": "Questions about others ('Is he eating?', 'Does she have…?')."
     },
     "student": {
-      "prompt": "What do you ask a parent with a sick child?",
-      "goal": "Find out how your teacher's parents looked after them when ill.",
+      "prompt": "You're a doctor. A parent brings a sick child. Ask about the child.",
+      "goal": "Find out how the child feels.",
       "starters": [
-        "Is he eating?",
-        "Does she have…?",
-        "Who looked after you?"
+        "Is your child eating?",
+        "Does your child have…?",
+        "How long has your child been ill?"
       ],
       "constraint": "Questions about others ('Is he eating?', 'Does she have…?')."
     }
@@ -36329,12 +36329,12 @@
       "constraint": "'When do you feel…?', 'Did you eat?'."
     },
     "student": {
-      "prompt": "What do you ask a patient who feels dizzy?",
-      "goal": "Find out if your teacher ever feels dizzy.",
+      "prompt": "You're a doctor. Your patient feels dizzy. Ask simple questions.",
+      "goal": "Find out why the patient feels dizzy.",
       "starters": [
         "When do you feel…?",
         "Did you eat…?",
-        "Do you feel dizzy?"
+        "Do you feel dizzy now?"
       ],
       "constraint": "'When do you feel…?', 'Did you eat?'."
     }
@@ -36349,12 +36349,12 @@
       "constraint": "Kind phrases ('Don't worry', 'Take a seat')."
     },
     "student": {
-      "prompt": "What do you say to a nervous patient?",
-      "goal": "Find out if your teacher gets nervous at the doctor's.",
+      "prompt": "You're a doctor. Your patient is very nervous. Help them feel calm.",
+      "goal": "Help the patient feel calm.",
       "starters": [
         "Don't worry…",
         "Take a seat…",
-        "Do you get nervous?"
+        "Are you OK?"
       ],
       "constraint": "Kind phrases ('Don't worry', 'Take a seat')."
     }
@@ -36369,12 +36369,12 @@
       "constraint": "Past simple ('How did you…?', 'I cut')."
     },
     "student": {
-      "prompt": "How do you ask a patient about a small cut?",
-      "goal": "Find out if your teacher is good with blood.",
+      "prompt": "You're a doctor. Your patient has a small cut. Ask how it happened.",
+      "goal": "Find out how the patient got the cut.",
       "starters": [
         "How did you…?",
         "Let me see…",
-        "Are you OK with blood?"
+        "Does it hurt?"
       ],
       "constraint": "Past simple ('How did you…?', 'I cut')."
     }
@@ -37109,12 +37109,12 @@
       "constraint": "Questions about lifestyle ('What does your job involve?')."
     },
     "student": {
-      "prompt": "How would you talk to a patient who won't rest?",
-      "goal": "Find out if your teacher works when ill.",
+      "prompt": "You're a doctor. Your patient has back pain but doesn't want time off work. Ask about their job.",
+      "goal": "Find out why they can't rest.",
       "starters": [
         "What does your job involve?",
         "You really need to…",
-        "Do you work when ill?"
+        "Could someone cover for you?"
       ],
       "constraint": "Questions about lifestyle ('What does your job involve?')."
     }
@@ -37129,12 +37129,12 @@
       "constraint": "Finding reasons ('Can I ask why', 'Did you notice')."
     },
     "student": {
-      "prompt": "How would you find out why a patient stopped their medicine?",
-      "goal": "Find out if your teacher finishes their medicine.",
+      "prompt": "You're a doctor. Your patient was prescribed pills but stopped taking them. Find out why.",
+      "goal": "Find out why the patient stopped.",
       "starters": [
         "Can I ask why…?",
         "Did you notice…?",
-        "Do you finish yours?"
+        "Did the pills make you feel ill?"
       ],
       "constraint": "Finding reasons ('Can I ask why', 'Did you notice')."
     }
@@ -37149,12 +37149,12 @@
       "constraint": "Clarifying ('Do you mean', 'Is it sharp or dull?')."
     },
     "student": {
-      "prompt": "How do you get patients to describe their pain clearly?",
-      "goal": "Find out how your teacher would describe a pain.",
+      "prompt": "You're a doctor. Your patient describes their pain in a confusing way. Ask for clarity.",
+      "goal": "Understand exactly where and how it hurts.",
       "starters": [
         "Do you mean…?",
         "Is it sharp or dull?",
-        "How would you describe it?"
+        "Where exactly is it?"
       ],
       "constraint": "Clarifying ('Do you mean', 'Is it sharp or dull?')."
     }
@@ -37169,12 +37169,12 @@
       "constraint": "Present perfect ('Has it changed?', 'How long have you had')."
     },
     "student": {
-      "prompt": "What would you ask about a worrying skin mark?",
-      "goal": "Find out if your teacher checks their skin.",
+      "prompt": "You're a doctor. Your patient is worried about a mole. Ask about any changes.",
+      "goal": "Find out if the mole has changed.",
       "starters": [
         "Has it changed?",
         "How long have you had…?",
-        "Do you check yours?"
+        "Does it itch or bleed?"
       ],
       "constraint": "Present perfect ('Has it changed?', 'How long have you had')."
     }
@@ -37189,12 +37189,12 @@
       "constraint": "Clear communication ('Can you hear me?', 'Let me write it down')."
     },
     "student": {
-      "prompt": "How do you speak with patients who can't hear well?",
-      "goal": "Find out how your teacher adapts for students.",
+      "prompt": "You're a doctor. Your patient is hard of hearing. Adapt how you speak.",
+      "goal": "Make sure your patient understands you.",
       "starters": [
         "Let me write it down…",
         "Can you hear me?",
-        "How do you adapt?"
+        "Is that clearer?"
       ],
       "constraint": "Clear communication ('Can you hear me?', 'Let me write it down')."
     }
@@ -37209,12 +37209,12 @@
       "constraint": "Explaining calmly ('At the moment', 'It wouldn't show')."
     },
     "student": {
-      "prompt": "How would you respond to a patient asking for an unnecessary scan?",
-      "goal": "Find out if your teacher has asked for extra tests.",
+      "prompt": "You're a doctor. Your patient wants a scan they don't need. Explain why.",
+      "goal": "Explain why a scan isn't needed.",
       "starters": [
         "At the moment…",
         "It wouldn't show…",
-        "Have you asked for tests?"
+        "Let's wait and see…"
       ],
       "constraint": "Explaining calmly ('At the moment', 'It wouldn't show')."
     }
@@ -37229,12 +37229,12 @@
       "constraint": "Reassuring ('It's very common', 'You can tell me')."
     },
     "student": {
-      "prompt": "How do you help embarrassed patients talk?",
-      "goal": "Find out what your teacher would find embarrassing.",
+      "prompt": "You're a doctor. Your patient is embarrassed about a symptom. Make them feel comfortable.",
+      "goal": "Help your patient talk openly.",
       "starters": [
         "It's very common…",
         "You can tell me…",
-        "What would embarrass you?"
+        "Take your time."
       ],
       "constraint": "Reassuring ('It's very common', 'You can tell me')."
     }
@@ -37249,12 +37249,12 @@
       "constraint": "Possibility ('You might feel', 'It's rare')."
     },
     "student": {
-      "prompt": "How do you explain side effects to patients?",
-      "goal": "Find out if your teacher reads medicine leaflets.",
+      "prompt": "You're a doctor. Your patient asks about side effects. Explain them.",
+      "goal": "Explain the side effects clearly.",
       "starters": [
         "You might feel…",
         "It's rare but…",
-        "Do you read leaflets?"
+        "Do you have any questions?"
       ],
       "constraint": "Possibility ('You might feel', 'It's rare')."
     }
@@ -37269,12 +37269,12 @@
       "constraint": "Polite firmness ('I'm afraid', 'We can still')."
     },
     "student": {
-      "prompt": "How do you handle patients who arrive late?",
-      "goal": "Find out if your teacher is late for appointments.",
+      "prompt": "You're a doctor. Your patient arrives very late for an appointment. Handle it politely.",
+      "goal": "Stay polite and decide what to do.",
       "starters": [
         "I'm afraid…",
         "We can still…",
-        "Are you ever late?"
+        "Could you come back…?"
       ],
       "constraint": "Polite firmness ('I'm afraid', 'We can still')."
     }
@@ -37289,12 +37289,12 @@
       "constraint": "Acknowledging ('I can see why', 'However')."
     },
     "student": {
-      "prompt": "How do you respond to patients who follow online advice?",
-      "goal": "Find out where your teacher looks for health advice.",
+      "prompt": "You're a doctor. Your patient follows a lot of online advice. Listen and respond.",
+      "goal": "Respond to the advice politely.",
       "starters": [
         "I can see why…",
         "However…",
-        "Where do you look?"
+        "Where did you read that?"
       ],
       "constraint": "Acknowledging ('I can see why', 'However')."
     }
@@ -37309,12 +37309,12 @@
       "constraint": "Tactful requests ('Would you mind waiting outside?')."
     },
     "student": {
-      "prompt": "How would you talk to a teenager who won't speak in front of a parent?",
-      "goal": "Find out how your teacher handles quiet teenagers.",
+      "prompt": "You're a doctor. Your teenage patient won't speak in front of a parent. Find a way to help.",
+      "goal": "Get the teenager to talk to you.",
       "starters": [
         "Would you mind…?",
         "You can speak freely…",
-        "How do you handle it?"
+        "Would you like to talk alone?"
       ],
       "constraint": "Tactful requests ('Would you mind waiting outside?')."
     }
@@ -37329,12 +37329,12 @@
       "constraint": "Explaining rules ('We have to', 'For privacy reasons')."
     },
     "student": {
-      "prompt": "How would you explain that test results can't be given by phone?",
-      "goal": "Find out how your teacher gets test results.",
+      "prompt": "You work at a doctor's surgery. A patient wants test results on the phone. Explain the process.",
+      "goal": "Explain why results can't be given by phone.",
       "starters": [
         "For privacy reasons…",
         "We have to…",
-        "How do you get results?"
+        "You can come in to…"
       ],
       "constraint": "Explaining rules ('We have to', 'For privacy reasons')."
     }
@@ -38069,12 +38069,12 @@
       "constraint": "Tactful correction ('I understand why you'd think that')."
     },
     "student": {
-      "prompt": "How do you manage a patient who's sure about a diagnosis they found online?",
-      "goal": "Find out whether your teacher self-diagnoses online.",
+      "prompt": "You're a doctor. Your patient is sure of a diagnosis they found online. Manage their expectations.",
+      "goal": "Gently change the patient's expectations.",
       "starters": [
         "I understand why you'd think that…",
         "However, the signs suggest…",
-        "Do you self-diagnose?"
+        "Let's run some tests…"
       ],
       "constraint": "Tactful correction ('I understand why you'd think that')."
     }
@@ -38089,12 +38089,12 @@
       "constraint": "Negotiating care ('Is there anyone who could', 'in the short term')."
     },
     "student": {
-      "prompt": "How would you persuade a patient who refuses admission?",
-      "goal": "Find out how your teacher would react in that position.",
+      "prompt": "You're a doctor. Your patient refuses to be admitted because of family duties. Negotiate.",
+      "goal": "Find a way for the patient to accept.",
       "starters": [
         "Is there anyone who could…?",
         "In the short term…",
-        "What would you do?"
+        "What worries you most?"
       ],
       "constraint": "Negotiating care ('Is there anyone who could', 'in the short term')."
     }
@@ -38109,12 +38109,12 @@
       "constraint": "Professional boundaries ('What I can tell you is', 'ultimately your choice')."
     },
     "student": {
-      "prompt": "How do you answer a patient who asks, 'What would you do in my place?'",
-      "goal": "Find out how your teacher would want that answered.",
+      "prompt": "You're a doctor. Your patient asks, 'What would you do in my place?' about a risky treatment. Answer.",
+      "goal": "Answer honestly without deciding for them.",
       "starters": [
         "What I can tell you is…",
         "It's ultimately your choice…",
-        "How would you want it answered?"
+        "What matters most to you?"
       ],
       "constraint": "Professional boundaries ('What I can tell you is', 'ultimately your choice')."
     }
@@ -38129,12 +38129,12 @@
       "constraint": "Confidentiality ('I'm not able to', 'with their consent')."
     },
     "student": {
-      "prompt": "How would you respond to a relative demanding information?",
-      "goal": "Find out what your teacher thinks families should know.",
+      "prompt": "You're a doctor. A relative demands information the patient hasn't agreed to share. Refuse politely.",
+      "goal": "Refuse politely and keep the patient's trust.",
       "starters": [
         "I'm not able to…",
         "With their consent…",
-        "What should families know?"
+        "Would you like to ask them?"
       ],
       "constraint": "Confidentiality ('I'm not able to', 'with their consent')."
     }
@@ -38149,12 +38149,12 @@
       "constraint": "Probing gently ('You mentioned', 'Could you tell me more')."
     },
     "student": {
-      "prompt": "How do you uncover symptoms patients play down?",
-      "goal": "Find out whether your teacher plays down being ill.",
+      "prompt": "You're a doctor. Your patient seems to play down serious symptoms. Probe carefully.",
+      "goal": "Find out how serious the symptoms are.",
       "starters": [
         "You mentioned…",
         "Could you tell me more?",
-        "Do you play it down?"
+        "How does it affect your day?"
       ],
       "constraint": "Probing gently ('You mentioned', 'Could you tell me more')."
     }
@@ -38169,12 +38169,12 @@
       "constraint": "Acknowledging and explaining ('I appreciate your frustration', 'waiting lists')."
     },
     "student": {
-      "prompt": "How would you respond to anger about waiting lists?",
-      "goal": "Find out how long your teacher has waited for treatment.",
+      "prompt": "You're a doctor. Your patient is angry about a long wait for surgery. Respond professionally.",
+      "goal": "Calm the patient and explain what happens next.",
       "starters": [
         "I appreciate your frustration…",
         "Waiting lists are…",
-        "Have you waited long?"
+        "Here's what we can do…"
       ],
       "constraint": "Acknowledging and explaining ('I appreciate your frustration', 'waiting lists')."
     }
@@ -38189,12 +38189,12 @@
       "constraint": "Cultural sensitivity ('alongside', 'I'd recommend also')."
     },
     "student": {
-      "prompt": "How would you advise a patient who prefers traditional remedies?",
-      "goal": "Find out which home remedies your teacher uses.",
+      "prompt": "You're a doctor. Your patient prefers traditional remedies. Respect this while giving advice.",
+      "goal": "Give advice without dismissing their remedies.",
       "starters": [
         "Alongside that…",
         "I'd also recommend…",
-        "What remedies do you use?"
+        "Which remedies do you use?"
       ],
       "constraint": "Cultural sensitivity ('alongside', 'I'd recommend also')."
     }
@@ -38209,12 +38209,12 @@
       "constraint": "Explaining science simply ('They only work on', 'resistance')."
     },
     "student": {
-      "prompt": "How would you explain that antibiotics won't help a virus?",
-      "goal": "Find out what your teacher knows about antibiotic resistance.",
+      "prompt": "You're a doctor. A parent wants antibiotics for a child with a virus. Explain why not.",
+      "goal": "Explain why antibiotics won't help.",
       "starters": [
         "They only work on…",
-        "Resistance…",
-        "Did you know that?"
+        "Overusing them causes resistance…",
+        "Here's what will help…"
       ],
       "constraint": "Explaining science simply ('They only work on', 'resistance')."
     }
@@ -38229,12 +38229,12 @@
       "constraint": "Non-judgemental language ('Thank you for telling me', 'Let's look at')."
     },
     "student": {
-      "prompt": "How would you respond to a patient who self-medicates?",
-      "goal": "Find out whether your teacher self-medicates.",
+      "prompt": "You're a doctor. Your patient admits they've been self-medicating. Respond without judging.",
+      "goal": "Respond without judging.",
       "starters": [
         "Thank you for telling me…",
         "Let's look at…",
-        "Do you ever?"
+        "What have you been taking?"
       ],
       "constraint": "Non-judgemental language ('Thank you for telling me', 'Let's look at')."
     }
@@ -38249,12 +38249,12 @@
       "constraint": "Reassurance ('It'll be over in seconds', 'we can take it slowly')."
     },
     "student": {
-      "prompt": "How would you help a patient scared of needles?",
-      "goal": "Find out whether your teacher is scared of needles.",
+      "prompt": "You're a nurse. Your patient is scared of needles and refuses a vaccine. Reassure them.",
+      "goal": "Reassure the patient so they accept.",
       "starters": [
         "It'll be over in seconds…",
         "We can take it slowly…",
-        "Are you scared of them?"
+        "What worries you most?"
       ],
       "constraint": "Reassurance ('It'll be over in seconds', 'we can take it slowly')."
     }
@@ -38269,12 +38269,12 @@
       "constraint": "Balanced honesty ('It's unlikely, but', 'to rule it out')."
     },
     "student": {
-      "prompt": "How do you answer a frightened patient honestly without alarming them?",
-      "goal": "Find out how your teacher would want bad news delivered.",
+      "prompt": "You're a doctor. Your patient asks whether a symptom could be cancer. Answer honestly without alarming them.",
+      "goal": "Be honest without frightening the patient.",
       "starters": [
         "It's unlikely, but…",
         "To rule it out…",
-        "How would you want it?"
+        "Let's find out together."
       ],
       "constraint": "Balanced honesty ('It's unlikely, but', 'to rule it out')."
     }
@@ -38289,12 +38289,12 @@
       "constraint": "Formal risk language ('against medical advice', 'I'd strongly advise')."
     },
     "student": {
-      "prompt": "How would you talk to a patient leaving against advice?",
-      "goal": "Find out whether your teacher has ever ignored medical advice.",
+      "prompt": "You're a doctor. Your patient wants to leave hospital against advice. Explain the risks.",
+      "goal": "Explain the risks clearly.",
       "starters": [
         "Against medical advice…",
         "I'd strongly advise…",
-        "Have you ignored advice?"
+        "What's making you want to go?"
       ],
       "constraint": "Formal risk language ('against medical advice', 'I'd strongly advise')."
     }
@@ -44729,12 +44729,12 @@
       "constraint": "Offering a gesture ('As a way of saying sorry…')."
     },
     "student": {
-      "prompt": "Ask your teacher what would make them feel better after a bad service experience.",
-      "goal": "Find out what small gesture would satisfy your teacher.",
+      "prompt": "A hotel guest waited two hours for their room. Decide on a fair gesture and explain it.",
+      "goal": "Choose a fair gesture.",
       "starters": [
-        "A free coffee is enough.",
-        "I want an apology.",
-        "What would satisfy you?"
+        "I'd offer…",
+        "It's a way to say sorry.",
+        "Would that be fair?"
       ],
       "constraint": "Offering a gesture ('As a way of saying sorry…')."
     }
@@ -47049,12 +47049,12 @@
       "constraint": "Simple instructions ('Smile', 'Say hello', 'Look at the guest')."
     },
     "student": {
-      "prompt": "Ask your teacher what makes a person friendly.",
-      "goal": "Find out how your teacher knows someone is friendly.",
+      "prompt": "Explain to a shy new colleague how to give guests a friendly welcome.",
+      "goal": "Give simple tips.",
       "starters": [
-        "A friendly person smiles.",
-        "They listen to me.",
-        "What do you notice?"
+        "Smile at guests.",
+        "Say hello.",
+        "Listen to them."
       ],
       "constraint": "Simple instructions ('Smile', 'Say hello', 'Look at the guest')."
     }
@@ -47369,8 +47369,8 @@
       "constraint": "Presenting results ('Most guests…', 'The main problem is…')."
     },
     "student": {
-      "prompt": "Explain how you would improve something that people often complain about.",
-      "goal": "Hear your teacher's ideas for the same problem.",
+      "prompt": "The guest survey says people love the staff but dislike the Wi-Fi. Explain how you would fix it.",
+      "goal": "Present your ideas to the team.",
       "starters": [
         "I'd ask people first.",
         "I'd fix the biggest problem.",
