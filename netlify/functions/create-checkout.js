@@ -36,6 +36,10 @@ exports.handler = async (event) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: PRICE_ID, quantity: 1 }],
+      // Lets buyers enter a Stripe promotion code (e.g. the launch code) on the
+      // checkout page. Price, mode and PRICE_ID are unchanged, so verify-checkout
+      // still unlocks Pro exactly as for a full-price purchase.
+      allow_promotion_codes: true,
       success_url: SUCCESS_URL,
       cancel_url: CANCEL_URL,
     });
