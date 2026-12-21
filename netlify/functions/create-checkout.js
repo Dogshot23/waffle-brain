@@ -14,17 +14,6 @@ const Stripe = require('stripe');
 const SUCCESS_URL = 'https://wafflebrain.com/?session_id={CHECKOUT_SESSION_ID}';
 const CANCEL_URL  = 'https://wafflebrain.com/';
 
-// Optional, aggregate-only attribution: the page may say it came from one of
-// these places. Anything else is ignored, so the browser cannot put arbitrary
-// text into Stripe.
-const ALLOWED_SOURCES = new Set(['cambridge']);
-function sourceFrom(event) {
-  try {
-    const data = JSON.parse((event && event.body) || '{}');
-    return data && ALLOWED_SOURCES.has(data.source) ? data.source : null;
-  } catch (e) { return null; }
-}
-
 const json = (statusCode, body, extraHeaders = {}) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extraHeaders },
@@ -43,14 +32,12 @@ exports.handler = async (event) => {
   }
 
   try {
-    const source = sourceFrom(event);
     const stripe = Stripe(STRIPE_SECRET_KEY);
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: PRICE_ID, quantity: 1 }],
       success_url: SUCCESS_URL,
       cancel_url: CANCEL_URL,
-      ...(source ? { metadata: { source } } : {}),
     });
     if (!session || !session.url) {
       console.error('[create-checkout] Stripe created session', session && session.id, 'but returned no url.');

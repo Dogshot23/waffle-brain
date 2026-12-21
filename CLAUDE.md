@@ -261,5 +261,5 @@ delete, move or rename them without the owner's instruction):
 `/cambridge/` (hub), `/cambridge/b2-first-speaking-part-2/`, `/cambridge/c1-advanced-speaking-part-2/` are
 GENERATED from `data/cambridge-part2.json` by `node scripts/build-cambridge.js --publish`. Never hand-edit the
 generated HTML; change the data or the script and rebuild. Full notes: `docs/cambridge-part2.md`. Tests:
-`python tests/cambridge.py` and `node tests/checkout-metadata.js`. The pages must keep the site CSP (no inline
+`python tests/cambridge.py`. The pages must keep the site CSP (no inline
 script/style), use only letter shortcuts, and carry the AI-illustration acknowledgement.

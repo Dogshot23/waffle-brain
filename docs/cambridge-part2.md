@@ -9,7 +9,7 @@ Static, crawlable pages generated from one data file. No framework, no runtime f
 - `scripts/process-cambridge-images.py`: master PNG (3:2) -> `images/cambridge/<name>.webp` (1200x800) and `<name>-large.webp` (native size, never upscaled). Masters are NOT in the repo (kept by the owner, with their content credentials).
 - `cambridge/cambridge.css`, `cambridge/cambridge.js`: look and behaviour (theme tokens copied from `style.css`; no inline script or style, so the site's CSP is unchanged).
 - `images/cambridge/og-cambridge.jpg`: 1200x630 link-preview image (no text).
-- Tests: `tests/cambridge.py` (release checks), `tests/checkout-metadata.js` (offline test of the checkout function).
+- Tests: `tests/cambridge.py` (release checks).
 
 ## Behaviour to keep
 - Exam practice is the default; Guided practice sits in a sticky selector. The chosen mode is kept per browser tab (`sessionStorage` key `wb_cam_mode`). `?mode=` overrides it. `?view=student` = Exam, teacher notes hidden.
@@ -22,5 +22,5 @@ Edit `data/cambridge-part2.json`, add the processed images, run the build with `
 
 ## Analytics and attribution (privacy-friendly)
 - Page views: Cloudflare Web Analytics via `analytics.js` (cookieless). Search: Google Search Console.
-- Sales attribution: links from the Cambridge pages to the app use `/?from=cambridge`. `js/payment.js` keeps that one allow-listed word in `sessionStorage` (`wb_from`, this tab only), removes it from the address bar, and sends it with the checkout request. `netlify/functions/create-checkout.js` adds it to the Stripe Session as `metadata.source` ONLY if it is exactly in `ALLOWED_SOURCES`.
+- Sales attribution: deliberately NOT built. The payment code (`js/payment.js`, `netlify/functions/create-checkout.js`) is exactly as before the Cambridge release.
 - Not built (deliberately): custom event counters (Netlify Blobs has no atomic increment and the free plan is credit-limited).

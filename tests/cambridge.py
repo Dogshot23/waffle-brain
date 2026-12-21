@@ -44,7 +44,7 @@ st, sm, _ = get('/sitemap.xml'); sm = sm.decode()
 for p in PAGES: chk(f'sitemap lists {p}', f'<loc>https://wafflebrain.com{p}</loc>' in sm)
 chk('sitemap lists home + student', '<loc>https://wafflebrain.com/</loc>' in sm and '<loc>https://wafflebrain.com/student.html</loc>' in sm)
 chk('robots.txt allows all + sitemap', 'Allow: /' in get('/robots.txt')[1].decode() and 'sitemap.xml' in get('/robots.txt')[1].decode())
-chk('privacy mentions tab-only practice mode + "cambridge" attribution', 'Exam or Guided practice' in get('/privacy.html')[1].decode() and '"cambridge"' in get('/privacy.html')[1].decode())
+chk('privacy mentions tab-only practice mode', 'Exam or Guided practice' in get('/privacy.html')[1].decode())
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=EXE) if EXE else p.chromium.launch()
@@ -68,27 +68,22 @@ with sync_playwright() as p:
     c.close()
     # click-through from the home page footer and from the sidebar
     c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.click('a.board-cam'); pg.wait_for_url('**/cambridge/'); chk('sidebar link opens Cambridge hub', pg.locator('h1').inner_text().startswith('Cambridge Speaking Part 2')); c.close()
-    # attribution flow (mocked checkout)
-    def run(from_cam):
-        c = ctx(); pg = c.new_page(); bodies = []
-        def create(route): bodies.append(route.request.post_data); route.fulfill(status=200, content_type='application/json', body=json.dumps({'url': 'https://checkout.stripe.com/c/pay/mock'}))
-        c.route('**/.netlify/functions/create-checkout', create)
-        c.route('https://checkout.stripe.com/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<h1>mock stripe</h1>'))
-        if from_cam:
-            pg.goto(BASE + '/cambridge/')
-            with pg.expect_navigation(): pg.click('.cam-nav a[href="/?from=cambridge"]')
-            pg.wait_for_function("document.getElementById('prompt-card').dataset.waffleId")
-            chk('from=cambridge removed from address bar', 'from=' not in pg.url)
-            chk('wb_from kept in this tab only', pg.evaluate("sessionStorage.getItem('wb_from')") == 'cambridge' and pg.evaluate("localStorage.getItem('wb_from')") is None)
-        else:
-            pg.goto(BASE + '/index.html?from=bogus'); pg.wait_for_function("document.getElementById('prompt-card').dataset.waffleId")
-            chk('unknown from value never stored', pg.evaluate("sessionStorage.getItem('wb_from')") is None and 'from=' not in pg.url)
-        pg.evaluate("document.querySelector('li.waffle-option[data-collection=medical]').click()"); pg.wait_for_timeout(200)
-        pg.click('#paywall-cta'); pg.wait_for_timeout(900)
-        chk(f'checkout body {"carries source" if from_cam else "is empty"} (mocked)', bodies and json.loads(bodies[0]) == ({'source': 'cambridge'} if from_cam else {}), bodies)
-        chk('checkout still redirects to Stripe', 'checkout.stripe.com' in pg.url)
-        c.close()
-    run(True); run(False)
+    # payment path untouched: Cambridge links are plain, checkout body is empty (mocked), nothing stored
+    c = ctx(); pg = c.new_page(); bodies = []
+    def create(route): bodies.append(route.request.post_data); route.fulfill(status=200, content_type='application/json', body=json.dumps({'url': 'https://checkout.stripe.com/c/pay/mock'}))
+    c.route('**/.netlify/functions/create-checkout', create)
+    c.route('https://checkout.stripe.com/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<h1>mock stripe</h1>'))
+    pg.goto(BASE + '/cambridge/')
+    with pg.expect_navigation(): pg.click('.cam-nav a[href="/"]')
+    pg.wait_for_function("document.getElementById('prompt-card').dataset.waffleId")
+    chk('no from= parameter and nothing stored from Cambridge', 'from=' not in pg.url and pg.evaluate("sessionStorage.getItem('wb_from')") is None)
+    pg.evaluate("document.querySelector('li.waffle-option[data-collection=medical]').click()"); pg.wait_for_timeout(200)
+    pg.click('#paywall-cta'); pg.wait_for_timeout(900)
+    chk('checkout request body is exactly as the original app sends it (mocked)', len(bodies) == 1 and json.loads(bodies[0] or '{}') == {}, bodies)
+    chk('checkout still redirects to Stripe', 'checkout.stripe.com' in pg.url)
+    c.close()
+    chk('no Cambridge page links use ?from=', all('from=cambridge' not in get(p)[1].decode() for p in ('/cambridge/','/cambridge/b2-first-speaking-part-2/','/cambridge/c1-advanced-speaking-part-2/')))
+    chk('payment.js and create-checkout.js identical to main', __import__('subprocess').run(['git','diff','--quiet','origin/main','--','js/payment.js','netlify/functions/create-checkout.js']).returncode == 0)
     # app unaffected: Space still moves to the next prompt on the home page
     c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.wait_for_function("document.getElementById('prompt-card').dataset.waffleId")
     first = pg.evaluate("document.getElementById('prompt-card').dataset.waffleId"); pg.keyboard.press('Space'); pg.wait_for_timeout(300)
