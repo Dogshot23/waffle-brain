@@ -99,7 +99,7 @@ html[data-view="compact"] #app { max-width: 460px; }
 .logo-img { display: block; width: 62px; height: 52px; background: var(--logo-compact) center / contain no-repeat; }
 .version-nav { order: 2; margin-left: auto; }
 .tools { order: 3; display: flex; gap: 6px; align-items: center; }
-.board-tag, .board-foot, .intro { display: none; }
+.board-tag, .board-foot, .intro, .board-cam { display: none; }
 .waffle-select { order: 4; flex: 1 1 54%; position: relative; min-width: 0; }
 #category-select, #topic-select { order: 4; flex: 1 1 38%; min-width: 0; }
 .control-label, .waffle-select-label { display: none; }
@@ -266,12 +266,17 @@ html[data-theme="light"] #copy-btn.copied { color: #8F5200; border-color: #8F520
 footer { font-size: 12px; color: var(--muted); line-height: 1.6; }
 footer a { color: inherit; }
 footer .footer-more { margin-top: 2px; }
+footer .footer-about { margin-top: 6px; max-width: 62ch; }
 /* Mobile: the buttons sit at the bottom of the screen where a thumb reaches (in flow, never over text) */
 @media (max-width: 560px) {
   #app > .work, .work { }
   .btn-wrap { margin-top: auto; }
   .ghost-btn, .pop-btn { display: none !important; }
   footer { display: none; }
+  /* One quiet line so phone visitors can find the free Cambridge photo practice */
+  .board-cam { display: block; order: 99; margin: 6px auto 0; padding: 4px 10px; font-size: 12.5px; text-align: center; color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+  .board-cam strong { font-weight: 600; }
+  .board-cam span { display: none; }
 }
 html[data-view="compact"] footer { display: none; }
 @media (max-width: 340px) { #app { padding: 8px 10px 12px; } .logo-img { width: 54px; height: 46px; } #copy-btn { padding: 0 10px; } }
@@ -295,6 +300,11 @@ html[data-view="compact"] footer { display: none; }
   html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.png"); }
   html:not([data-view="compact"]) .board-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 12.5px; text-align: center; opacity: .8; margin: 0 0 12px; }
   html:not([data-view="compact"]) .board-foot { display: block; margin-top: auto; padding-top: 10px; font-size: 11.5px; text-align: center; opacity: .75; }
+  html:not([data-view="compact"]) .board-cam { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding: 9px 12px; border: 1.5px dashed currentColor; border-radius: 8px; text-decoration: none; color: inherit; font-size: 12px; line-height: 1.3; text-align: center; }
+  html:not([data-view="compact"]) .board-cam strong { font-size: 13px; }
+  html:not([data-view="compact"]) .board-cam span { opacity: .8; }
+  body.student .board-cam { margin-top: auto; }
+  html:not([data-view="compact"]) .board-cam:hover { background: rgba(14, 35, 71, 0.08); }
   html:not([data-view="compact"]) .waffle-select { flex: 0 0 auto; }
   html:not([data-view="compact"]) .waffle-trigger { display: none; }
   html:not([data-view="compact"]) .waffle-list, html:not([data-view="compact"]) .waffle-list[hidden] {

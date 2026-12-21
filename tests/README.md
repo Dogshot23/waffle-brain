@@ -10,6 +10,7 @@ Run against a local static server from the repository root:
     python tests/student_mobile.py                    # long Student prompts at 320-480px
     python tests/features.py                          # theme, pop-out, compact view, links
     python tests/layout.py                            # 9 viewports x collections x themes
+    python tests/cambridge.py                         # /cambridge/ pages, links, sitemap, nav
 
 Set `WB_BASE` to test another URL (e.g. the live site; the Stripe checkout is mocked, no payment is made).
 Each script exits non-zero on failure. No credentials are used.
