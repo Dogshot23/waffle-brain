@@ -14,7 +14,11 @@ const PUBLISH = process.argv.includes('--publish');
 const SITE = 'https://wafflebrain.com';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fs0 = require('fs'), path0 = require('path');
+// A task is only built once every one of its photographs has been processed into images/cambridge/.
+function hasImages(t) { return t.photos.every((p) => fs0.existsSync(path0.join(__dirname, '..', 'images', 'cambridge', p.file + '.webp'))); }
 const TOTAL = { 'b2-first': 6, 'c1-advanced': 4 };   // planned size of each set
+DATA.exams.forEach((e) => { const skipped = e.tasks.filter((t) => !hasImages(t)); if (skipped.length) console.log(`${e.id}: waiting for photographs, not built: ${skipped.map((t) => t.id).join(', ')}`); e.tasks = e.tasks.filter(hasImages); });
 
 const CSP = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 
@@ -147,7 +151,7 @@ function taskArticle(exam, task) {
     </div>
   </div>
 
-  <section class="guided" data-guided aria-label="Guided practice support">
+  <section class="guided" data-guided aria-label="Guided practice support: ${esc(task.theme)}">
     <h3>Guided practice <span class="guided-note">Optional support, separate from the exam view</span></h3>
     <details><summary>Objectives and plan</summary>${list(task.objectives)}<h4>Plan for one minute</h4>${plan}</details>
     <details><summary>Useful expressions</summary><div class="expr">${expr}</div></details>

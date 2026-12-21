@@ -15,7 +15,10 @@
         "The other candidate is then asked a short question about the photographs and answers for about 30 seconds.",
         "In this practice, the partner follow-up is a short question you can reveal after the long turn."
       ],
-      "timers": { "long": 60, "partner": 30 },
+      "timers": {
+        "long": 60,
+        "partner": 30
+      },
       "tasks": [
         {
           "id": "b2-01",
@@ -23,11 +26,19 @@
           "theme": "Working in different places",
           "examinerInstruction": "Here are your two photographs. They show people working in different places. I'd like you to talk about the photographs and say why you think the people have chosen to work in these places.",
           "writtenIntro": "Compare the photographs.",
-          "questions": ["Why might the people have chosen to work in these places?"],
+          "questions": [
+            "Why might the people have chosen to work in these places?"
+          ],
           "partnerQuestion": "Which of these places would you prefer to work in?",
           "photos": [
-            { "file": "cambridge-b2-t01-a", "alt": "A woman with glasses and headphones around her neck types on a laptop at a long wooden table in a busy café, with customers and staff behind her." },
-            { "file": "cambridge-b2-t01-b", "alt": "A man wearing over-ear headphones writes in a notebook at a wooden desk beside a window onto a garden, with a desk lamp, a plant and a mug." }
+            {
+              "file": "cambridge-b2-t01-a",
+              "alt": "A woman with glasses and headphones around her neck types on a laptop at a long wooden table in a busy café, with customers and staff behind her."
+            },
+            {
+              "file": "cambridge-b2-t01-b",
+              "alt": "A man wearing over-ear headphones writes in a notebook at a wooden desk beside a window onto a garden, with a desk lamp, a plant and a mug."
+            }
           ],
           "objectives": [
             "Compare two photographs and keep to the point instead of describing everything.",
@@ -35,17 +46,63 @@
             "Keep talking for the whole minute by adding reasons, differences and possibilities."
           ],
           "plan": [
-            { "time": "about 10 seconds", "step": "Say briefly what the photographs show, in one sentence." },
-            { "time": "about 25 seconds", "step": "Compare them: one similarity and two differences." },
-            { "time": "about 20 seconds", "step": "Answer the question with reasons." },
-            { "time": "until time is up", "step": "Keep going: add another reason, another difference or a possibility. Do not stop early." }
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question with reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
           ],
           "expressions": [
-            { "group": "Comparing", "items": ["Both photos show … but …", "In the first photo … whereas in the second …", "One difference is that …", "Unlike the man, the woman …"] },
-            { "group": "Speculating", "items": ["She might have chosen … because …", "It looks as if …", "Perhaps he prefers …", "I'd imagine …"] },
-            { "group": "Feelings and reasons", "items": ["She probably feels …", "That could make it easier to …"] }
+            {
+              "group": "Comparing",
+              "items": [
+                "Both photos show … but …",
+                "In the first photo … whereas in the second …",
+                "One difference is that …",
+                "Unlike the man, the woman …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "She might have chosen … because …",
+                "It looks as if …",
+                "Perhaps he prefers …",
+                "I'd imagine …"
+              ]
+            },
+            {
+              "group": "Feelings and reasons",
+              "items": [
+                "She probably feels …",
+                "That could make it easier to …"
+              ]
+            }
           ],
-          "vocabulary": ["concentrate", "distractions", "atmosphere", "lively", "peaceful", "productive", "flexible", "isolated", "commute", "shared workspace", "remote working"],
+          "vocabulary": [
+            "concentrate",
+            "distractions",
+            "atmosphere",
+            "lively",
+            "peaceful",
+            "productive",
+            "flexible",
+            "isolated",
+            "commute",
+            "shared workspace",
+            "remote working"
+          ],
           "keepGoing": [
             "Add another reason why the person chose this place.",
             "Say a disadvantage of each place.",
@@ -53,7 +110,12 @@
             "Say what you can see in the background that supports your idea.",
             "Compare with your own experience."
           ],
-          "scaffolds": ["In the first photo … whereas in the second …", "I think she might have chosen this place because …", "On the other hand, he may prefer … because …", "It looks as if …"],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "I think she might have chosen this place because …",
+            "On the other hand, he may prefer … because …",
+            "It looks as if …"
+          ],
           "teacherNotes": [
             "Listen for contrast language and for speculation rather than statements of fact.",
             "Stop long descriptions of objects: the task is to compare and explain.",
@@ -68,6 +130,581 @@
             "What kinds of job are easiest to do from home?",
             "How does the place you work affect how you feel?",
             "Do you work or study better alone or with other people?"
+          ]
+        },
+        {
+          "id": "b2-02",
+          "number": 2,
+          "theme": "Ways of travelling",
+          "examinerInstruction": "Here are your two photographs. They show people travelling in different ways. I'd like you to talk about the photographs and say what you think the good and bad points of travelling in these ways might be.",
+          "writtenIntro": "Compare the photographs.",
+          "questions": [
+            "What are the good and bad points of travelling in these ways?"
+          ],
+          "partnerQuestion": "Which of these ways of travelling would you prefer to use every day?",
+          "photos": [
+            {
+              "file": "cambridge-b2-t02-a",
+              "alt": "A woman stands holding an overhead rail on a crowded tram, looking at her phone, with rain on the window behind her and other passengers packed close around her."
+            },
+            {
+              "file": "cambridge-b2-t02-b",
+              "alt": "An older man in a cycling helmet rides a bicycle along a quiet country lane lined with hedges in warm afternoon light, smiling and relaxed."
+            }
+          ],
+          "objectives": [
+            "Compare two ways of travelling and organise ideas into good points and bad points.",
+            "Use comparatives and contrast language accurately (more crowded than, whereas, on the other hand).",
+            "Give a reason for every point so that the answer does not become a list.",
+            "Keep talking for the whole minute by adding a further advantage, drawback or situation."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question: one good point and one bad point for each way of travelling, with reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Comparing",
+              "items": [
+                "Whereas the woman is … the man is …",
+                "It's much more … than …",
+                "One advantage of … is that …",
+                "The main difference is that …"
+              ]
+            },
+            {
+              "group": "Good and bad points",
+              "items": [
+                "A big advantage is that …",
+                "The downside is that …",
+                "On the other hand, …",
+                "It could be quite …, especially when …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "She might be on her way to work",
+                "He looks as if he's in no hurry",
+                "I'd imagine that …",
+                "Perhaps she has no other choice"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "crowded",
+            "reliable",
+            "convenient",
+            "commute",
+            "rush hour",
+            "stuck in traffic",
+            "fresh air",
+            "get some exercise",
+            "at your own pace",
+            "exhausting",
+            "weather-dependent"
+          ],
+          "keepGoing": [
+            "Add a third advantage or disadvantage for one of the ways of travelling.",
+            "Say how the weather affects each journey.",
+            "Say who might use each way of travelling, and why.",
+            "Say how long a journey you could comfortably make in each way.",
+            "Compare with how you usually travel."
+          ],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "One good point about travelling by tram is that …",
+            "The downside of cycling is that …",
+            "It looks as if she … but he …"
+          ],
+          "teacherNotes": [
+            "Listen for a balanced answer: both good and bad points for BOTH photographs, not only one of each.",
+            "Common error: \"more faster\", \"more cheaper\"; check comparative forms.",
+            "Watch for vocabulary confusion: travel (verb or uncountable noun) and trip/journey; \"a travel\" is incorrect.",
+            "Accept different assumptions about where the people are going, as long as the learner gives reasons.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Pronunciation to check: convenient, exhausting, reliable."
+          ],
+          "modelAnswer": "Both photos show people travelling, but in very different ways. The woman is on a crowded tram, whereas the man is cycling along a quiet country lane. One good point about the tram is that it's probably cheap and reliable, so she can use the time to check her phone, which she seems to be doing. The downside is that it's packed, so she may have to stand all the way, and that can be exhausting after a day's work. The man, on the other hand, is getting fresh air and exercise, and he can travel at his own pace. He looks relaxed, so I'd imagine he's not in a hurry. The problem with cycling is that it depends on the weather, and it would be slow if you had a long way to go. So the tram seems better for a daily commute, but cycling looks much more enjoyable, at least when the sun is out. And perhaps the man simply has more time than the woman.",
+          "modelPartnerAnswer": "Probably the bike, because I'd get some exercise and I'd feel less stressed, although I'd need good weather.",
+          "extensionQuestions": [
+            "How do you usually get to work or school?",
+            "What could cities do to encourage people to use public transport?",
+            "Do you think people travel too much these days?"
+          ]
+        },
+        {
+          "id": "b2-03",
+          "number": 3,
+          "theme": "Shopping",
+          "examinerInstruction": "Here are your two photographs. They show people shopping in different ways. I'd like you to talk about the photographs and say what you think the advantages of shopping in these ways might be.",
+          "writtenIntro": "Compare the photographs.",
+          "questions": [
+            "What are the advantages of shopping in these two ways?"
+          ],
+          "partnerQuestion": "Which of these ways of shopping do you use more often?",
+          "photos": [
+            {
+              "file": "cambridge-b2-t03-a",
+              "alt": "A smiling woman in a headscarf chooses tomatoes from crates at a busy outdoor market stall, with a blurred stallholder and other shoppers behind her."
+            },
+            {
+              "file": "cambridge-b2-t03-b",
+              "alt": "A young man sits on a sofa at home in the evening with a laptop on his knees and an opened cardboard delivery box beside him."
+            }
+          ],
+          "objectives": [
+            "Compare two ways of shopping and explain the advantages of each.",
+            "Link advantages to the people's situations (time, money, personality).",
+            "Use a range of language for preferences and reasons: the reason is, that way, as a result.",
+            "Keep talking for the full minute by adding a further advantage or a contrast."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question: at least two advantages of each way of shopping, with reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Comparing",
+              "items": [
+                "In the first photo … whereas in the second …",
+                "Both people are … but …",
+                "The woman is … while the man is …",
+                "Unlike the woman, he …"
+              ]
+            },
+            {
+              "group": "Advantages",
+              "items": [
+                "One benefit is that …",
+                "That way, she can …",
+                "It saves time because …",
+                "What's good about it is …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "She might prefer … because …",
+                "It looks as if …",
+                "He probably doesn't enjoy …",
+                "Maybe he works long hours"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "fresh produce",
+            "bargain",
+            "browse",
+            "compare prices",
+            "convenient",
+            "delivery",
+            "in person",
+            "atmosphere",
+            "stallholder",
+            "impulse buy",
+            "return an item"
+          ],
+          "keepGoing": [
+            "Add another advantage for each way of shopping.",
+            "Say what kind of things each person is probably buying, and why.",
+            "Say a disadvantage of each way of shopping.",
+            "Say who might prefer each way of shopping, and why.",
+            "Compare with how you or your family usually shop."
+          ],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "One advantage of shopping at a market is that …",
+            "That way, he can …",
+            "I think she probably prefers this because …"
+          ],
+          "teacherNotes": [
+            "Listen for advantages tied to reasons (for example saves time because …), not a list of single words.",
+            "Common errors: \"make shopping\" for \"do the shopping\"; \"buy in the internet\"; \"much people\".",
+            "Accept different assumptions about what the man bought, as long as the learner gives reasons.",
+            "Prompt, without interrupting, for the other photograph if the answer is lopsided.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Pronunciation to check: vegetables, bargain, convenient."
+          ],
+          "modelAnswer": "Both photos show people shopping, but in very different ways. The woman is choosing tomatoes at a busy outdoor market, whereas the man is at home with a laptop and a delivery box. One advantage of the market is that she can see and touch the food before she buys it, so she can pick the freshest tomatoes. It also looks lively, and she's smiling, so she probably enjoys chatting to the stallholder and the atmosphere, and she may even get a bargain. The man, on the other hand, can shop whenever he likes, even in the evening, and he doesn't have to queue or carry anything heavy. That saves time, which could matter if he works long hours. He can also compare prices very easily. I'd say the woman is shopping for pleasure while the man is doing it because it's convenient. But perhaps the man would miss the chance to talk to real people, and perhaps she isn't in a hurry at all.",
+          "modelPartnerAnswer": "Online, mostly, because I don't have much time, but I still prefer to buy fruit and vegetables in person.",
+          "extensionQuestions": [
+            "What do you prefer to buy in a shop rather than online?",
+            "Do you think local markets will disappear?",
+            "Do people spend too much money on things they don't need?"
+          ]
+        },
+        {
+          "id": "b2-04",
+          "number": 4,
+          "theme": "Celebrating",
+          "examinerInstruction": "Here are your two photographs. They show people celebrating in different ways. I'd like you to talk about the photographs and say why you think these occasions might be important to the people.",
+          "writtenIntro": "Compare the photographs.",
+          "questions": [
+            "Why might these occasions be important to the people?"
+          ],
+          "partnerQuestion": "Which of these celebrations would you prefer to be at?",
+          "photos": [
+            {
+              "file": "cambridge-b2-t04-a",
+              "alt": "An older woman is about to blow out candles on a homemade cake at a dining table, surrounded by smiling family members of different ages who are clapping."
+            },
+            {
+              "file": "cambridge-b2-t04-b",
+              "alt": "A group of friends laugh with their arms around each other at an outdoor evening celebration, holding sparklers, with blurred city lights and a crowd behind them."
+            }
+          ],
+          "objectives": [
+            "Compare two celebrations and speculate about why each matters to the people.",
+            "Use speculation language (might, could, perhaps, it looks as if) with reasons.",
+            "Talk about feelings and relationships without only describing what can be seen.",
+            "Keep talking for the full minute by adding different reasons and possibilities."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question: why each occasion might be important, with at least two reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Comparing",
+              "items": [
+                "The first celebration is quiet whereas the second is …",
+                "Both occasions are about …",
+                "One difference is that …",
+                "In the first photo they're … but in the second they're …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "It might be a special birthday",
+                "Perhaps they're celebrating the New Year",
+                "It looks as if …",
+                "They could be …"
+              ]
+            },
+            {
+              "group": "Feelings and reasons",
+              "items": [
+                "It probably means a lot to her because …",
+                "They seem to feel …",
+                "It's a chance to …",
+                "It brings people together"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "occasion",
+            "tradition",
+            "milestone",
+            "get together",
+            "family gathering",
+            "atmosphere",
+            "make a wish",
+            "cheerful",
+            "memorable",
+            "sparkler",
+            "bring people together"
+          ],
+          "keepGoing": [
+            "Add another reason why the occasion is important.",
+            "Say who might have organised each celebration, and how.",
+            "Say how you think each person will remember the day.",
+            "Say how the two celebrations are similar, not only different.",
+            "Compare with a celebration you have been to."
+          ],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "It might be important to her because …",
+            "Perhaps they're celebrating …",
+            "It looks as if they feel …"
+          ],
+          "teacherNotes": [
+            "Listen for reasons about WHY the occasion matters (family, friendship, tradition), not only a description of the scene.",
+            "Accept different occasions (birthday, anniversary, New Year) as long as the learner gives reasons.",
+            "Common errors: \"make a party\" for \"have a party\"; \"celebrate a birthday\" vs \"celebrate his birthday\"; \"people is\".",
+            "Check speculation: might/could followed by the base verb (she might feel).",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Pronunciation to check: celebrate, occasion, tradition."
+          ],
+          "modelAnswer": "Both photos show people celebrating, but the atmosphere is very different. In the first photo a family is gathered around a cake, so I think it might be a birthday, perhaps a very special one for the older woman. It's probably important to her because her whole family has come together, and she seems moved by it. The second photo is much louder: a group of friends are holding sparklers outdoors, and it looks like a big street party, maybe for the New Year. For them, the occasion could be important because it marks a fresh start, and it's a chance to have fun with friends they might not see often. The family seem to be celebrating a person, whereas the friends are celebrating a moment. Both occasions bring people together, and I'd imagine everyone will remember them for years. And perhaps the woman values the quiet, personal moment more than a big party.",
+          "modelPartnerAnswer": "The street party, I think, because I love big, lively crowds, although the family birthday looks more personal.",
+          "extensionQuestions": [
+            "What is the most memorable celebration you have been to?",
+            "Are traditional celebrations becoming less important?",
+            "Do you think people spend too much on celebrations?"
+          ]
+        },
+        {
+          "id": "b2-05",
+          "number": 5,
+          "theme": "Living in the city or the countryside",
+          "examinerInstruction": "Here are your two photographs. They show people living in different places. I'd like you to talk about the photographs and say what you think the good and bad things about living in these places might be.",
+          "writtenIntro": "Compare the photographs.",
+          "questions": [
+            "What might be the good and bad things about living in these places?"
+          ],
+          "partnerQuestion": "Where would you rather live when you're older, and why?",
+          "photos": [
+            {
+              "file": "cambridge-b2-t05-a",
+              "alt": "A young man holds a mug on a small apartment balcony at dusk, looking out thoughtfully at tall lit apartment blocks."
+            },
+            {
+              "file": "cambridge-b2-t05-b",
+              "alt": "An older woman walks a dog along a path across a green meadow, with a stone farmhouse and rolling hills behind her, and a calm smile."
+            }
+          ],
+          "objectives": [
+            "Compare two places to live, giving both good and bad points for each.",
+            "Use contrast and linking language (whereas, however, on the other hand).",
+            "Speculate about the people's lives using might, could and probably.",
+            "Keep talking for the full minute by adding another aspect of daily life."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question: one good and one bad thing about living in each place, with reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Comparing",
+              "items": [
+                "Whereas the man lives in …, the woman …",
+                "The main difference is …",
+                "Both of them seem to …",
+                "Unlike the woman, he …"
+              ]
+            },
+            {
+              "group": "Good and bad points",
+              "items": [
+                "One advantage of living in the city is …",
+                "On the other hand, it can be …",
+                "The downside is that …",
+                "What's nice about the countryside is …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "He might feel a bit …",
+                "She looks as if …",
+                "I'd imagine that …",
+                "Perhaps they both …"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "noisy",
+            "polluted",
+            "peaceful",
+            "convenient",
+            "public transport",
+            "cost of living",
+            "community",
+            "isolated",
+            "facilities",
+            "fresh air",
+            "lack of privacy"
+          ],
+          "keepGoing": [
+            "Add a further advantage for each place.",
+            "Say how jobs and transport might be different.",
+            "Say how each person might spend a typical weekend.",
+            "Say who might prefer each way of life, and why.",
+            "Compare with where you live."
+          ],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "One good thing about living in the city is …",
+            "The downside of living in the countryside is …",
+            "He looks as if … but she seems …"
+          ],
+          "teacherNotes": [
+            "Listen for both good and bad points for BOTH places, with reasons, not only stereotypes.",
+            "Common errors: \"the life in the city\"; \"there are many pollution\"; \"countryside\" without the article in generalisations.",
+            "The man's expression is thoughtful and could be read as tired or reflective; accept either with reasons.",
+            "Encourage a balanced, nuanced view rather than \"city bad, country good\".",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Pronunciation to check: countryside, convenient, isolated."
+          ],
+          "modelAnswer": "In the first photo a young man is standing on a balcony surrounded by tall apartment blocks, whereas in the second an older woman is walking her dog through the countryside. One good thing about living in the city is that everything is close, so he probably has plenty of jobs, restaurants and public transport nearby. The downside is that it's probably noisy and expensive, and he might feel a bit lonely, because he looks quite thoughtful. The woman, on the other hand, has fresh air and a lot of peace, and I imagine she knows her neighbours, which gives her a real sense of community. The problem is that life might be isolated, with few shops, and she may have to drive a long way to the nearest hospital. So each place has advantages and disadvantages, and I think it depends on your age and your job. Perhaps the man will want to move to the countryside one day, once he has a family.",
+          "modelPartnerAnswer": "I'd prefer somewhere quiet, like the countryside, but not too far from a town, so I could still get to a hospital quickly.",
+          "extensionQuestions": [
+            "What do you like most about the place where you live?",
+            "Why are young people moving to cities?",
+            "Could you live in a very small village?"
+          ]
+        },
+        {
+          "id": "b2-06",
+          "number": 6,
+          "theme": "Free time",
+          "examinerInstruction": "Here are your two photographs. They show people spending their free time in different ways. I'd like you to talk about the photographs and say how you think the people might benefit from spending their free time in these ways.",
+          "writtenIntro": "Compare the photographs.",
+          "questions": [
+            "How might the people benefit from spending their free time in these ways?"
+          ],
+          "partnerQuestion": "Which of these activities would you most like to try?",
+          "photos": [
+            {
+              "file": "cambridge-b2-t06-a",
+              "alt": "An older man with a white moustache concentrates on a game of chess on a park bench table, with a friend facing him and sunlight coming through the trees."
+            },
+            {
+              "file": "cambridge-b2-t06-b",
+              "alt": "A young woman reaches for a hold on an indoor climbing wall, wearing a harness and smiling with determination, with chalk on her hands."
+            }
+          ],
+          "objectives": [
+            "Compare two free-time activities and explain the benefits of each.",
+            "Use benefit language: it helps (them) to, it gives them, it keeps them.",
+            "Link the benefits to the people's age and personality using might and probably.",
+            "Keep talking for the full minute by adding physical, mental and social benefits."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Say briefly what the photographs show, in one sentence."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Compare them: one similarity and two differences."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Answer the question: at least two benefits for each person, with reasons."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add another reason, another difference or a possibility. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Comparing",
+              "items": [
+                "The first activity is … whereas the second is …",
+                "Both activities need …",
+                "Unlike the man, the woman …",
+                "One difference is that …"
+              ]
+            },
+            {
+              "group": "Benefits",
+              "items": [
+                "It helps him to …",
+                "It keeps her …",
+                "It's a good way to …",
+                "That could improve his …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "He might play chess regularly",
+                "She looks as if …",
+                "I'd imagine it helps them …",
+                "Perhaps they do it to …"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "concentrate",
+            "challenge",
+            "keep fit",
+            "sharpen your mind",
+            "build confidence",
+            "socialise",
+            "relieve stress",
+            "hobby",
+            "teamwork",
+            "strategy",
+            "sense of achievement"
+          ],
+          "keepGoing": [
+            "Add a mental, physical and social benefit for each person.",
+            "Say what each person might be learning.",
+            "Say what difficulties each activity could have.",
+            "Say how the hobbies might change as the people get older or younger.",
+            "Compare with your own free-time activities."
+          ],
+          "scaffolds": [
+            "In the first photo … whereas in the second …",
+            "It might help him to …",
+            "It's a good way for her to …",
+            "Both of them could …"
+          ],
+          "teacherNotes": [
+            "Listen for benefits with reasons (it helps him to concentrate because …), not just the activity names.",
+            "Common errors: \"play\" vs \"do\" with activities (play chess, do climbing); \"it helps to relax\" without an object; \"hobbys\".",
+            "Accept different ideas about the relationship between the chess players, as long as the learner gives reasons.",
+            "Check the learner avoids spending the minute describing equipment or clothes.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Pronunciation to check: challenge, strategy, achievement."
+          ],
+          "modelAnswer": "Both photos show people enjoying their free time, but the activities are very different. The older man is playing chess in a park, whereas the young woman is climbing an indoor wall. Chess might help him to keep his mind sharp, because he has to think about strategy and concentrate for a long time. It's also a good way to spend time with a friend, so he probably doesn't feel lonely. The woman, on the other hand, is keeping fit and building strength, and she looks determined, so I think climbing gives her a real sense of achievement and confidence. It might also help her to forget her worries after a stressful day. One difference is that his hobby is slow and calm, while hers is energetic. But they both need focus, and both activities are challenging in their own way. Perhaps the man gets the same sense of satisfaction when he wins a game as she does when she reaches the top.",
+          "modelPartnerAnswer": "I'd like to try climbing, because it looks like a good workout and a bit of an adventure, although I'm afraid of heights!",
+          "extensionQuestions": [
+            "What do you do in your free time to relax?",
+            "Do you think people have less free time than they used to?",
+            "Is it better to have a hobby you do alone or with other people?"
           ]
         }
       ]
@@ -86,7 +723,10 @@
         "The other candidate is then asked to comment on what was said for about 30 seconds.",
         "In this practice, the partner follow-up is a short question you can reveal after the long turn."
       ],
-      "timers": { "long": 60, "partner": 30 },
+      "timers": {
+        "long": 60,
+        "partner": 30
+      },
       "tasks": [
         {
           "id": "c1-01",
@@ -94,12 +734,24 @@
           "theme": "Pressure",
           "examinerInstruction": "Here are your pictures. They show people in situations where they may be under pressure. Choose any two of the pictures and compare them, answering both questions.",
           "writtenIntro": "Compare two of the pictures.",
-          "questions": ["What might be causing the people to feel under pressure?", "How might they cope with it?"],
+          "questions": [
+            "What might be causing the people to feel under pressure?",
+            "How might they cope with it?"
+          ],
           "partnerQuestion": "Which of these situations do you think would be hardest to cope with, and why?",
           "photos": [
-            { "file": "cambridge-c1-t01-a", "alt": "A chef in a white jacket and cap leans over a plate with tweezers, frowning with concentration, in a busy restaurant kitchen with order tickets and steam." },
-            { "file": "cambridge-c1-t01-b", "alt": "A young man sits in a large exam hall with one hand on his forehead, writing on an exam paper, with other students and an invigilator behind him." },
-            { "file": "cambridge-c1-t01-c", "alt": "A woman holding blank index cards stands at the side of a stage, looking anxiously toward a blurred audience and a blank screen." }
+            {
+              "file": "cambridge-c1-t01-a",
+              "alt": "A chef in a white jacket and cap leans over a plate with tweezers, frowning with concentration, in a busy restaurant kitchen with order tickets and steam."
+            },
+            {
+              "file": "cambridge-c1-t01-b",
+              "alt": "A young man sits in a large exam hall with one hand on his forehead, writing on an exam paper, with other students and an invigilator behind him."
+            },
+            {
+              "file": "cambridge-c1-t01-c",
+              "alt": "A woman holding blank index cards stands at the side of a stage, looking anxiously toward a blurred audience and a blank screen."
+            }
           ],
           "objectives": [
             "Choose two of the three pictures strategically, so that there is something to compare.",
@@ -108,18 +760,70 @@
             "Link ideas with that said and by contrast, and answer both questions without describing the pictures."
           ],
           "plan": [
-            { "time": "about 10 seconds", "step": "Choose two pictures and say briefly why they make a good contrast." },
-            { "time": "about 25 seconds", "step": "Explain what is causing the pressure in each." },
-            { "time": "about 20 seconds", "step": "Say how the people might cope." },
-            { "time": "until time is up", "step": "Keep going: add a further cause, a different way of coping, or a comparison with the third picture. Do not stop early." }
+            {
+              "time": "about 10 seconds",
+              "step": "Choose two pictures and say briefly why they make a good contrast."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Explain what is causing the pressure in each."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Say how the people might cope."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add a further cause, a different way of coping, or a comparison with the third picture. Do not stop early."
+            }
           ],
           "expressions": [
-            { "group": "Selecting", "items": ["I'll talk about … and … because they're the most different."] },
-            { "group": "Speculating", "items": ["It's likely that …", "I'd imagine …", "… may well be …", "Presumably …"] },
-            { "group": "Contrasting", "items": ["That said …", "By contrast …", "… whereas …"] },
-            { "group": "Coping", "items": ["keep a clear head", "rely on routine", "lean on colleagues", "take it in your stride"] }
+            {
+              "group": "Selecting",
+              "items": [
+                "I'll talk about … and … because they're the most different."
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "It's likely that …",
+                "I'd imagine …",
+                "… may well be …",
+                "Presumably …"
+              ]
+            },
+            {
+              "group": "Contrasting",
+              "items": [
+                "That said …",
+                "By contrast …",
+                "… whereas …"
+              ]
+            },
+            {
+              "group": "Coping",
+              "items": [
+                "keep a clear head",
+                "rely on routine",
+                "lean on colleagues",
+                "take it in your stride"
+              ]
+            }
           ],
-          "vocabulary": ["meet a deadline", "perform under pressure", "high-stakes", "rise to the challenge", "thrive on", "burn out", "breaking point", "composure", "scrutiny", "support network", "relentless"],
+          "vocabulary": [
+            "meet a deadline",
+            "perform under pressure",
+            "high-stakes",
+            "rise to the challenge",
+            "thrive on",
+            "burn out",
+            "breaking point",
+            "composure",
+            "scrutiny",
+            "support network",
+            "relentless"
+          ],
           "keepGoing": [
             "Add a further cause of pressure (time, expectations, being judged).",
             "Suggest a different way of coping for each person.",
@@ -127,7 +831,12 @@
             "Say whether the pressure could ever be useful.",
             "Say what you would find hardest about each situation."
           ],
-          "scaffolds": ["I'll talk about … and … because …", "It's likely that … is under pressure because …", "They might cope by …", "That said, … may well find it harder because …"],
+          "scaffolds": [
+            "I'll talk about … and … because …",
+            "It's likely that … is under pressure because …",
+            "They might cope by …",
+            "That said, … may well find it harder because …"
+          ],
           "teacherNotes": [
             "Check the candidate chooses two pictures and compares them; do not accept a description of all three.",
             "Check that both written questions are answered.",
@@ -142,6 +851,390 @@
             "Is some pressure useful?",
             "How do you cope when you are under pressure?",
             "Should schools reduce exam pressure?"
+          ]
+        },
+        {
+          "id": "c1-02",
+          "number": 2,
+          "theme": "Community",
+          "examinerInstruction": "Here are your pictures. They show people taking part in community activities. Choose any two of the pictures and compare them, answering both questions.",
+          "writtenIntro": "Compare two of the pictures.",
+          "questions": [
+            "Why might people want to take part in activities like these?",
+            "What might make it difficult for them to get involved?"
+          ],
+          "partnerQuestion": "Do you think communities are as strong today as they used to be?",
+          "photos": [
+            {
+              "file": "cambridge-c1-t02-a",
+              "alt": "A mixed group of volunteers of different ages laugh together while collecting litter in bags on a beach under a bright overcast sky."
+            },
+            {
+              "file": "cambridge-c1-t02-b",
+              "alt": "Neighbours of all ages share food at long tables set along a residential street at a summer evening street party, with plain coloured bunting overhead."
+            },
+            {
+              "file": "cambridge-c1-t02-c",
+              "alt": "About ten people sit on plastic chairs in a circle in a community hall while a man stands speaking beside a blank flip chart, and some listeners look doubtful."
+            }
+          ],
+          "objectives": [
+            "Choose two pictures so that there is something to compare, and justify the choice briefly.",
+            "Discuss abstract motivations (belonging, purpose, social connection) and barriers (time, confidence, commitment).",
+            "Use hedging and a range of speculation: it's likely that, presumably, this may well be.",
+            "Link ideas with that said and whereas, and answer both questions without describing the pictures."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Choose two pictures and say briefly why they make a good contrast."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Explain why people might take part in each activity."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Say what might make it difficult for people to get involved."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add a further point, a contrast, or a link to the third picture. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Selecting",
+              "items": [
+                "I'll talk about … and … because they're the most different.",
+                "I'd like to compare …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "It's likely that …",
+                "Presumably …",
+                "… may well …",
+                "I'd imagine …"
+              ]
+            },
+            {
+              "group": "Motivation",
+              "items": [
+                "a sense of belonging",
+                "give something back",
+                "meet like-minded people",
+                "make a difference"
+              ]
+            },
+            {
+              "group": "Barriers",
+              "items": [
+                "find the time",
+                "feel out of place",
+                "lack confidence",
+                "commit to something regularly"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "community spirit",
+            "volunteer",
+            "sense of belonging",
+            "civic duty",
+            "neighbourhood",
+            "give something back",
+            "get involved",
+            "isolation",
+            "commitment",
+            "bring people together",
+            "apathy"
+          ],
+          "keepGoing": [
+            "Add a further reason why someone might join in.",
+            "Suggest a different obstacle, such as time, confidence or age.",
+            "Say who benefits most from each activity: individuals or the whole community.",
+            "Say how the third picture would be similar or different.",
+            "Say how organisers could encourage more people to take part."
+          ],
+          "scaffolds": [
+            "I'll talk about … and … because …",
+            "It's likely that people join in because …",
+            "What might put some people off is …",
+            "That said, … may well find it easier to …"
+          ],
+          "teacherNotes": [
+            "Check the candidate chooses two pictures and compares them; do not accept a description of all three.",
+            "Check that both written questions are answered.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Listen for abstract language (belonging, motivation, commitment) rather than a list of what is visible.",
+            "Common errors: \"get involved to\" instead of \"get involved in\"; \"people is\"; overuse of \"very good for the society\".",
+            "Pronunciation to check: community, volunteer, commitment.",
+            "Reward balanced evaluation over a list of ideas."
+          ],
+          "modelAnswer": "I'll talk about the beach clean-up and the community meeting, because they're quite different kinds of involvement. People who join a beach clean-up are probably motivated by something very concrete: they can see an immediate result, it's good for the environment, and it's social, as everyone seems to be enjoying themselves. The meeting, by contrast, is likely to attract people who care about decisions that affect their area, though some of them look doubtful, which suggests it may not be so rewarding. What might make it hard to get involved is time, since people are busy, and, in the case of the meeting, confidence: it can be intimidating to speak in front of neighbours. That said, a beach clean-up requires little commitment, so it's probably easier for newcomers, whereas meetings can feel cliquey. I suppose that both ultimately depend on someone feeling that their contribution matters, and perhaps that's the real barrier for many people.",
+          "modelPartnerAnswer": "Probably not, because people move around more and spend more time online, though local projects like these can still bring people together.",
+          "extensionQuestions": [
+            "Why do some people prefer not to get involved in their community?",
+            "How could technology strengthen a community?",
+            "Is it more rewarding to volunteer or to be paid for helping others?"
+          ]
+        },
+        {
+          "id": "c1-03",
+          "number": 3,
+          "theme": "Change",
+          "examinerInstruction": "Here are your pictures. They show people facing changes in their lives. Choose any two of the pictures and compare them, answering both questions.",
+          "writtenIntro": "Compare two of the pictures.",
+          "questions": [
+            "What might be difficult about these changes for the people?",
+            "How might they adapt to them?"
+          ],
+          "partnerQuestion": "Do you think most people welcome change, or resist it?",
+          "photos": [
+            {
+              "file": "cambridge-c1-t03-a",
+              "alt": "An older woman at a kitchen table holds a tablet and looks puzzled but attentive while a younger person's hand points at the screen."
+            },
+            {
+              "file": "cambridge-c1-t03-b",
+              "alt": "A man sits on the floor among taped cardboard boxes in a half-empty living room, holding an empty picture frame and looking thoughtful."
+            },
+            {
+              "file": "cambridge-c1-t03-c",
+              "alt": "An older woman stands at her garden gate looking over rooftops at a tall crane and a half-built apartment block, with an uneasy expression."
+            }
+          ],
+          "objectives": [
+            "Choose two pictures strategically and compare how different people experience change.",
+            "Discuss abstract difficulties (loss of familiarity, loss of control, uncertainty) and strategies for adapting.",
+            "Use speculation and hedging (it's likely that, presumably, may well, I'd imagine).",
+            "Link ideas with whereas and that said, and answer both questions without describing the pictures."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Choose two pictures and say briefly why they make a good contrast."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Explain what might be difficult about the changes in each picture."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Say how the people might adapt, and what could help them."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add a further point, a contrast, or a link to the third picture. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Selecting",
+              "items": [
+                "I'll compare … and … because …",
+                "The first and third pictures are the most different."
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "It's likely that …",
+                "Presumably …",
+                "… may well feel …",
+                "I'd imagine …"
+              ]
+            },
+            {
+              "group": "Difficulty",
+              "items": [
+                "feel out of their depth",
+                "leave their comfort zone",
+                "lose a sense of familiarity",
+                "feel they've lost control"
+              ]
+            },
+            {
+              "group": "Adapting",
+              "items": [
+                "come to terms with",
+                "get used to",
+                "take it in their stride",
+                "embrace the change"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "adapt",
+            "adjustment",
+            "comfort zone",
+            "familiarity",
+            "nostalgia",
+            "uncertainty",
+            "come to terms with",
+            "resistant to change",
+            "fresh start",
+            "transition",
+            "keep up with"
+          ],
+          "keepGoing": [
+            "Add a further difficulty, such as loneliness, cost or loss of routine.",
+            "Suggest who or what could help each person adapt.",
+            "Say whether the change is chosen or imposed, and how that matters.",
+            "Say how the third picture would be similar or different.",
+            "Say whether the change could have a positive side."
+          ],
+          "scaffolds": [
+            "I'll compare … and … because …",
+            "What may well be difficult is …",
+            "She could come to terms with it by …",
+            "That said, … may find it easier because …"
+          ],
+          "teacherNotes": [
+            "Check the candidate chooses two pictures and compares them; do not accept a description of all three.",
+            "Check that both written questions are answered.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Listen for abstract vocabulary about emotions and adjustment rather than a description of the objects.",
+            "Common errors: \"get used to\" followed by a base verb (get used to use); \"adapt to\" vs \"adapt for\"; \"a lot of changes\" overused.",
+            "Pronunciation to check: familiarity, adjustment, uncertainty.",
+            "Reward candidates who notice that a change can be chosen or imposed."
+          ],
+          "modelAnswer": "I'll compare the woman with the tablet and the man with the boxes, as one change is forced on her by technology, whereas the other is a personal decision. The woman may well feel out of her depth, because everything she took for granted, such as shopping or banking, is moving online, and she presumably worries about making mistakes. The man's difficulty is more emotional: moving house means leaving behind familiar surroundings and perhaps friends, and the empty room probably makes the loss feel very real. How might they adapt? I'd imagine she'll gain confidence with patient help and practice, so a young relative could make all the difference. He could find it easier if he builds a new routine quickly and gets to know the neighbours. That said, he chose his change and she didn't, which could make it harder for her to accept. And I suppose that, for both of them, adapting means accepting that their old routines will no longer work in quite the same way.",
+          "modelPartnerAnswer": "I think most people resist it at first, especially when it's forced on them, but many come to appreciate it later.",
+          "extensionQuestions": [
+            "What is the biggest change you have experienced?",
+            "Why do older people sometimes find technology difficult?",
+            "Is it possible to protect traditions when a place changes quickly?"
+          ]
+        },
+        {
+          "id": "c1-04",
+          "number": 4,
+          "theme": "Taking risks",
+          "examinerInstruction": "Here are your pictures. They show people taking risks. Choose any two of the pictures and compare them, answering both questions.",
+          "writtenIntro": "Compare two of the pictures.",
+          "questions": [
+            "Why might people choose to take risks like these?",
+            "What could they gain, and what could they lose?"
+          ],
+          "partnerQuestion": "Do you think young people take more risks than older people?",
+          "photos": [
+            {
+              "file": "cambridge-c1-t04-a",
+              "alt": "A young woman with wet hair stands at the edge of a high diving board above a blurred indoor pool, taking a deep breath, nervous but determined."
+            },
+            {
+              "file": "cambridge-c1-t04-b",
+              "alt": "A man holds a bunch of keys and stands in the open doorway of an empty small shop unit with bare plaster walls and a ladder, looking in with hope and worry."
+            },
+            {
+              "file": "cambridge-c1-t04-c",
+              "alt": "A young man with a backpack and a passport in his hand stands in a busy airport departure hall, looking back over his shoulder with mixed excitement and anxiety."
+            }
+          ],
+          "objectives": [
+            "Choose two pictures strategically and compare different kinds of risk (physical, financial, personal).",
+            "Discuss abstract motives (ambition, thrill, independence) and consequences (gain and loss).",
+            "Use conditionals and speculation (if it paid off, it might well, he could end up).",
+            "Link ideas with whereas and that said, and answer both questions without describing the pictures."
+          ],
+          "plan": [
+            {
+              "time": "about 10 seconds",
+              "step": "Choose two pictures and say briefly why they make a good contrast."
+            },
+            {
+              "time": "about 25 seconds",
+              "step": "Explain why the people might be taking these risks."
+            },
+            {
+              "time": "about 20 seconds",
+              "step": "Say what each person could gain and what they could lose."
+            },
+            {
+              "time": "until time is up",
+              "step": "Keep going: add a further point, a contrast, or a link to the third picture. Do not stop early."
+            }
+          ],
+          "expressions": [
+            {
+              "group": "Selecting",
+              "items": [
+                "I'll talk about … and … because …",
+                "The most different pictures are …"
+              ]
+            },
+            {
+              "group": "Speculating",
+              "items": [
+                "It's likely that …",
+                "Presumably …",
+                "… may well …",
+                "I'd imagine …"
+              ]
+            },
+            {
+              "group": "Gain and loss",
+              "items": [
+                "if it pays off",
+                "stand to gain",
+                "have a lot at stake",
+                "end up regretting"
+              ]
+            },
+            {
+              "group": "Motives",
+              "items": [
+                "chase a dream",
+                "step out of their comfort zone",
+                "prove something to themselves",
+                "seek independence"
+              ]
+            }
+          ],
+          "vocabulary": [
+            "take a gamble",
+            "a calculated risk",
+            "venture",
+            "at stake",
+            "pay off",
+            "reckless",
+            "step into the unknown",
+            "thrill",
+            "financial security",
+            "independence",
+            "regret"
+          ],
+          "keepGoing": [
+            "Add a further motive, such as pride, pressure or curiosity.",
+            "Say what each person might lose if it goes wrong.",
+            "Say how each person could reduce the risk.",
+            "Say whether the risk is physical, financial or personal.",
+            "Say how the third picture would be similar or different."
+          ],
+          "scaffolds": [
+            "I'll talk about … and … because …",
+            "It's likely that … is doing this because …",
+            "If it pays off, she could …",
+            "That said, … has a lot more at stake."
+          ],
+          "teacherNotes": [
+            "Check the candidate chooses two pictures and compares them; do not accept a description of all three.",
+            "Check that both written questions are answered.",
+            "Do not stop the candidate early. If they finish before the minute ends, coach them to extend the answer next time.",
+            "Listen for abstract language about motives and consequences rather than a list of what each person is wearing or doing.",
+            "Common errors: \"risk\" as verb (to take a risk, not to do a risk); \"gain/lose\" with the wrong object; \"if + will\".",
+            "Pronunciation to check: reckless, venture, financial.",
+            "Reward candidates who distinguish between a calculated risk and a reckless one."
+          ],
+          "modelAnswer": "I'll talk about the diver and the man outside the shop, because the risks involved are quite different. The young woman is taking a physical risk, probably for the thrill or to prove something to herself, and what she stands to gain is a sense of achievement, though she could also lose her nerve or even injure herself. The man, by contrast, is taking a financial gamble, which is likely to be far more serious. If it pays off, he could be his own boss, but he has a lot at stake: his savings, and perhaps his family's security. I'd imagine he has thought it through, so it's more of a calculated risk, whereas the diver's risk is over in seconds. That said, the consequences of failing to dive are minor, while the consequences of the shop failing could be long-lasting. I suppose people take risks like these because staying safe can feel like a risk too, since you might end up regretting what you never tried.",
+          "modelPartnerAnswer": "Possibly, because they have less to lose, but older people sometimes take bigger risks, like starting a business late in life.",
+          "extensionQuestions": [
+            "What is the biggest risk you have ever taken?",
+            "Is it better to take risks when you are young?",
+            "How can people tell a calculated risk from a reckless one?"
           ]
         }
       ]
