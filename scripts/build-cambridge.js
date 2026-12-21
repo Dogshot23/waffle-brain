@@ -191,10 +191,10 @@ ${banner()}
 
 <div class="modebar">
   <div class="seg" role="group" aria-label="Practice mode">
-    <button type="button" class="seg-btn" data-mode="guided" aria-pressed="true">Guided practice</button>
-    <button type="button" class="seg-btn" data-mode="exam" aria-pressed="false">Exam practice</button>
+    <button type="button" class="seg-btn" data-mode="exam" aria-pressed="true">Exam practice</button>
+    <button type="button" class="seg-btn" data-mode="guided" aria-pressed="false">Guided practice</button>
   </div>
-  <p class="modebar-note"><strong>Exam practice</strong>: photographs, question, timer and partner question only. <strong>Guided practice</strong>: the same task with optional support underneath.</p>
+  <p class="modebar-note"><strong>Exam practice</strong>: photographs, question, timer and partner question only. <strong>Guided practice</strong>: the same task with useful expressions, vocabulary, a speaking plan and teacher guidance underneath.</p>
 </div>
 
 <section class="how" aria-labelledby="how-h">

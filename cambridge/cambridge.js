@@ -3,7 +3,8 @@
 //  Progressive enhancement: the pages are complete without this file.
 //  Adds: Guided / Exam mode, optional 1:00 and 0:30 timers, partner question
 //  reveal, full-screen presentation, photo enlarge, copy student link, theme.
-//  Stores only the theme (localStorage "wb_theme", shared with the app).
+//  Stores the theme (localStorage "wb_theme", shared with the app) and, for this
+//  browser tab only, the chosen practice mode (sessionStorage "wb_cam_mode").
 //  No analytics, no cookies, no other storage. Keyboard: single letters
 //  T R G P F only; Space and the arrow keys (used by the main app) are untouched.
 // ─────────────────────────────────────────────
@@ -35,12 +36,19 @@
   // ── Mode and view from the URL ──────────────────────────────
   var params = new URLSearchParams(location.search);
   var student = params.get('view') === 'student';
-  var mode = params.get('mode') === 'exam' || params.get('mode') === 'guided'
-    ? params.get('mode') : (student ? 'exam' : 'guided');
+  // Default is Exam practice. Order of precedence: link (?mode=) > mode chosen earlier
+  // this session (sessionStorage, cleared when the tab closes) > exam. Student links are always exam.
+  var saved = null;
+  try { saved = sessionStorage.getItem('wb_cam_mode'); } catch (e) { /* not available */ }
+  var pick = params.get('mode');
+  var mode = (pick === 'exam' || pick === 'guided') ? pick
+    : student ? 'exam'
+    : (saved === 'guided' ? 'guided' : 'exam');
   if (student) body.setAttribute('data-view', 'student');
   var modeBtns = $$('[data-mode]');
   function setMode(m) {
     mode = m; body.setAttribute('data-mode', m);
+    try { sessionStorage.setItem('wb_cam_mode', m); } catch (e) { /* not saved */ }
     modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
   }
   modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
