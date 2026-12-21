@@ -273,6 +273,10 @@ footer .footer-about { margin-top: 6px; max-width: 62ch; }
   .btn-wrap { margin-top: auto; }
   .ghost-btn, .pop-btn { display: none !important; }
   footer { display: none; }
+  /* One quiet line so phone visitors can find the free Cambridge photo practice */
+  .board-cam { display: block; order: 99; margin: 6px auto 0; padding: 4px 10px; font-size: 12.5px; text-align: center; color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .85; }
+  .board-cam strong { font-weight: 600; }
+  .board-cam span { display: none; }
 }
 html[data-view="compact"] footer { display: none; }
 @media (max-width: 340px) { #app { padding: 8px 10px 12px; } .logo-img { width: 54px; height: 46px; } #copy-btn { padding: 0 10px; } }

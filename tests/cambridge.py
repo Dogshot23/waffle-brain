@@ -57,8 +57,9 @@ with sync_playwright() as p:
         pg.set_viewport_size({'width': 800, 'height': 900}); pg.wait_for_timeout(300)
         chk(f'{page} tablet width: sidebar link hidden, footer link visible', (not pg.locator('a.board-cam').is_visible()) and pg.locator('footer a[href="/cambridge/"]').is_visible())
         pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(300)
-        # By the app's existing design the footer is hidden on phones (uncluttered teaching screen); the link stays in the page for crawlers.
-        chk(f'{page} phone: interface unchanged (no new visible element), link present in HTML', (not pg.locator('a.board-cam').is_visible()) and pg.locator('footer a[href="/cambridge/"]').count() == 1)
+        # Footer is hidden on phones by the app's design, so phones get one quiet text link instead.
+        chk(f'{page} phone: one visible Cambridge link, inside the screen, one line', pg.locator('a.board-cam').is_visible() and pg.evaluate("(()=>{const r=document.querySelector('a.board-cam').getBoundingClientRect();return r.bottom<=innerHeight+60&&r.height<=30&&r.left>=0&&r.right<=innerWidth})()"))
+        chk(f'{page} phone: link goes to /cambridge/', pg.locator('a.board-cam').get_attribute('href') == '/cambridge/')
         chk(f'{page} no horizontal overflow (phone)', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         c.close()
     c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html')

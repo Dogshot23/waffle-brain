@@ -77,7 +77,7 @@ const banner = () => PUBLISH ? '' : `<p class="proto-banner" role="note"><strong
 
 function moreStrip() {
   return `<section class="more" aria-labelledby="more-h">
-  <h2 id="more-h">More from WaffleBrain</h2>
+  <h2 id="more-h">More free speaking activities from WaffleBrain</h2>
   <p>WaffleBrain gives online English teachers an instant speaking prompt: press Space and your student has something to talk about. 1,600+ prompts are free.</p>
   <ul class="more-cards">
     <li><a href="/?from=cambridge"><strong>Open WaffleBrain (free)</strong><span>Teacher view: General English, Business, Kids, Travel, Debate and Conversation Club, three levels from A1 to B2+.</span></a></li>
