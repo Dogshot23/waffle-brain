@@ -99,7 +99,7 @@ const WaffleAccess = (() => {
       res = await fetch(CONFIG.CHECKOUT_SESSION_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: '{}',
+        body: JSON.stringify(currentSource() ? { source: currentSource() } : {}),
         signal: timer.signal,
       });
     } catch (err) {
@@ -155,6 +155,31 @@ const WaffleAccess = (() => {
     try { url = new URL(value); } catch (e) { return false; }
     return url.protocol === 'https:' &&
       (url.hostname === 'stripe.com' || url.hostname.endsWith('.stripe.com'));
+  }
+
+  // ── Where did the visitor come from? (aggregate sales attribution) ──
+  // The Cambridge practice pages link to /?from=cambridge. Only the exact
+  // words in this list are ever kept; the value stays in this browser tab
+  // (sessionStorage) and is sent with the checkout request so the sale can be
+  // attributed in Stripe. Nothing about the person is stored or sent.
+  const SOURCES = ['cambridge'];
+  const SOURCE_KEY = 'wb_from';
+  (function rememberSource() {
+    try {
+      const params = new URLSearchParams(location.search);
+      const from = params.get('from');
+      if (from === null) return;
+      if (SOURCES.indexOf(from) !== -1) sessionStorage.setItem(SOURCE_KEY, from);
+      params.delete('from');
+      const rest = params.toString();
+      window.history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash);
+    } catch (e) { /* storage or history not available: attribution is optional */ }
+  })();
+  function currentSource() {
+    try {
+      const v = sessionStorage.getItem(SOURCE_KEY);
+      return SOURCES.indexOf(v) !== -1 ? v : null;
+    } catch (e) { return null; }
   }
 
   // ── Return from Stripe ───────────────────────

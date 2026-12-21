@@ -39,6 +39,12 @@ ${PUBLISH ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<meta prop
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}${ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two people in documentary-style photographs: a woman working on a laptop in a busy cafe and a chef plating food in a restaurant kitchen">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${SITE}${ogImage}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/analytics.js"></script>
@@ -60,7 +66,7 @@ function siteHeader(active) {
   <a class="cam-logo" href="/" aria-label="WaffleBrain home"><span class="logo-img" role="img" aria-label="WaffleBrain"></span></a>
   <nav class="cam-nav" aria-label="Main">
     <a href="/cambridge/"${active === 'hub' ? ' aria-current="page"' : ''}>Cambridge practice</a>
-    <a href="/">WaffleBrain app</a>
+    <a href="/?from=cambridge">WaffleBrain app</a>
     <a href="/student.html">Student Mode</a>
   </nav>
   <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Light theme" title="Switch between dark and light theme"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -74,9 +80,9 @@ function moreStrip() {
   <h2 id="more-h">More from WaffleBrain</h2>
   <p>WaffleBrain gives online English teachers an instant speaking prompt: press Space and your student has something to talk about. 1,600+ prompts are free.</p>
   <ul class="more-cards">
-    <li><a href="/"><strong>Open WaffleBrain (free)</strong><span>Teacher view: General English, Business, Kids, Travel, Debate and Conversation Club, three levels from A1 to B2+.</span></a></li>
+    <li><a href="/?from=cambridge"><strong>Open WaffleBrain (free)</strong><span>Teacher view: General English, Business, Kids, Travel, Debate and Conversation Club, three levels from A1 to B2+.</span></a></li>
     <li><a href="/student.html"><strong>Student Mode (free, no sign-in)</strong><span>Share one link and your student opens the same activities on their own device.</span></a></li>
-    <li><a href="/"><strong>Premium collections</strong><span>180 more Cambridge-style prompts, plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>
+    <li><a href="/?from=cambridge"><strong>Premium collections</strong><span>180 more Cambridge-style prompts, plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>
   </ul>
 </section>`;
 }
@@ -184,7 +190,7 @@ function examPage(exam) {
   };
   const tasks = exam.tasks.map((t) => taskArticle(exam, t)).join('\n\n');
   const cards = exam.tasks.map((t) => `<li><a href="#${t.id}"><img src="/images/cambridge/${t.photos[0].file}.webp" width="1200" height="800" alt="" loading="lazy"><span class="card-text"><strong>Task ${t.number}: ${esc(t.theme)}</strong><span>${t.questions.map(esc).join(' ')}</span></span></a></li>`).join('');
-  return head({ title: exam.metaTitle, description: exam.metaDescription, canonicalPath: pathName, ogImage: `/images/cambridge/${first}-large.webp`, jsonld }) +
+  return head({ title: exam.metaTitle, description: exam.metaDescription, canonicalPath: pathName, ogImage: '/images/cambridge/og-cambridge.jpg', jsonld }) +
 `<body class="cam" data-exam="${exam.id}">
 ${siteHeader('exam')}
 <main class="cam-main">
@@ -251,7 +257,7 @@ function hubPage() {
   return head({
     title: 'Cambridge Speaking Part 2 photograph practice | WaffleBrain',
     description: 'Free Cambridge-style Speaking Part 2 photograph practice for B2 First and C1 Advanced, with timers, partner questions and optional guided support.',
-    canonicalPath: '/cambridge/', ogImage: `/images/cambridge/${DATA.exams[0].tasks[0].photos[0].file}-large.webp`, jsonld }) +
+    canonicalPath: '/cambridge/', ogImage: '/images/cambridge/og-cambridge.jpg', jsonld }) +
 `<body class="cam cam-hub">
 ${siteHeader('hub')}
 <main class="cam-main">

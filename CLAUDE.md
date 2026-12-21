@@ -255,3 +255,11 @@ delete, move or rename them without the owner's instruction):
   the `PRICE_ID` Netlify variable and cannot be checked from this repo; if it
   ever changes, update `collections.js` (group note) and `index.html`.
 - `sw.js` `CACHE_VERSION` is `v4`; add any new file to `PRECACHE` and bump it.
+
+## Cambridge Speaking Part 2 pages (Dec 2026)
+
+`/cambridge/` (hub), `/cambridge/b2-first-speaking-part-2/`, `/cambridge/c1-advanced-speaking-part-2/` are
+GENERATED from `data/cambridge-part2.json` by `node scripts/build-cambridge.js --publish`. Never hand-edit the
+generated HTML; change the data or the script and rebuild. Full notes: `docs/cambridge-part2.md`. Tests:
+`python tests/cambridge.py` and `node tests/checkout-metadata.js`. The pages must keep the site CSP (no inline
+script/style), use only letter shortcuts, and carry the AI-illustration acknowledgement.
