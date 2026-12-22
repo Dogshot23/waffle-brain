@@ -69,7 +69,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '/student.html'); chk('student title/description distinct from home', 'Student Mode' in pg.title() and 'Student Mode' in pg.locator('meta[name=description]').get_attribute('content'))
     c.close()
     # click-through from the home page footer and from the sidebar
-    c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.click('a.board-cam'); pg.wait_for_url('**/cambridge/'); chk('sidebar link opens Cambridge hub', pg.locator('h1').inner_text().startswith('Cambridge Speaking Part 2')); c.close()
+    c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.click('a.board-cam'); pg.wait_for_url('**/cambridge/'); chk('sidebar link opens Cambridge hub', pg.locator('h1').inner_text().startswith('Cambridge Speaking practice')); c.close()
     # payment path untouched: Cambridge links are plain, checkout body is empty (mocked), nothing stored
     c = ctx(); pg = c.new_page(); bodies = []
     def create(route): bodies.append(route.request.post_data); route.fulfill(status=200, content_type='application/json', body=json.dumps({'url': 'https://checkout.stripe.com/c/pay/mock'}))

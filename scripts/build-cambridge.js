@@ -63,11 +63,21 @@ ${JSON.stringify(jsonld, null, 2)}
 `;
 }
 
+function partNav(active, level) {
+  // Same row of speaking parts on every Cambridge page. `level` ('b2' | 'c1') picks the matching Part 2 and Part 3 pages.
+  const l = level === 'c1' ? 'c1-advanced' : 'b2-first';
+  const q = level === 'c1' ? '?level=c1' : '';
+  const items = [['p1', `/cambridge/practice/interview/${q}`, 'Part 1 interview'], ['p2', `/cambridge/${l}-speaking-part-2/`, 'Part 2 long turn'],
+    ['p3', `/cambridge/${l}-speaking-part-3/`, 'Part 3 collaborative task'], ['p4', `/cambridge/practice/discussion/${q}`, 'Part 4 discussion'], ['mock', `/cambridge/practice/mock/${q}`, 'Mock test']];
+  return `<nav class="parts-row" aria-label="Speaking parts">${items.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>\n`;
+}
+
 function siteHeader(active) {
   return `<header class="cam-top">
   <a class="cam-logo" href="/" aria-label="WaffleBrain home"><span class="logo-img" role="img" aria-label="WaffleBrain"></span></a>
   <nav class="cam-nav" aria-label="Main">
     <a href="/cambridge/"${active === 'hub' ? ' aria-current="page"' : ''}>Cambridge practice</a>
+    <a href="/cambridge/guides/">Guides</a>
     <a href="/">WaffleBrain app</a>
     <a href="/student.html">Student Mode</a>
   </nav>
@@ -198,7 +208,7 @@ ${siteHeader('exam')}
 <main class="cam-main">
 ${banner()}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">WaffleBrain</a> / <a href="/cambridge/">Cambridge practice</a> / ${esc(exam.name)}</nav>
-<h1>${esc(exam.title)}</h1>
+${partNav('p2', exam.level.toLowerCase().startsWith('c1') ? 'c1' : 'b2')}<h1>${esc(exam.title)}</h1>
 <p class="lede">${esc(exam.intro)}</p>
 
 <div class="modebar">
@@ -254,24 +264,28 @@ function hubPage() {
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'WaffleBrain', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: 'Cambridge practice', item: SITE + '/cambridge/' } ] },
-      { '@type': 'CollectionPage', name: 'Cambridge Speaking Part 2 photograph practice', url: SITE + '/cambridge/', inLanguage: 'en', isAccessibleForFree: true }
+      { '@type': 'CollectionPage', name: 'Cambridge Speaking practice: Parts 1 to 4 and mock test', url: SITE + '/cambridge/', inLanguage: 'en', isAccessibleForFree: true }
     ]
   };
   const cards = DATA.exams.map((e) => `<li class="exam-card"><a href="/cambridge/${e.slug}/"><img src="/images/cambridge/${e.tasks[0].photos[0].file}.webp" width="1200" height="800" alt="" loading="lazy"><span class="card-text"><strong>${esc(e.name)} Speaking Part 2</strong><span>${esc(e.intro)}</span><span class="card-go">Practise now &rarr;</span></span></a></li>`).join('');
   return head({
-    title: 'Cambridge Speaking Part 2 photograph practice | WaffleBrain',
-    description: 'Free Cambridge-style Speaking Part 2 photograph practice for B2 First and C1 Advanced, with timers, partner questions and optional guided support.',
+    title: 'Cambridge Speaking Practice, Parts 1 to 4 | WaffleBrain',
+    description: 'Free Cambridge-style Speaking practice for B2 First and C1 Advanced: interview, photograph tasks, collaborative tasks, discussion and a mock test, with timers.',
     canonicalPath: '/cambridge/', ogImage: '/images/cambridge/og-cambridge.jpg', jsonld }) +
 `<body class="cam cam-hub">
 ${siteHeader('hub')}
 <main class="cam-main">
 ${banner()}
-<h1>Cambridge Speaking Part 2: photograph practice</h1>
-<p class="lede">Free, exam-style photograph tasks for B2 First and C1 Advanced. Choose an exam, then use <strong>Exam practice</strong> for a clean timed task or <strong>Guided practice</strong> for useful language, a plan and teacher notes. Works on a shared screen in an online lesson, and students can open the same task on their own device.</p>
+<h1>Cambridge Speaking practice: all four parts and a mock test</h1>
+<p class="lede">Free, exam-style speaking practice for B2 First and C1 Advanced: the interview (Part 1), photograph long turns (Part 2), collaborative tasks (Part 3), discussion (Part 4) and a full mock test. Start with <strong>Part 2</strong> below, or jump straight to any part. Choose an exam, then use <strong>Exam practice</strong> for a clean timed task or <strong>Guided practice</strong> for useful language, a plan and teacher notes. Works on a shared screen in an online lesson, and students can open the same task on their own device.</p>
+${partNav('', 'b2')}<h2 id="p2-h">Speaking Part 2: photograph long turn</h2>
 <ul class="exam-cards">${cards}</ul>
 <section class="part3-cards" aria-labelledby="p3-h"><h2 id="p3-h">Speaking Part 3: collaborative task</h2>
 <p>Discuss a question and five ideas with a partner, then decide together. Reading timer, 2-minute discussion and 1-minute decision included.</p>
 <ul class="exam-cards"><li class="exam-card"><a href="/cambridge/b2-first-speaking-part-3/"><span class="card-text"><strong>B2 First Speaking Part 3</strong><span>Four Cambridge-style tasks with a question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-part-3/"><span class="card-text"><strong>C1 Advanced Speaking Part 3</strong><span>Four Cambridge-style tasks with a central question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li></ul></section>
+<section class="part3-cards" aria-labelledby="p14-h"><h2 id="p14-h">Part 1, Part 4 and the mock test</h2>
+<p>Interview and discussion questions for both exams, and a full practice speaking test for a pair of candidates.</p>
+<ul class="exam-cards"><li class="exam-card"><a href="/cambridge/practice/interview/"><span class="card-text"><strong>Speaking Part 1: interview</strong><span>Personal questions by theme, with follow-up prompts and a 2-minute timer.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/discussion/"><span class="card-text"><strong>Speaking Part 4: discussion</strong><span>Discussion questions, including sets that follow each Part 3 task.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/mock/"><span class="card-text"><strong>Mock speaking test</strong><span>Parts 1 to 4 in order, with timers and a practice sheet.</span><span class="card-go">Start a mock test &rarr;</span></span></a></li></ul></section>
 <section class="how"><h2>Two ways to practise</h2>
 <ul><li><strong>Exam practice:</strong> photographs, the written question, a one-minute timer and a partner follow-up question. Nothing else on screen.</li>
 <li><strong>Guided practice:</strong> the same task, with an optional plan, useful expressions, vocabulary, ideas for when you run out of things to say, and teacher guidance. It sits below the task and is collapsed until you open it.</li></ul>

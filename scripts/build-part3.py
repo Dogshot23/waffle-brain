@@ -39,6 +39,15 @@ LEVELS = {
 }
 
 
+def part_nav(key):
+    l = 'c1-advanced' if key == 'c1' else 'b2-first'
+    q = '?level=c1' if key == 'c1' else ''
+    items = [('/cambridge/practice/interview/' + q, 'Part 1 interview', False), (f'/cambridge/{l}-speaking-part-2/', 'Part 2 long turn', False),
+             (f'/cambridge/{l}-speaking-part-3/', 'Part 3 collaborative task', True), ('/cambridge/practice/discussion/' + q, 'Part 4 discussion', False),
+             ('/cambridge/practice/mock/' + q, 'Mock test', False)]
+    return '<nav class="parts-row" aria-label="Speaking parts">' + ''.join(f'<a href="{h}"' + (' aria-current="page"' if cur else '') + f'>{t}</a>' for h, t, cur in items) + '</nav>'
+
+
 def head(L, path):
     jsonld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -121,6 +130,7 @@ def page(key):
 </header>
 <main class="cam-main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">WaffleBrain</a> / <a href="/cambridge/">Cambridge practice</a> / {esc(L['long'])}</nav>
+{part_nav(key)}
 <h1>{esc(L['long'])}: collaborative task practice</h1>
 
 <div class="toolbar">

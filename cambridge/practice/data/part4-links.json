@@ -1,0 +1,78 @@
+{
+ "schema": "wb-part4-links-v1",
+ "note": "2-4 Part 4 style discussion questions for each Part 3 task id (see /cambridge/part3/part3-tasks.json). Each follows the Part 3 theme and moves from the specific situation to wider opinion. Original; not Cambridge material.",
+ "links": {
+  "b2-01": {
+   "theme": "Starting at a new school",
+   "questions": [
+    "What do you think is the hardest part of starting at a new school or a new workplace?",
+    "Is it easier to make friends at school or at work? Why?",
+    "How important is it to learn about the culture of a place before you go to live or study there?",
+    "What can local people do to make newcomers feel welcome?"
+   ]
+  },
+  "b2-02": {
+   "theme": "Travelling to work",
+   "questions": [
+    "Why do some people prefer to drive even for short journeys?",
+    "What could your town do to make public transport more attractive?",
+    "Do you think more people will cycle to work in the future? Why, or why not?",
+    "How might the way people travel to work change over the next twenty years?"
+   ]
+  },
+  "b2-03": {
+   "theme": "Young people and free time",
+   "questions": [
+    "Why is it important for young people to have places to meet outside school?",
+    "Is it better for young people to try new activities or to stick with ones they know?",
+    "Do you think young people today have enough free time? Why, or why not?",
+    "Why might young people want to give some of their time to help others?"
+   ]
+  },
+  "b2-04": {
+   "theme": "Waste and the environment",
+   "questions": [
+    "Why is it sometimes difficult for people to reduce the amount of waste they produce?",
+    "Who should do more to protect the environment, individuals or governments?",
+    "Do you think young people care more about the environment than older people?",
+    "Would you pay more for products that are better for the environment?"
+   ]
+  },
+  "c1-01": {
+   "theme": "Traditions and heritage",
+   "questions": [
+    "To what extent does tourism help or harm local cultures?",
+    "Is it important for young people to learn about the history of their area? Why?",
+    "Do traditions have a place in a modern society, or do they hold progress back?",
+    "How has technology changed the way we preserve the past?"
+   ]
+  },
+  "c1-02": {
+   "theme": "Working from home and city life",
+   "questions": [
+    "Do you think working from home is better for everyone? Why, or why not?",
+    "How might cities need to change if fewer people commute?",
+    "What skills do people need to work well without supervision?",
+    "Is the line between work and private life becoming less clear?"
+   ]
+  },
+  "c1-03": {
+   "theme": "Education and the world of work",
+   "questions": [
+    "To what extent should schools prepare students for specific jobs?",
+    "How do you think the world of work will change over the next twenty years?",
+    "Is it better to study what you enjoy or what will lead to a good job?",
+    "What can employers do to support young people at the start of their careers?"
+   ]
+  },
+  "c1-04": {
+   "theme": "Public spaces and community",
+   "questions": [
+    "Who should decide how public spaces are used?",
+    "Do you think people spend enough time outdoors in cities? Why, or why not?",
+    "How can a city make sure that no group feels left out of public life?",
+    "Does art in public places have a real impact on people's lives?"
+   ]
+  }
+ }
+}

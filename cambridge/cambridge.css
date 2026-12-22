@@ -193,3 +193,9 @@ body.present-open .task:not(.presenting) { display: none; }
   .timer-controls .seg { justify-content: stretch; }
   .timer-controls .seg-btn { flex: 1; }
 }
+
+/* Row of speaking parts (Part 1 to 4, mock test) shown on every Cambridge practice page */
+.parts-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.parts-row a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.parts-row a:hover { background: var(--chip); }
+.parts-row a[aria-current="page"] { background: var(--seg-on); color: var(--seg-on-ink); border-color: transparent; }

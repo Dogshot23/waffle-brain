@@ -1,0 +1,546 @@
+{
+ "schema": "wb-practice-questions-v1",
+ "note": "Original practice questions written for WaffleBrain, based on the reviewed prototype bank (C1 Part 1 review 22 Dec 2026). Not official Cambridge material. p1 = personal, accessible interview questions. p4 = discussion questions. Part 4 questions linked to a Part 3 task live in part4-links.json.",
+ "themes": [
+  {
+   "id": "home",
+   "label": "Home and daily life",
+   "b2": {
+    "p1": [
+     "Where do you live, and what do you like about it?",
+     "What does a normal weekday look like for you?",
+     "Tell me about the place you would most like to live in one day.",
+     "Who do you spend most of your free time with?",
+     "What is one thing about your neighbourhood you would change?"
+    ],
+    "p4": [
+     "Do you think it is better to live in a big city or a small town? Why?",
+     "How have people's daily lives changed in the last twenty years?",
+     "What makes a place feel like home?"
+    ],
+    "words": [
+     "a quiet / lively area",
+     "within walking distance",
+     "it feels like home",
+     "I'd like to move to ...",
+     "the neighbours are friendly"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "What is it like to live where you live, and what keeps you there?",
+     "How has the area where you live changed since you first got to know it?",
+     "Is there a particular place in your town or city that means a lot to you?",
+     "Would you say you are happier in a busy place or a quiet one?"
+    ],
+    "p4": [
+     "To what extent does where we live shape the kind of person we become?",
+     "Some people say modern life is too fast. How far would you agree?",
+     "What are the advantages and drawbacks of people moving to cities for work?"
+    ],
+    "words": [
+     "a real sense of community",
+     "it has changed beyond recognition",
+     "the pace of life",
+     "what keeps me here is ...",
+     "a city that never sleeps"
+    ]
+   }
+  },
+  {
+   "id": "study-work",
+   "label": "Study and work",
+   "b2": {
+    "p1": [
+     "What are you studying, or what do you do for work?",
+     "What do you enjoy most about it?",
+     "What would your ideal job be?",
+     "How did you decide what to study?",
+     "What skill would you like to improve this year?"
+    ],
+    "p4": [
+     "Do you think it is more important to enjoy your job or to earn a lot of money?",
+     "What qualities does a good boss need?",
+     "How can people find a good balance between work and free time?"
+    ],
+    "words": [
+     "I'm in my second year of ...",
+     "I get on well with ...",
+     "a good balance",
+     "I'm hoping to ...",
+     "it can be stressful"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "What do you do, and what is it that you find most satisfying about it?",
+     "How would you describe a typical day in your working or study life?",
+     "Where would you like your work or studies to take you over the next few years?",
+     "In what ways is your working or study life different from what you expected?"
+    ],
+    "p4": [
+     "How far is a university degree necessary for a successful career?",
+     "Should employers be responsible for the wellbeing of their staff?",
+     "In what ways might automation change the jobs people do?"
+    ],
+    "words": [
+     "what I find rewarding is ...",
+     "a steep learning curve",
+     "it's not what I had in mind",
+     "a sense of purpose",
+     "I'd like to progress to ..."
+    ]
+   }
+  },
+  {
+   "id": "free-time",
+   "label": "Free time and hobbies",
+   "b2": {
+    "p1": [
+     "What do you like doing in your free time?",
+     "Is there a hobby you would like to try?",
+     "How do you usually relax after a busy day?",
+     "Do you prefer spending free time alone or with others?",
+     "What did you do last weekend?"
+    ],
+    "p4": [
+     "Why do some people prefer active hobbies and others quiet ones?",
+     "Is it important for everyone to have a hobby? Why?",
+     "How do hobbies change as people get older?"
+    ],
+    "words": [
+     "I'm quite keen on ...",
+     "I take part in ...",
+     "it helps me relax",
+     "I do it now and then",
+     "I'd love to give ... a try"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "How do you tend to spend your free time, and what do you get out of it?",
+     "Is there an interest or hobby you have stuck with for a long time? How did it start?",
+     "Can you tell me about something you did recently that you really enjoyed?",
+     "What would be your ideal way of spending a free weekend?"
+    ],
+    "p4": [
+     "Does leisure time have the same value for everyone in society?",
+     "To what extent has technology changed the way we spend our free time?",
+     "Is it right to expect people to be productive even in their hobbies?"
+    ],
+    "words": [
+     "I've stuck with it for years",
+     "it's my way of switching off",
+     "I got into it by chance",
+     "it gives me a sense of achievement",
+     "make the most of my weekends"
+    ]
+   }
+  },
+  {
+   "id": "travel",
+   "label": "Travel and holidays",
+   "b2": {
+    "p1": [
+     "Where did you go on your last holiday?",
+     "Do you prefer holidays by the sea or in a city?",
+     "What is the most interesting place you have visited?",
+     "How do you usually travel when you go away?",
+     "Where would you like to go next?"
+    ],
+    "p4": [
+     "Does travelling make people more open-minded? Why?",
+     "What are the advantages and disadvantages of package holidays?",
+     "How can tourism harm the places people visit?"
+    ],
+    "words": [
+     "it was a long journey",
+     "we stayed in ...",
+     "the weather was ...",
+     "I'd recommend it",
+     "I'd like to go back"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "Can you tell me about a trip that stayed with you, and why it did?",
+     "When you travel, do you like to plan everything or leave room for surprises?",
+     "Where would you most like to go in the next few years, and what draws you there?",
+     "If a friend visited your area for the first time, what would you want them to see?"
+    ],
+    "p4": [
+     "Is it more valuable to know one place deeply or to visit many?",
+     "To what extent can tourism be both a benefit and a burden for local communities?",
+     "Will virtual experiences ever replace real travel?"
+    ],
+    "words": [
+     "off the beaten track",
+     "it left a lasting impression",
+     "I'd rather leave room for surprises",
+     "a place steeped in history",
+     "broaden your horizons"
+    ]
+   }
+  },
+  {
+   "id": "tech",
+   "label": "Technology and media",
+   "b2": {
+    "p1": [
+     "How often do you use your phone, and what for?",
+     "Do you prefer reading news online or in print?",
+     "Which app or website could you not live without?",
+     "How did you learn to use the technology you use every day?",
+     "Do you watch films and series in English?"
+    ],
+    "p4": [
+     "Do you think people spend too much time on their phones? Why?",
+     "How has the internet changed the way people learn?",
+     "Is it a good idea for children to have their own phones?"
+    ],
+    "words": [
+     "I use it for ...",
+     "I can't live without ...",
+     "it saves time",
+     "I spend too long on ...",
+     "it keeps me in touch"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "Which piece of technology could you least easily do without, and what do you use it for?",
+     "How is the way you communicate with people different from when you were younger?",
+     "Do you prefer to read, watch or listen to the news, and why?",
+     "Have you found any app or website that has made something easier for you?"
+    ],
+    "p4": [
+     "How far should social media companies be responsible for what appears on their platforms?",
+     "In what ways might constant connectivity affect concentration and relationships?",
+     "Do you think we can trust information we find online? What should we do about it?"
+    ],
+    "words": [
+     "I rely on it for ...",
+     "it has transformed the way I ...",
+     "I try not to be glued to my screen",
+     "it makes life considerably easier",
+     "a double-edged sword"
+    ]
+   }
+  },
+  {
+   "id": "health",
+   "label": "Health and food",
+   "b2": {
+    "p1": [
+     "What do you usually have for breakfast?",
+     "Do you like cooking? Why, or why not?",
+     "How do you stay healthy?",
+     "Tell me about a meal you really enjoyed recently.",
+     "Do you eat differently at weekends?"
+    ],
+    "p4": [
+     "Why do some people find it difficult to eat healthily?",
+     "Should schools control what children eat? Why or why not?",
+     "Is it better to exercise alone or with other people?"
+    ],
+    "words": [
+     "I try to eat well",
+     "I go for a run / a walk",
+     "it's good for you",
+     "I'm not much of a cook",
+     "it was delicious"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "What do you do to look after yourself, and how well does it work?",
+     "What helps you to switch off after a demanding day?",
+     "Would you describe yourself as a morning person or a night person? How does it affect your life?",
+     "Tell me about a meal you remember particularly well."
+    ],
+    "p4": [
+     "To what extent is it governments' job to encourage healthier lifestyles?",
+     "How far do traditions around food matter in a globalised world?",
+     "Does the pressure to look after our health sometimes cause more stress than it removes?"
+    ],
+    "words": [
+     "I make a point of ...",
+     "it helps me unwind",
+     "a balanced lifestyle",
+     "it's a question of habit",
+     "a meal that brings back memories"
+    ]
+   }
+  },
+  {
+   "id": "environment",
+   "label": "Environment",
+   "b2": {
+    "p1": [
+     "Do you do anything to help the environment at home?",
+     "What kind of weather do you like best?",
+     "Is there a park or natural place near you that you enjoy?",
+     "How do you usually get around your town?",
+     "Have you ever taken part in a clean-up or planting event?"
+    ],
+    "p4": [
+     "Who is more responsible for protecting the environment: ordinary people or governments?",
+     "What can cities do to reduce traffic and pollution?",
+     "Do you think people will change their habits for the environment? Why or why not?"
+    ],
+    "words": [
+     "recycle / reuse",
+     "reduce waste",
+     "public transport",
+     "I try to save energy",
+     "it's important to protect ..."
+    ]
+   },
+   "c1": {
+    "p1": [
+     "Is there a natural place near where you live that you feel attached to?",
+     "What do you do in daily life that is good for the environment, and what could you do better?",
+     "How have the seasons or the weather affected the way you live?",
+     "Have you ever changed a habit because of something you learned about the environment?"
+    ],
+    "p4": [
+     "Does individual action make any real difference to global environmental problems?",
+     "To what extent should economic growth be limited to protect nature?",
+     "How might attitudes to the environment differ between generations?"
+    ],
+    "words": [
+     "a smaller carbon footprint",
+     "I've made a conscious effort to ...",
+     "I'm deeply attached to ...",
+     "the changing seasons",
+     "it's a matter of habit"
+    ]
+   }
+  },
+  {
+   "id": "people",
+   "label": "People and relationships",
+   "b2": {
+    "p1": [
+     "Who is someone you admire, and why?",
+     "How often do you see your friends?",
+     "What makes someone a good friend?",
+     "Do you prefer to meet in person or to call and message?",
+     "Tell me about someone who has helped you."
+    ],
+    "p4": [
+     "How important is it to keep in touch with old friends?",
+     "Do you think older and younger people have enough in common to be good friends?",
+     "What can people do to make new friends in a new place?"
+    ],
+    "words": [
+     "we have a lot in common",
+     "she's always there for me",
+     "we keep in touch",
+     "I've known him for years",
+     "he's very supportive"
+    ]
+   },
+   "c1": {
+    "p1": [
+     "Tell me about someone you spend a lot of time with and what makes that work.",
+     "How do you keep in touch with people who live far away?",
+     "What was your family life like when you were growing up?",
+     "What do you appreciate most in a good friend?"
+    ],
+    "p4": [
+     "How has technology altered the nature of friendship?",
+     "To what extent do our friends influence the decisions we make?",
+     "Is it more important to be liked or to be respected?"
+    ],
+    "words": [
+     "we're on the same wavelength",
+     "someone I can count on",
+     "we've drifted apart",
+     "it works because we ...",
+     "grew up surrounded by ..."
+    ]
+   }
+  }
+ ],
+ "support": {
+  "b2": {
+   "p1": {
+    "tips": [
+     "Answer the question, then add a reason or an example. One word is not enough.",
+     "Speak to the examiner and look at them, not at the floor.",
+     "If you need a moment: \"Let me think ...\" is fine. Long silences are not.",
+     "Keep personal questions personal: talk about your own life."
+    ],
+    "language": {
+     "Giving a reason": [
+      "I like it because ...",
+      "The main reason is ...",
+      "That's why I ..."
+     ],
+     "Adding an example": [
+      "For example, ...",
+      "Last week, I ...",
+      "Usually, I ..."
+     ],
+     "Buying a little time": [
+      "Let me think ...",
+      "That's a good question.",
+      "Well, I'd say ..."
+     ],
+     "Talking about the future": [
+      "I'd like to ...",
+      "I'm hoping to ...",
+      "One day, I might ..."
+     ]
+    }
+   },
+   "p4": {
+    "tips": [
+     "Give your opinion and a reason, then add an example.",
+     "Listen to your partner. React to what they said before you add your own idea.",
+     "You may disagree politely. Give a reason.",
+     "Do not wait to be asked: join in when it is natural."
+    ],
+    "language": {
+     "Giving an opinion": [
+      "In my opinion, ...",
+      "I tend to think that ...",
+      "As far as I'm concerned, ..."
+     ],
+     "Agreeing": [
+      "I agree with you on that.",
+      "That's a good point.",
+      "I think so too, because ..."
+     ],
+     "Disagreeing politely": [
+      "I see what you mean, but ...",
+      "I'm not sure I agree, because ...",
+      "That may be true, however ..."
+     ],
+     "Comparing ideas": [
+      "On the one hand ... on the other hand ...",
+      "It depends on ...",
+      "Both have advantages, but ..."
+     ],
+     "Asking your partner": [
+      "What do you think?",
+      "How about you?",
+      "Would you agree?"
+     ]
+    }
+   }
+  },
+  "c1": {
+   "p1": {
+    "tips": [
+     "Develop each answer: a reason, a contrast or a change over time.",
+     "Vary your vocabulary naturally. Do not memorise long speeches.",
+     "Keep it personal and conversational, not a lecture.",
+     "Pause naturally to think, then answer fully."
+    ],
+    "language": {
+     "Developing an answer": [
+      "What I particularly like is ...",
+      "The thing is, ...",
+      "To be more specific, ..."
+     ],
+     "Contrasting": [
+      "Although I ..., I'd say ...",
+      "It used to be ..., but now ...",
+      "On the whole, ... though ..."
+     ],
+     "Time and change": [
+      "Over the past few years, ...",
+      "When I was younger, ...",
+      "These days, ..."
+     ],
+     "Gaining a moment": [
+      "That's an interesting question ...",
+      "Let me put it this way: ...",
+      "I suppose ..."
+     ]
+    }
+   },
+   "p4": {
+    "tips": [
+     "Go beyond your first idea: add a reason, a counter-point or a consequence.",
+     "Respond to your partner's point, then develop it or challenge it politely.",
+     "Use hedging when you are not certain: it may well be ..., I'd imagine ...",
+     "Keep the discussion balanced: share the time with your partner."
+    ],
+    "language": {
+     "Hedging": [
+      "It may well be that ...",
+      "I'd imagine that ...",
+      "To some extent, ..."
+     ],
+     "Conceding and challenging": [
+      "I take your point, but ...",
+      "That may be so; nevertheless, ...",
+      "I'd see it slightly differently, because ..."
+     ],
+     "Developing": [
+      "Which brings me to ...",
+      "That would also mean that ...",
+      "A knock-on effect of that is ..."
+     ],
+     "Evaluating": [
+      "On balance, ...",
+      "The key issue here is ...",
+      "It largely depends on whether ..."
+     ],
+     "Involving your partner": [
+      "I'd be interested to hear what you think.",
+      "Would you say the same?",
+      "How far do you agree?"
+     ]
+    }
+   }
+  }
+ },
+ "followUps": {
+  "b2": [
+   "Why?",
+   "Can you give me an example?",
+   "And what about you, {other}?",
+   "Tell me a bit more about that.",
+   "Is that the same for you, {other}?"
+  ],
+  "c1": [
+   "What makes you say that?",
+   "How far is that true for you, {other}?",
+   "Could you say a little more about that?",
+   "Has that always been the case?",
+   "{other}, would you add anything to that?"
+  ]
+ },
+ "openers": {
+  "b2": [
+   "Where are you from, {name}?",
+   "Where do you live now, {name}?",
+   "Do you work or are you a student, {name}?"
+  ],
+  "c1": [
+   "Where are you from, {name}, and what do you do there?",
+   "How long have you been living in your current home, {name}?",
+   "What do you do, {name}: do you work or study?"
+  ]
+ },
+ "selfAssessment": {
+  "b2": [
+   "I answered the question directly.",
+   "I gave at least one reason or example.",
+   "I spoke without very long pauses.",
+   "I used a variety of words and grammar, not only simple ones.",
+   "I looked at (or spoke to) my partner or the examiner."
+  ],
+  "c1": [
+   "I answered the question directly and developed my point.",
+   "I gave a reason, an example or a contrast.",
+   "I spoke fluently, with only natural pauses.",
+   "I used some less common vocabulary or structures accurately.",
+   "I linked my ideas clearly (for example: although, which means, as a result)."
+  ]
+ }
+}
