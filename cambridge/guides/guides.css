@@ -121,3 +121,6 @@ body.guide-hub main p { max-width: 70ch; }
 /* buttons inside cta cards sit on a light ticket in both themes */
 .guide .cta .btn { color: var(--navy); border-color: rgba(14, 35, 71, .45); }
 .guide .cta .btn.primary { border-color: var(--gold); }
+
+/* QA fix: muted text inside the cream example card was unreadable on the dark theme */
+.example .small { color: var(--ticket-ink); }

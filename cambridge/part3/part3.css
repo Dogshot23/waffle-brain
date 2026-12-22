@@ -79,3 +79,7 @@ body.present-open main.cam-main > .present-host { display: block; }
 }
 .is-present .timer-time, .present-wrap:fullscreen .timer-time { font-size: clamp(56px, 8vw, 110px); }
 
+
+/* QA fix: stop the task selector overflowing very narrow (320px) screens */
+.lab-controls label { flex-wrap: wrap; max-width: 100%; }
+.lab-controls select { min-width: 0; max-width: 100%; }
