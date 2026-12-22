@@ -17,7 +17,7 @@ html[data-theme="dark"] {
   --seg-on: #FFF6DD; --seg-on-ink: #0E2347;
   --ticket: #FFF6DD; --ticket-ink: #0E2347; --tk-shadow: 0 14px 26px -16px rgba(0, 0, 0, .6);
   --grid: rgba(255, 246, 221, 0.042); --focus: #F5B531; --accent-text: #BDAAF5;
-  --logo: url("/images/logo-clean-light.png");
+  --logo: url("/images/logo-clean-light.webp");
 }
 html[data-theme="light"] {
   --page: #F6EDD6; --ink: #0E2347; --muted: #46506E;
@@ -26,7 +26,7 @@ html[data-theme="light"] {
   --seg-on: #0E2347; --seg-on-ink: #FFF6DD;
   --ticket: #FFFDF4; --ticket-ink: #0E2347; --tk-shadow: 0 10px 22px -14px rgba(14, 35, 71, .45);
   --grid: rgba(14, 35, 71, 0.035); --focus: #0E2347; --accent-text: #5B3FA8;
-  --logo: url("/images/logo-clean.png");
+  --logo: url("/images/logo-clean.webp");
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }

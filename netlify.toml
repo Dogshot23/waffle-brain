@@ -64,3 +64,17 @@
   to = "/404"
   status = 404
   force = true
+
+# Caching. ONLY self-hosted fonts and images are cached by browsers; everything else (HTML, JS, CSS, data, the service
+# worker, and the Stripe checkout functions under /.netlify/functions/) keeps Netlify's default of "check with the server
+# every time", so an edit goes live at once and payment code and responses are never kept by the browser.
+# Fonts: 30 days. Images: 1 day, then refreshed in the background for up to a week. If you ever replace a picture
+# under the same file name, a visitor may still see the old one for up to a day.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

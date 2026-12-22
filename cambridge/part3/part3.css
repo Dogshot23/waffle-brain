@@ -83,3 +83,13 @@ body.present-open main.cam-main > .present-host { display: block; }
 /* QA fix: stop the task selector overflowing very narrow (320px) screens */
 .lab-controls label { flex-wrap: wrap; max-width: 100%; }
 .lab-controls select { min-width: 0; max-width: 100%; }
+
+/* Static task list (crawlable without JavaScript) */
+.task-static { border-left: 4px solid var(--ac); padding: 4px 0 4px 14px; margin: 14px 0; }
+.task-static h3 { margin: 0 0 4px; font-size: 17px; }
+.task-static p { margin: 4px 0; }
+.task-static ul { margin: 4px 0 4px 20px; padding: 0; }
+
+/* Reserve the ring height before the task is drawn by script, so the page below it does not jump (layout shift). */
+.ring { min-height: 240px; }
+@media (max-width: 700px) { .ring { min-height: 470px; } }

@@ -48,7 +48,9 @@ chk('privacy mentions tab-only practice mode', 'Exam or Guided practice' in get(
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=EXE) if EXE else p.chromium.launch()
-    def ctx(w=1440, h=900, **kw): return b.new_context(viewport={'width': w, 'height': h}, service_workers='block', **kw)
+    def ctx(w=1440, h=900, **kw):
+        kw.setdefault('bypass_csp', bool(os.environ.get('BYPASS_CSP')))   # only so the test can poll with wait_for_function
+        return b.new_context(viewport={'width': w, 'height': h}, service_workers='block', **kw)
     # homepage / student navigation
     for page in ('/index.html', '/student.html'):
         c = ctx(); pg = c.new_page(); pg.goto(BASE + page); pg.wait_for_timeout(700)

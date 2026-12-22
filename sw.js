@@ -15,7 +15,7 @@
 //  change here (network-first always fetches them).
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v9';
 const CACHE = `wafflebrain-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -41,8 +41,8 @@ const PRECACHE = [
   'fonts/fraunces-latin-ext.woff2',
   'fonts/plus-jakarta-sans-latin.woff2',
   'fonts/plus-jakarta-sans-latin-ext.woff2',
-  'images/logo-clean.png',
-  'images/logo-clean-light.png',
+  'images/logo-clean.webp',
+  'images/logo-clean-light.webp',
   'images/favicon.ico',
   'images/icon-192.png',
   'images/icon-512.png',

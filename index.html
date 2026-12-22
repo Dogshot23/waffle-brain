@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>WaffleBrain — Free speaking prompts for online English lessons</title>
-<meta name="description" content="Free speaking prompts for online ESL teachers: 2,300+ conversation-starting Waffles for General English, Business, Kids, IELTS, Cambridge, Travel, Debate, Medical, Hospitality and Conversation Club, at three levels from A1 to B2+.">
+<meta name="description" content="Free speaking prompts for online ESL teachers: 2,300+ Waffles across ten collections, from General English to IELTS and Cambridge, at levels A1 to B2+.">
 <link rel="canonical" href="https://wafflebrain.com/">
 <!-- Link previews (Facebook, WhatsApp, LinkedIn, X/Twitter) -->
 <meta property="og:type" content="website">
@@ -95,6 +95,9 @@
   ]
 }
 </script>
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/waffles.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -144,7 +147,9 @@
       </div>
     </header>
 
-    <div class="intro" id="intro" hidden>
+    <noscript><p class="footer-about">WaffleBrain needs JavaScript to show its speaking prompts. You can read what each free collection contains on the <a href="/speaking-prompts/">speaking prompt collections</a> page, or try the <a href="/cambridge/">Cambridge Speaking practice</a> pages.</p></noscript>
+
+    <div class="intro" id="intro">
       <p><strong>Never run out of things to talk about.</strong> <span id="intro-count">2,395</span> levelled English conversation prompts. No preparation. No sign-up.</p>
       <button type="button" id="intro-close" aria-label="Dismiss introduction">✕</button>
     </div>
@@ -209,7 +214,7 @@
 
     <footer>Press <kbd>Space</kbd> for next prompt
       <p class="footer-about">Free speaking prompts for online English lessons: choose a collection and level, press Space, and your student has something to talk about. Students can use the same prompts in <a href="student.html">Student Mode</a>, free and with no sign-in.</p>
-      <p class="footer-more">Teacher? More free tools: <a href="/cambridge/">Cambridge Speaking Part 2 photo practice</a> (B2 First and C1 Advanced) &middot; <a href="https://www.freerangetutors.com/speaking-card-maker/">Speaking Card Maker</a> (printable speaking cards) &middot; <a href="https://www.freerangetutors.com/teaching-ideas/">Teaching Ideas</a> from <a href="https://www.freerangetutors.com/">Free Range Tutors</a> &middot; <a href="privacy.html">Privacy</a></p>
+      <p class="footer-more">Teacher? More free tools: <a href="/cambridge/">Cambridge Speaking practice</a> (B2 First and C1 Advanced) &middot; <a href="/speaking-prompts/">What is in the free collections</a> &middot; <a href="/cambridge/guides/">Speaking guides</a> &middot; <a href="https://www.freerangetutors.com/speaking-card-maker/">Speaking Card Maker</a> (printable speaking cards) &middot; <a href="https://www.freerangetutors.com/teaching-ideas/">Teaching Ideas</a> from <a href="https://www.freerangetutors.com/">Free Range Tutors</a> &middot; <a href="privacy.html">Privacy</a></p>
     </footer>
   </main>
 

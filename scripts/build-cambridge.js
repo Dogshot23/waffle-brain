@@ -51,6 +51,8 @@ ${PUBLISH ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<meta prop
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 2)}
 </script>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/cambridge/cambridge.css">

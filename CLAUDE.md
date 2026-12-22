@@ -263,3 +263,12 @@ GENERATED from `data/cambridge-part2.json` by `node scripts/build-cambridge.js -
 generated HTML; change the data or the script and rebuild. Full notes: `docs/cambridge-part2.md`. Tests:
 `python tests/cambridge.py`. The pages must keep the site CSP (no inline
 script/style), use only letter shortcuts, and carry the AI-illustration acknowledgement.
+
+## Technical SEO release (Dec 2026)
+
+Notes: `docs/technical-seo-release.md`. Tests: `tests/seo_release.py`, `tests/seo_nojs.py`, `tests/seo_layout_shift.py`.
+- `/speaking-prompts/` is GENERATED: `python scripts/build-speaking-prompts.py`. Never hand-edit it.
+- The Part 3 pages list their tasks as plain HTML (built by `scripts/build-part3.py`); teacher notes stay out of that list.
+- `netlify.toml` caches ONLY `/fonts/*` and `/images/*`. Never add header rules for HTML, JS, JSON, `sw.js` or `/.netlify/functions/`.
+- Fonts use `font-display: optional` for the two preloaded files (no layout shift). The prompt data file is preloaded in `index.html` and `student.html`.
+- Logos are WebP (`images/logo-clean*.webp`); `sw.js` is at `v9`.

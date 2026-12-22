@@ -14,6 +14,7 @@
     if (saved === 'light' || saved === 'dark') theme = saved;
   } catch (e) { /* storage unavailable: stay dark */ }
   root.setAttribute('data-theme', theme);
+  try { if (localStorage.getItem('wb_intro_dismissed') === '1') root.setAttribute('data-intro-dismissed', ''); } catch (e) { /* show the introduction */ }
   try {
     if (/[?&]view=compact(&|$)/.test(location.search)) sessionStorage.setItem('wb_view', 'compact');
     if (sessionStorage.getItem('wb_view') === 'compact') root.setAttribute('data-view', 'compact');

@@ -30,7 +30,7 @@ html[data-theme="dark"] {
   --select-bg: #FFF6DD;  --select-ink: #0E2347;
   --grid: rgba(255, 246, 221, 0.042);
   --focus: #F5B531;
-  --logo-compact: url("images/logo-clean-light.png");
+  --logo-compact: url("images/logo-clean-light.webp");
 }
 html[data-theme="light"] {
   color-scheme: light;
@@ -44,7 +44,7 @@ html[data-theme="light"] {
   --select-bg: #FFFDF4;  --select-ink: #0E2347;
   --grid: rgba(14, 35, 71, 0.035);
   --focus: #0E2347;
-  --logo-compact: url("images/logo-clean.png");
+  --logo-compact: url("images/logo-clean.webp");
 }
 /* Collection colours: one earthy family, tuned to sit with navy, cream, gold and coral.
    All "deep" values are at least 4.99:1 on cream; all "bright" values at least 7:1 on navy. */
@@ -77,6 +77,8 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
 [hidden] { display: none !important; }
+/* Dismissed introduction: theme.js sets this before first paint so the strip never shows and then jumps away. */
+html[data-intro-dismissed] .intro { display: none !important; }
 .visually-hidden, .control-label, .waffle-eyebrow {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -297,7 +299,7 @@ html[data-view="compact"] footer { display: none; }
     position: sticky; top: 0; height: 100vh; border-right: 1px solid rgba(14, 35, 71, 0.18); overflow: visible;
   }
   html:not([data-view="compact"]) .logo-link { align-self: center; margin-bottom: 4px; }
-  html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.png"); }
+  html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.webp"); }
   html:not([data-view="compact"]) .board-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 12.5px; text-align: center; opacity: .8; margin: 0 0 12px; }
   html:not([data-view="compact"]) .board-foot { display: block; margin-top: auto; padding-top: 10px; font-size: 11.5px; text-align: center; opacity: .75; }
   html:not([data-view="compact"]) .board-cam { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding: 9px 12px; border: 1.5px dashed currentColor; border-radius: 8px; text-decoration: none; color: inherit; font-size: 12px; line-height: 1.3; text-align: center; }
@@ -437,3 +439,14 @@ html[data-theme="light"] body[data-collection="kids"] { background-color: #FFF3B
 html[data-theme="dark"]  body[data-collection="kids"] { background-color: #544B17; --pat-c: #F2E6A8; --fd: .52; }
 /* The gold Next prompt button needs a clear edge on lemon yellow (gold on lemon is only about 1.7:1). */
 html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 4px 0 var(--gold-d), 0 0 0 2px var(--navy); }
+
+/* Layout-shift guard: reserve room for what the scripts draw after the page loads (level buttons and the prompt text),
+   using their usual heights, so the card and the footer do not jump when the data arrives. Not used once the content is drawn. */
+#level-seg { min-height: 46px; }
+#prompt-text:empty { min-height: 130px; }
+.waffle-text:empty { min-height: 80px; }
+@media (min-width: 1000px) {
+  html:not([data-view="compact"]) #level-seg { min-height: 44px; }
+  html:not([data-view="compact"]) #prompt-text:empty { min-height: 93px; }
+  html:not([data-view="compact"]) .waffle-text:empty { min-height: 63px; }
+}

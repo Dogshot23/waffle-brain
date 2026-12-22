@@ -77,6 +77,8 @@ def head(L, path):
 <script type="application/ld+json">
 {json.dumps(jsonld, indent=2)}
 </script>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/cambridge/cambridge.css">
@@ -86,6 +88,20 @@ def head(L, path):
 <meta name="theme-color" content="#0E2347">
 </head>
 '''
+
+
+def task_index(key):
+    # Static, crawlable list of this level's tasks: situation, question, the five ideas and the decision question.
+    # Teacher notes and the model dialogue are NOT listed here (they stay in the interactive teacher view).
+    with open(os.path.join(ROOT, 'cambridge', 'part3', 'part3-tasks.json'), encoding='utf-8') as f:
+        tasks = [x for x in json.load(f)['tasks'] if x['level'] == key]
+    out = []
+    for x in tasks:
+        ideas = ''.join(f'<li>{esc(o)}</li>' for o in x['options'])
+        out.append(f'<article class="task-static"><h3>{esc(x["title"])} <span class="small">({esc(x["theme"])})</span></h3>'
+                   f'<p>{esc(x["context"])}</p><p><strong>Discuss:</strong> {esc(x["question"])}</p><ul>{ideas}</ul>'
+                   f'<p><strong>Then decide:</strong> {esc(x["decision"])}</p></article>')
+    return ''.join(out)
 
 
 def page(key):
@@ -125,7 +141,7 @@ def page(key):
 <section class="present-wrap" id="stage" aria-labelledby="task-title">
   <header>
     <p class="eyebrow" id="task-eyebrow">Task</p>
-    <h2 id="task-title">Loading...</h2>
+    <h2 id="task-title">Practice task</h2>
   </header>
   <ol class="phase-steps" id="phase-steps" aria-label="Phases">
     <li data-phase="prep">1. Read</li><li data-phase="discuss">2. Discuss</li><li data-phase="decide">3. Decide</li>
@@ -152,6 +168,12 @@ def page(key):
   <h2 id="how-h">How {esc(L['long'])} works</h2>
   <ul>{facts}</ul>
   <p class="small">These are Cambridge-style tasks written for practice. Exact wording and timing in the real exam may differ. Read the full <a href="{L['guide']}">{esc(L['long'])} guide</a>, or practise the long turn first with <a href="{L['part2']}">{esc(L['name'])} Speaking Part 2</a>.</p>
+</section>
+
+<section class="not-in-present" aria-labelledby="set-h">
+  <h2 id="set-h">Tasks in this set</h2>
+  <p class="small">Original practice tasks written for WaffleBrain. Choose any of them from the Task menu in the practice area above.</p>
+  {task_index(key)}
 </section>
 
 <section class="not-in-present" aria-labelledby="share-h">
