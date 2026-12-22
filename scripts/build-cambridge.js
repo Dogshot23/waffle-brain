@@ -90,7 +90,7 @@ function moreStrip() {
 function footer() {
   return `<footer class="cam-foot">
   <p class="ack">${esc(DATA.acknowledgement)}</p>
-  <p><a href="/">WaffleBrain</a> &middot; <a href="/cambridge/">Cambridge practice</a> &middot; <a href="/privacy.html">Privacy</a></p>
+  <p><a href="/">WaffleBrain</a> &middot; <a href="/cambridge/">Cambridge practice</a> &middot; <a href="/cambridge/guides/">Guides</a> &middot; <a href="/privacy.html">Privacy</a></p>
 </footer>`;
 }
 
@@ -211,6 +211,7 @@ ${banner()}
   <h2 id="how-h">How Part 2 works</h2>
   <ul>${exam.howItWorks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <p class="small">These are Cambridge-style tasks written for practice. Exact wording and timing in the real exam may differ.</p>
+  <p class="small">Want the full picture first? Read the <a href="/cambridge/guides/${exam.slug}-guide/">${esc(exam.name)} Speaking Part 2 guide</a>.</p>
 </section>
 
 <section class="tasks" aria-labelledby="tasks-h">
@@ -268,7 +269,8 @@ ${banner()}
 <section class="how"><h2>Two ways to practise</h2>
 <ul><li><strong>Exam practice:</strong> photographs, the written question, a one-minute timer and a partner follow-up question. Nothing else on screen.</li>
 <li><strong>Guided practice:</strong> the same task, with an optional plan, useful expressions, vocabulary, ideas for when you run out of things to say, and teacher guidance. It sits below the task and is collapsed until you open it.</li></ul>
-<p class="small">All tasks are Cambridge-style practice written for this site.</p></section>
+<p class="small">All tasks are Cambridge-style practice written for this site.</p>
+<p class="small">New to Speaking Part 2? Read the <a href="/cambridge/guides/b2-first-speaking-part-2-guide/">B2 First guide</a> or the <a href="/cambridge/guides/c1-advanced-speaking-part-2-guide/">C1 Advanced guide</a>, or see <a href="/cambridge/guides/">all Cambridge Speaking guides</a>.</p></section>
 ${moreStrip()}
 </main>
 ${footer()}

@@ -1,0 +1,123 @@
+/* ============================================================
+   WaffleBrain: Cambridge Speaking guide pages (guides.css)
+   Loaded AFTER /cambridge/cambridge.css, which supplies the colour tokens
+   (--page, --ink, --muted, --ticket, --ac, --gold, ...), header, footer, buttons.
+   No inline styles anywhere (the site CSP forbids them).
+   ============================================================ */
+body.guide-page .cam-main { max-width: 1180px; }
+
+.guide-wrap { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) {
+  .guide-wrap { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
+  .toc { position: sticky; top: 14px; }
+}
+.guide { min-width: 0; max-width: 78ch; }
+.guide h1 { margin-top: 10px; }
+.guide h2 { margin: 38px 0 10px; scroll-margin-top: 16px; }
+.guide h3 { margin: 22px 0 6px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 20px; }
+.guide p { margin: 10px 0; }
+.guide ul, .guide ol { margin: 10px 0 10px 22px; display: grid; gap: 6px; }
+.guide li { padding-left: 2px; }
+.guide a { color: var(--accent-text); text-underline-offset: 3px; }
+.guide a:hover { text-decoration-thickness: 2px; }
+.guide .lede { font-size: 18px; max-width: none; }
+.meta-line { font-size: 13.5px; color: var(--muted); margin: 4px 0 12px; }
+
+/* table of contents */
+.toc { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 16px 14px; font-size: 14.5px; }
+.toc h2 { font-size: 15px; margin: 0 0 6px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.toc ol { list-style: none; margin: 0; display: grid; gap: 2px; }
+.toc a { display: block; padding: 5px 0; text-decoration: none; color: var(--ink); min-height: 32px; }
+.toc a:hover { text-decoration: underline; }
+@media (max-width: 999px) { .toc { max-width: 78ch; } }
+
+/* language switch */
+.lang-switch { display: inline-flex; gap: 8px; align-items: center; font-size: 13.5px; margin: 6px 0 0 12px; }
+.lang-switch a { font-weight: 800; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; min-height: 32px; display: inline-flex; align-items: center; color: var(--ink); }
+.lang-switch a:hover { border-color: var(--ink); }
+.crumb-row { display: flex; flex-wrap: wrap; align-items: center; }
+
+/* callouts and call to action */
+.callout { background: var(--chip); border-left: 6px solid var(--gold); border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 15.5px; }
+.callout p { margin: 6px 0; }
+.callout strong:first-child { font-family: 'Fraunces', Georgia, serif; }
+.callout.official { border-left-color: var(--ac); }
+html[data-theme="dark"] .callout.official { border-left-color: var(--br); }
+.cta { background: var(--ticket); color: var(--ticket-ink); border-radius: 6px; border-left: 8px solid var(--ac); padding: 16px 18px; margin: 24px 0; box-shadow: var(--tk-shadow); display: grid; gap: 8px; justify-items: start; }
+.cta h2, .cta h3 { margin: 0; color: var(--ticket-ink); }
+.cta p { margin: 0; }
+.cta a:not(.btn) { color: var(--ac); }
+.cta .btn { color: var(--navy); text-decoration: none; }
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.guide .btn { text-decoration: none; color: var(--ink); }
+.guide .btn.primary { color: var(--navy); }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1.5px solid var(--line); border-radius: 8px; }
+.guide table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
+.guide caption { text-align: left; padding: 10px 14px 4px; font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 14px; border-top: 1px solid var(--line); }
+.guide thead th { border-top: 0; background: var(--chip); font-size: 13.5px; }
+.guide tbody th { font-weight: 700; width: 28%; }
+@media (max-width: 560px) { .guide table { min-width: 460px; font-size: 14.5px; } }
+
+/* minute timeline */
+.timeline { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; counter-reset: step; }
+.timeline li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px; background: var(--chip); border-radius: 8px; padding: 10px 14px; }
+.timeline .when { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; color: var(--accent-text); }
+.timeline strong { display: block; }
+@media (max-width: 480px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* original worked example */
+.example { background: var(--ticket); color: var(--ticket-ink); border-radius: 6px; padding: 16px 18px 18px 22px; margin: 16px 0; box-shadow: var(--tk-shadow); border-left: 8px solid var(--ac); }
+.example h3 { margin: 0 0 6px; color: var(--ticket-ink); }
+.example p { margin: 8px 0; }
+.example .pics { display: grid; gap: 6px; margin: 8px 0; }
+.example .pics p { margin: 0; padding: 8px 12px; background: rgba(14, 35, 71, .07); border-radius: 6px; }
+.example .q { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.3; }
+.example .answer { border-top: 1px dashed rgba(14, 35, 71, .4); padding-top: 10px; font-size: 15.5px; }
+.example .answer em { font-weight: 700; font-style: normal; color: var(--ac); }
+.example .tag { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ac); }
+.annot { font-size: 14.5px; }
+
+/* phrase banks and mistakes */
+.phrases { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin: 12px 0; }
+.phrase-card { border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; }
+.phrase-card h3 { margin: 0 0 6px; font-size: 16px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.phrase-card ul { margin: 0 0 0 18px; gap: 4px; font-size: 15px; }
+.mistakes { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.mistakes li { border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.mistakes .bad { display: block; font-weight: 800; }
+.mistakes .fix { display: block; margin-top: 4px; }
+.mistakes .fix::before { content: "Fix: "; font-weight: 800; color: var(--accent-text); }
+html[lang^="es"] .mistakes .fix::before { content: "Solución: "; }
+
+/* FAQ and sources */
+.faq details { border-top: 1px solid var(--line); padding: 8px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 700; min-height: 36px; display: flex; align-items: center; }
+.faq details p { margin: 6px 0 8px; }
+.sources { font-size: 14px; }
+.sources li { overflow-wrap: anywhere; }
+.next-links { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.next-links a { display: flex; flex-direction: column; gap: 4px; height: 100%; text-decoration: none; background: var(--ticket); color: var(--ticket-ink); border-radius: 6px; padding: 12px 16px; box-shadow: var(--tk-shadow); border-left: 6px solid var(--ac); }
+.next-links a strong { font-size: 16px; }
+.next-links a span { font-size: 14.5px; }
+.next-links a:hover { transform: translateY(-2px); }
+.guide .next-links a { color: var(--ticket-ink); }
+
+/* hub */
+.hub-intro { max-width: 70ch; }
+.guide-cards { list-style: none; margin: 12px 0 24px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.guide-cards a { display: flex; flex-direction: column; gap: 6px; height: 100%; text-decoration: none; background: var(--ticket); color: var(--ticket-ink); border-radius: 6px; padding: 14px 18px 16px; box-shadow: var(--tk-shadow); border-left: 6px solid var(--ac); }
+.guide-cards a:hover { transform: translateY(-2px); }
+.guide-cards .lvl { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ac); }
+.guide-cards strong { font-family: 'Fraunces', Georgia, serif; font-size: 20px; line-height: 1.2; }
+.guide-cards span:not(.lvl) { font-size: 14.5px; }
+.guide-cards .go { font-weight: 800; color: var(--ac); }
+body.guide-hub h2 { margin: 28px 0 6px; }
+body.guide-hub main p { max-width: 70ch; }
+
+/* buttons inside cta cards sit on a light ticket in both themes */
+.guide .cta .btn { color: var(--navy); border-color: rgba(14, 35, 71, .45); }
+.guide .cta .btn.primary { border-color: var(--gold); }
