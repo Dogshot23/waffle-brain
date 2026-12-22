@@ -132,7 +132,7 @@ function taskArticle(exam, task) {
     <p class="eyebrow">Task ${task.number} of ${total}</p>
     <h2>${esc(task.theme)}</h2>
   </header>
-  <p class="instruction"><span class="label">Examiner says</span> ${esc(task.examinerInstruction)}</p>
+  <p class="instruction"><span class="label">Teacher can say</span> ${esc(task.examinerInstruction)}</p>
 
   <div class="stage" data-stage>
     <div class="q-strip">
@@ -269,7 +269,7 @@ function hubPage() {
   };
   const cards = DATA.exams.map((e) => `<li class="exam-card"><a href="/cambridge/${e.slug}/"><img src="/images/cambridge/${e.tasks[0].photos[0].file}.webp" width="1200" height="800" alt="" loading="lazy"><span class="card-text"><strong>${esc(e.name)} Speaking Part 2</strong><span>${esc(e.intro)}</span><span class="card-go">Practise now &rarr;</span></span></a></li>`).join('');
   return head({
-    title: 'Cambridge Speaking Practice, Parts 1 to 4 | WaffleBrain',
+    title: 'Cambridge Speaking Part 2 Photographs, Parts 1 to 4 | WaffleBrain',
     description: 'Free Cambridge-style Speaking practice for B2 First and C1 Advanced: interview, photograph tasks, collaborative tasks, discussion and a mock test, with timers.',
     canonicalPath: '/cambridge/', ogImage: '/images/cambridge/og-cambridge.jpg', jsonld }) +
 `<body class="cam cam-hub">

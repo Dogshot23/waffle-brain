@@ -11,7 +11,7 @@ def chk(name, cond, detail=""):
     RES.append((name, bool(cond), detail)); print(("PASS " if cond else "FAIL ") + name + (" :: " + str(detail) if (detail and not cond) else ""))
 
 def new_page(br, w=1280, h=900, clock=False):
-    ctx = br.new_context(viewport={"width": w, "height": h}, permissions=["clipboard-read", "clipboard-write"])
+    ctx = br.new_context(viewport={"width": w, "height": h}, permissions=(["clipboard-read", "clipboard-write"] if __import__('os').environ.get('WB_BROWSER','chromium')=='chromium' else []))
     pg = ctx.new_page(); pg.errs = []
     pg.on("console", lambda m: pg.errs.append(m.text + " " + str(m.location.get("url", ""))) if m.type in ("error", "warning") else None)
     pg.on("pageerror", lambda e: pg.errs.append("PAGEERROR " + str(e)))
@@ -25,7 +25,7 @@ def overflow(pg):
     return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
 with sync_playwright() as p:
-    br = p.chromium.launch()
+    br = getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
 
     # ---------------- static checks ----------------
     for page in ["interview", "discussion", "mock"]:
@@ -126,7 +126,7 @@ with sync_playwright() as p:
         pg.keyboard.press("f"); chk(L + ": key F full screen overlay", pg.evaluate("document.querySelector('#stage').classList.contains('is-present')"))
         chk(L + ": nav + timer visible in full screen", pg.is_visible("#next-q") and pg.is_visible("#start-btn"))
         pg.screenshot(path=f"{SHOTS}/p{part}_fullscreen_1280.png")
-        pg.keyboard.press("Escape"); chk(L + ": Escape leaves full screen", not pg.evaluate("document.querySelector('#stage').classList.contains('is-present')"))
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(700); chk(L + ": Escape leaves full screen", not pg.evaluate("document.querySelector('#stage').classList.contains('is-present')"))
         # copy student link
         pg.click("#copy-btn"); pg.wait_for_timeout(300); chk(L + ": copy student link status", "copied" in pg.inner_text("#copy-status").lower() or "select" in pg.inner_text("#copy-status").lower())
         # topic select

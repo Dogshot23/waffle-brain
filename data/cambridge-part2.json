@@ -24,7 +24,7 @@
           "id": "b2-01",
           "number": 1,
           "theme": "Working in different places",
-          "examinerInstruction": "Here are your two photographs. They show people working in different places. I'd like you to talk about the photographs and say why you think the people have chosen to work in these places.",
+          "examinerInstruction": "Look at these two photographs of people working in different places. Compare them, and explain why you think each person has chosen to work there.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "Why might the people have chosen to work in these places?"
@@ -136,7 +136,7 @@
           "id": "b2-02",
           "number": 2,
           "theme": "Ways of travelling",
-          "examinerInstruction": "Here are your two photographs. They show people travelling in different ways. I'd like you to talk about the photographs and say what you think the good and bad points of travelling in these ways might be.",
+          "examinerInstruction": "Look at these two photographs of people travelling in different ways. Compare them, and explain what might be good and bad about each way of travelling.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "What are the good and bad points of travelling in these ways?"
@@ -251,7 +251,7 @@
           "id": "b2-03",
           "number": 3,
           "theme": "Shopping",
-          "examinerInstruction": "Here are your two photographs. They show people shopping in different ways. I'd like you to talk about the photographs and say what you think the advantages of shopping in these ways might be.",
+          "examinerInstruction": "Look at these two photographs of people shopping in different ways. Compare them, and explain what might be good about each way of shopping.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "What are the advantages of shopping in these two ways?"
@@ -366,7 +366,7 @@
           "id": "b2-04",
           "number": 4,
           "theme": "Celebrating",
-          "examinerInstruction": "Here are your two photographs. They show people celebrating in different ways. I'd like you to talk about the photographs and say why you think these occasions might be important to the people.",
+          "examinerInstruction": "Look at these two photographs of people celebrating in different ways. Compare them, and explain why these occasions might matter to the people in them.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "Why might these occasions be important to the people?"
@@ -481,7 +481,7 @@
           "id": "b2-05",
           "number": 5,
           "theme": "Living in the city or the countryside",
-          "examinerInstruction": "Here are your two photographs. They show people living in different places. I'd like you to talk about the photographs and say what you think the good and bad things about living in these places might be.",
+          "examinerInstruction": "Look at these two photographs of people living in different places. Compare them, and explain what might be good and bad about living in each place.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "What might be the good and bad things about living in these places?"
@@ -596,7 +596,7 @@
           "id": "b2-06",
           "number": 6,
           "theme": "Free time",
-          "examinerInstruction": "Here are your two photographs. They show people spending their free time in different ways. I'd like you to talk about the photographs and say how you think the people might benefit from spending their free time in these ways.",
+          "examinerInstruction": "Look at these two photographs of people spending their free time in different ways. Compare them, and explain how each person might benefit from spending their time like this.",
           "writtenIntro": "Compare the photographs.",
           "questions": [
             "How might the people benefit from spending their free time in these ways?"
@@ -732,7 +732,7 @@
           "id": "c1-01",
           "number": 1,
           "theme": "Pressure",
-          "examinerInstruction": "Here are your pictures. They show people in situations where they may be under pressure. Choose any two of the pictures and compare them, answering both questions.",
+          "examinerInstruction": "Look at these three pictures of people who may be under pressure. Choose two of them, compare them, and answer both questions.",
           "writtenIntro": "Compare two of the pictures.",
           "questions": [
             "What might be causing the people to feel under pressure?",
@@ -857,7 +857,7 @@
           "id": "c1-02",
           "number": 2,
           "theme": "Community",
-          "examinerInstruction": "Here are your pictures. They show people taking part in community activities. Choose any two of the pictures and compare them, answering both questions.",
+          "examinerInstruction": "Look at these three pictures of people taking part in community activities. Choose two of them, compare them, and answer both questions.",
           "writtenIntro": "Compare two of the pictures.",
           "questions": [
             "Why might people want to take part in activities like these?",
@@ -985,7 +985,7 @@
           "id": "c1-03",
           "number": 3,
           "theme": "Change",
-          "examinerInstruction": "Here are your pictures. They show people facing changes in their lives. Choose any two of the pictures and compare them, answering both questions.",
+          "examinerInstruction": "Look at these three pictures of people whose lives are changing. Choose two of them, compare them, and answer both questions.",
           "writtenIntro": "Compare two of the pictures.",
           "questions": [
             "What might be difficult about these changes for the people?",
@@ -1113,7 +1113,7 @@
           "id": "c1-04",
           "number": 4,
           "theme": "Taking risks",
-          "examinerInstruction": "Here are your pictures. They show people taking risks. Choose any two of the pictures and compare them, answering both questions.",
+          "examinerInstruction": "Look at these three pictures of people taking risks. Choose two of them, compare them, and answer both questions.",
           "writtenIntro": "Compare two of the pictures.",
           "questions": [
             "Why might people choose to take risks like these?",

@@ -7,7 +7,7 @@ d=json.load(open(DATA_PATH,encoding='utf8'))
 long=sorted(d,key=lambda x:-len(x['student']['prompt']))[:6]
 res=[]
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for vw in (320,360,480,430):
         ctx=b.new_context(viewport={'width':vw,'height':740},service_workers='block');pg=ctx.new_page()
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

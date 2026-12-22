@@ -6,7 +6,7 @@ B=os.environ.get("WB_BASE","http://127.0.0.1:8810"); fails=0
 def chk(n,ok,i=''):
     global fails; print(('PASS ' if ok else 'FAIL ')+n,i); fails+=0 if ok else 1
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for lvl,path in (('b2','/cambridge/b2-first-speaking-part-3/'),('c1','/cambridge/c1-advanced-speaking-part-3/')):
       for vw,vh,t in ((1280,720,'d'),(390,844,'m')):
         pg=b.new_page(viewport={'width':vw,'height':vh}); pg.clock.install(); errs=[]

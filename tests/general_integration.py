@@ -7,7 +7,7 @@ B=BASE+'/'
 R=[]
 def ok(n,v,d=''):R.append((n,'PASS' if v else 'FAIL',str(d)))
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     def page(url,vw=1280):
         ctx=b.new_context(viewport={'width':vw,'height':800},service_workers='block');pg=ctx.new_page();pg.errs=[]
         pg.on('pageerror',lambda e:pg.errs.append(str(e)));pg.on('console',lambda m:pg.errs.append(m.text) if m.type=='error' else None)

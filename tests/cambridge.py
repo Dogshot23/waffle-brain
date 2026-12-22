@@ -47,7 +47,7 @@ chk('robots.txt allows all + sitemap', 'Allow: /' in get('/robots.txt')[1].decod
 chk('privacy mentions tab-only practice mode', 'Exam or Guided practice' in get('/privacy.html')[1].decode())
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=EXE) if EXE else p.chromium.launch()
+    b = p.chromium.launch(executable_path=EXE) if EXE else getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     def ctx(w=1440, h=900, **kw):
         kw.setdefault('bypass_csp', bool(os.environ.get('BYPASS_CSP')))   # only so the test can poll with wait_for_function
         return b.new_context(viewport={'width': w, 'height': h}, service_workers='block', **kw)

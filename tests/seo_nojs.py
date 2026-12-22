@@ -5,7 +5,7 @@ BASE = os.environ.get("WB_BASE", "http://127.0.0.1:8810").rstrip("/"); fails = 0
 def chk(n, ok, i=""):
     global fails; print(("PASS " if ok else "FAIL ") + n, "" if ok else i); fails += 0 if ok else 1
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for vw in (1280, 390):
         c = b.new_context(java_script_enabled=False, viewport={"width": vw, "height": 900}); pg = c.new_page()
         pg.goto(BASE + "/"); t = pg.inner_text("body")

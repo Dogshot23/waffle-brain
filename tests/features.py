@@ -6,7 +6,7 @@ BASE=os.environ.get("WB_BASE","http://127.0.0.1:8810").rstrip("/")
 B=BASE+'/';R={}
 def ok(k,v,info=''):R[k]=(bool(v),info);print(('PASS ' if v else 'FAIL ')+k,info)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     ctx=b.new_context(viewport={'width':1440,'height':900},service_workers='block');pg=ctx.new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.goto(B+'index.html');pg.wait_for_timeout(600)

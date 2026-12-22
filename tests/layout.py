@@ -18,7 +18,7 @@ CHECK="""()=>{const out=[];const vw=innerWidth;
  return out}"""
 res=[];issues=0
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for (w,h) in VPS:
       for theme in ['dark','light']:
         ctx=b.new_context(viewport={'width':w,'height':h},service_workers='block');ctx.add_init_script(f"localStorage.setItem('wb_theme','{theme}');localStorage.setItem('wb_intro_dismissed','1')")

@@ -7,3 +7,9 @@ Free, Cambridge-style, B2 First and C1 Advanced. URLs: `/cambridge/practice/inte
 - Facts used (checked against Cambridge's published format pages and handbooks, 22 Dec 2026): test length 14 / 15 minutes; Part 1 about 2 minutes; Part 2 one minute plus about 30 seconds from the partner; Part 3 about 2 minutes plus about 1 minute to decide; Part 4 four / five minutes.
 - Not included: the random task dealer (little value with 4 to 6 tasks per set), B1 (waiting for photographs).
 - Acknowledgement lines are the approved ones; the mock test carries the AI-image line.
+
+## Part 2 teacher wording (22 Dec 2026)
+The ten Part 2 teacher lines (`examinerInstruction` in `data/cambridge-part2.json`) were rewritten in our own words ("Look at these two photographs of ... Compare them, and explain ..."). They no longer echo Cambridge's formulaic script. The label on the page is now "Teacher can say". Change the data and run `node scripts/build-cambridge.js --publish`; never hand-edit the pages.
+
+## Tests
+`python tests/cambridge_practice.py` (practice pages), `tests/cambridge_free.py` (nothing on any Cambridge page asks for payment, sign-in or an outside service), `tests/cambridge_preserve.py` (every live URL, canonical, title, description and internal link still exists; deliberate changes are listed). All tests take `WB_BROWSER=firefox|webkit`; for WebKit serve with `WB_NO_CSP=1` (`R/tools/server.py`), because WebKit cannot bypass the page policy.

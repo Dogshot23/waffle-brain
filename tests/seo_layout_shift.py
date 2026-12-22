@@ -9,7 +9,7 @@ INIT = "window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries()
 BUDGET = [("/", 0.12, 0.06), ("/student.html", 0.08, 0.1), ("/cambridge/", 0.05, 0.08), ("/cambridge/b2-first-speaking-part-2/", 0.1, 0.05), ("/cambridge/c1-advanced-speaking-part-2/", 0.1, 0.05),
           ("/cambridge/b2-first-speaking-part-3/", 0.1, 0.1), ("/cambridge/c1-advanced-speaking-part-3/", 0.1, 0.1), ("/cambridge/guides/", 0.05, 0.05)]
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for path, bd, bm in BUDGET:
         for (w, h, bud, tag) in ((1280, 800, bd, "desktop"), (390, 844, bm, "mobile")):
             vals = []
