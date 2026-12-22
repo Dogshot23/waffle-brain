@@ -144,7 +144,7 @@ def page(key):
   </div>
   <div class="ring" id="ring" role="group" aria-label="Discussion question and five ideas"></div>
   <p class="decision-q" id="decision-q" hidden></p>
-  <p class="instruction not-in-present"><span class="label">Examiner says</span> <span id="examiner-line"></span></p>
+  <p class="instruction not-in-present"><span class="label">Teacher can say</span> <span id="examiner-line"></span></p>
 </section>
 </div>
 

@@ -1,557 +1,557 @@
 {
- "schema": "wb-part3-v1",
- "note": "Original Cambridge-style practice tasks written for WaffleBrain. Not official Cambridge material. To add a task, copy one object in 'tasks' and keep five items in 'options'.",
- "levels": {
-  "b2": {
-   "label": "B2 First",
-   "examinerLine": "Now, I'd like you to talk about something together for about two minutes. Here are some ideas and a question for you to discuss. First you have some time to look at the task.",
-   "decisionLine": "Now you have about a minute to decide together.",
-   "usefulLanguage": {
-    "Starting": [
-     "Shall we start with ...?",
-     "Let's begin by looking at ...",
-     "I think the first idea is quite interesting because ..."
-    ],
-    "Giving opinions": [
-     "In my opinion, ...",
-     "I'd say that ... would be useful because ...",
-     "The way I see it, ..."
-    ],
-    "Agreeing": [
-     "I agree with you about that.",
-     "That's a good point.",
-     "Exactly, and also ..."
-    ],
-    "Disagreeing politely": [
-     "I see what you mean, but ...",
-     "I'm not so sure about that, because ...",
-     "That's true, however ..."
-    ],
-    "Inviting your partner": [
-     "What do you think?",
-     "How about you?",
-     "Do you agree?"
-    ],
-    "Deciding": [
-     "So, shall we choose ... ?",
-     "I think we've agreed on ...",
-     "Let's go for ... and ..., then."
-    ]
-   },
-   "interaction": [
-    "Ask your partner a question at least once. Do not only give your own opinions.",
-    "React to what your partner says before you add your own idea.",
-    "You do not have to talk about all five ideas in the discussion. Say something useful about each one you choose.",
-    "In the decision, give a reason. Do not just say 'the second one'."
-   ]
+  "schema": "wb-part3-v1",
+  "note": "Original Cambridge-style practice tasks written for WaffleBrain. Not official Cambridge material. To add a task, copy one object in 'tasks' and keep five items in 'options'.",
+  "levels": {
+    "b2": {
+      "label": "B2 First",
+      "examinerLine": "Read the question and the five ideas on the screen. You have a few seconds to think, then discuss it with your partner for about two minutes.",
+      "decisionLine": "Time to choose: agree with your partner on one answer to the question.",
+      "usefulLanguage": {
+        "Starting": [
+          "Shall we start with ...?",
+          "Let's begin by looking at ...",
+          "I think the first idea is quite interesting because ..."
+        ],
+        "Giving opinions": [
+          "In my opinion, ...",
+          "I'd say that ... would be useful because ...",
+          "The way I see it, ..."
+        ],
+        "Agreeing": [
+          "I agree with you about that.",
+          "That's a good point.",
+          "Exactly, and also ..."
+        ],
+        "Disagreeing politely": [
+          "I see what you mean, but ...",
+          "I'm not so sure about that, because ...",
+          "That's true, however ..."
+        ],
+        "Inviting your partner": [
+          "What do you think?",
+          "How about you?",
+          "Do you agree?"
+        ],
+        "Deciding": [
+          "So, shall we choose ... ?",
+          "I think we've agreed on ...",
+          "Let's go for ... and ..., then."
+        ]
+      },
+      "interaction": [
+        "Ask your partner a question at least once. Do not only give your own opinions.",
+        "React to what your partner says before you add your own idea.",
+        "You do not have to talk about all five ideas in the discussion. Say something useful about each one you choose.",
+        "In the decision, give a reason. Do not just say 'the second one'."
+      ]
+    },
+    "c1": {
+      "label": "C1 Advanced",
+      "examinerLine": "Look at the question and the five ideas. After a few seconds of quiet reading, talk it through with your partner for about two minutes.",
+      "decisionLine": "Now work towards one shared decision on the question.",
+      "usefulLanguage": {
+        "Opening up the topic": [
+          "There's a lot to consider here, so perhaps we could start with ...",
+          "What strikes me about the first idea is that ...",
+          "One angle we might take is ..."
+        ],
+        "Developing a point": [
+          "Building on that, ...",
+          "Which brings me to the question of ...",
+          "That would also have a knock-on effect on ..."
+        ],
+        "Challenging politely": [
+          "I take your point, but I wonder whether ...",
+          "That may be true in some cases, although ...",
+          "I'd push back on that slightly, because ..."
+        ],
+        "Weighing up": [
+          "On balance, ...",
+          "It comes down to whether ...",
+          "In the long run, that would probably matter more than ..."
+        ],
+        "Involving your partner": [
+          "Where do you stand on that?",
+          "Would you say that's realistic?",
+          "Am I right in thinking that you ...?"
+        ],
+        "Reaching a decision": [
+          "So are we leaning towards ...?",
+          "If we had to prioritise, I'd suggest ...",
+          "Shall we settle on ... and ... , then?"
+        ]
+      },
+      "interaction": [
+        "Build on your partner's idea before you move to a new one. That keeps the discussion connected.",
+        "Weigh ideas against each other. Say why one matters more, not only why each is good.",
+        "Disagree politely and give a reason. Disagreement is welcome, interruption is not.",
+        "In the decision, summarise what you have said, then choose together."
+      ]
+    }
   },
-  "c1": {
-   "label": "C1 Advanced",
-   "examinerLine": "Now, I'd like you to discuss something together for about two minutes. Here is a question and some ideas for you to think about. You have a short time to look at the task first.",
-   "decisionLine": "Now you have about a minute to reach a decision together.",
-   "usefulLanguage": {
-    "Opening up the topic": [
-     "There's a lot to consider here, so perhaps we could start with ...",
-     "What strikes me about the first idea is that ...",
-     "One angle we might take is ..."
+  "timings": {
+    "prepSeconds": 15,
+    "prepOptions": [
+      10,
+      15,
+      20
     ],
-    "Developing a point": [
-     "Building on that, ...",
-     "Which brings me to the question of ...",
-     "That would also have a knock-on effect on ..."
-    ],
-    "Challenging politely": [
-     "I take your point, but I wonder whether ...",
-     "That may be true in some cases, although ...",
-     "I'd push back on that slightly, because ..."
-    ],
-    "Weighing up": [
-     "On balance, ...",
-     "It comes down to whether ...",
-     "In the long run, that would probably matter more than ..."
-    ],
-    "Involving your partner": [
-     "Where do you stand on that?",
-     "Would you say that's realistic?",
-     "Am I right in thinking that you ...?"
-    ],
-    "Reaching a decision": [
-     "So are we leaning towards ...?",
-     "If we had to prioritise, I'd suggest ...",
-     "Shall we settle on ... and ... , then?"
-    ]
-   },
-   "interaction": [
-    "Build on your partner's idea before you move to a new one. That keeps the discussion connected.",
-    "Weigh ideas against each other. Say why one matters more, not only why each is good.",
-    "Disagree politely and give a reason. Disagreement is welcome, interruption is not.",
-    "In the decision, summarise what you have said, then choose together."
-   ]
-  }
- },
- "timings": {
-  "prepSeconds": 15,
-  "prepOptions": [
-   10,
-   15,
-   20
-  ],
-  "discussSeconds": 120,
-  "decideSeconds": 60,
-  "evidence": "Reading time 15 seconds, discussion about 2 minutes, decision about 1 minute. Verified in Cambridge's own B2 First and C1 Advanced handbooks for teachers (Part 3 scripts: 'First you have some time to look at the task ... Allow 15 seconds') and on the exam-format pages (cambridgeenglish.org/exams-and-tests/first/exam-format/ and /advanced/exam-format/), read 22 December 2026. The 10 and 20 second choices are optional practice settings."
- },
- "tasks": [
-  {
-   "id": "b2-01",
-   "level": "b2",
-   "title": "Helping new students settle in",
-   "theme": "Education",
-   "context": "A language school wants to help new students feel at home in their first week.",
-   "question": "How useful would each of these ideas be for new students?",
-   "options": [
-    "A tour of the school and the town",
-    "A class buddy to answer questions",
-    "A weekly social evening",
-    "An information pack in several languages",
-    "A short chat with a teacher every day"
-   ],
-   "decision": "Which two ideas should the school start with?",
-   "teacherNotes": [
-    "Good candidates will compare, for example, short-term help (the pack) with long-term help (a buddy).",
-    "Watch for pairs who agree on everything at once. Ask them to find a reason to prefer one idea over another.",
-    "Part 4 follow-up: Is it better to study abroad or at home? What makes a teacher memorable?"
-   ],
-   "example": [
-    [
-     "A",
-     "Shall we start with the tour? I think it would be useful on the first day."
-    ],
-    [
-     "B",
-     "It would, but maybe a tour is not enough. What about a class buddy?"
-    ],
-    [
-     "A",
-     "That's a good point. A buddy can answer small questions all week."
-    ],
-    [
-     "B",
-     "Exactly. And a weekly social evening could help people make friends. Do you agree?"
-    ],
-    [
-     "A",
-     "I'm not so sure. Some students are shy, so an evening might be difficult."
-    ],
-    [
-     "B",
-     "I see what you mean. So, shall we choose the buddy and the daily chat?"
-    ],
-    [
-     "A",
-     "Yes, let's go for those two. They are personal, and students can ask anything."
-    ]
-   ],
-   "part4": [
-    "Do you think people learn a language better abroad or in their own country? Why?",
-    "What makes a teacher easy to talk to?",
-    "Some people say that adults learn languages more slowly than children. What do you think?",
-    "How can schools help students who feel shy in class?"
-   ]
+    "discussSeconds": 120,
+    "decideSeconds": 60,
+    "evidence": "Reading time about 15 seconds, discussion about 2 minutes, decision about 1 minute, as described in Cambridge English's published handbooks for teachers and exam-format pages for B2 First and C1 Advanced (checked 22 December 2026). The 10 and 20 second choices are optional practice settings. The instruction lines on this page are our own wording, not Cambridge's."
   },
-  {
-   "id": "b2-02",
-   "level": "b2",
-   "title": "Cycling to work",
-   "theme": "Transport",
-   "context": "A town council would like more people to cycle to work.",
-   "question": "How effective would each of these ideas be in getting people to cycle to work?",
-   "options": [
-    "Safe cycle lanes on main roads",
-    "Free bike repair points",
-    "Showers and lockers at workplaces",
-    "Cheaper bikes for employees",
-    "Prizes for people who cycle most often"
-   ],
-   "decision": "Which idea do you think would work best?",
-   "teacherNotes": [
-    "Easy to expand on personal experience: weather, distance, safety.",
-    "Encourage a clear contrast between ideas that remove a problem (lanes) and ideas that reward behaviour (prizes).",
-    "Part 4 follow-up: pollution in cities, public transport, working from home."
-   ],
-   "example": [
-    [
-     "A",
-     "I think safe cycle lanes are the most important thing. Many people feel nervous on busy roads."
-    ],
-    [
-     "B",
-     "That's true. But what about people who live far away? Would lanes be enough?"
-    ],
-    [
-     "A",
-     "Maybe not. Cheaper bikes might help them, but long distances are still tiring."
-    ],
-    [
-     "B",
-     "So perhaps showers at work are useful too. After a long ride you want to freshen up."
-    ],
-    [
-     "A",
-     "Good idea. And prizes? I'm not sure they would change anyone's habits."
-    ],
-    [
-     "B",
-     "I agree. They might help for a month, but not for years. So, shall we choose lanes as the best idea?"
-    ],
-    [
-     "A",
-     "Yes, and prizes as the least effective."
-    ]
-   ],
-   "part4": [
-    "Why do some people prefer to drive even for short journeys?",
-    "How could public transport in your area be improved?",
-    "Do you think cities will be less polluted in the future? Why or why not?",
-    "Would you like to work from home more often? Why?"
-   ]
-  },
-  {
-   "id": "b2-03",
-   "level": "b2",
-   "title": "A weekend for a youth club",
-   "theme": "Free time",
-   "context": "A youth club has some money for one special weekend activity for its members.",
-   "question": "How enjoyable and useful would each of these activities be for the young people?",
-   "options": [
-    "A sports tournament",
-    "A day cleaning a local beach or park",
-    "A film night",
-    "A cooking workshop",
-    "A trip to a museum"
-   ],
-   "decision": "Which activity should the club choose?",
-   "teacherNotes": [
-    "Students sometimes just list activities. Prompt them to ask: who would enjoy this, and what would they learn?",
-    "Good link to Part 4 on teamwork and volunteering.",
-    "Part 4 follow-up: team sports, volunteering, how young people spend time."
-   ],
-   "example": [
-    [
-     "A",
-     "Let's begin with the sports tournament. I think it's exciting and people work as a team."
-    ],
-    [
-     "B",
-     "It is, but not everyone enjoys sport. A cooking workshop could suit more people."
-    ],
-    [
-     "A",
-     "That's a fair point. And they learn a useful skill."
-    ],
-    [
-     "B",
-     "Yes. What about the beach cleaning? It's good for the community."
-    ],
-    [
-     "A",
-     "I agree, but it might not feel like a special weekend. Do you think young people would want to go?"
-    ],
-    [
-     "B",
-     "Probably some would. So, shall we choose the cooking workshop?"
-    ],
-    [
-     "A",
-     "Yes, I think it's the best choice for everyone."
-    ]
-   ],
-   "part4": [
-    "Is it better to do sport in a team or alone? Why?",
-    "Why is it important for young people to do volunteer work?",
-    "Do you think young people today have enough free time to take up new activities? Why, or why not?",
-    "Do films teach us anything about other cultures?"
-   ]
-  },
-  {
-   "id": "b2-04",
-   "level": "b2",
-   "title": "Cutting waste at school",
-   "theme": "Environment",
-   "context": "A school wants to produce less waste.",
-   "question": "How much difference could each of these ideas make to the amount of waste a school produces?",
-   "options": [
-    "Reusable water bottles for everyone",
-    "More recycling bins in classrooms",
-    "A school vegetable garden with a compost heap",
-    "A day without paper",
-    "Posters about waste around the school"
-   ],
-   "decision": "Which two ideas should the school try first?",
-   "teacherNotes": [
-    "Check that students give reasons, not just 'it is good for the environment'.",
-    "A strong pair will judge effort against result: the bottles are easy, the garden takes work.",
-    "Part 4 follow-up: personal responsibility versus government rules."
-   ],
-   "example": [
-    [
-     "A",
-     "I think reusable bottles would make a real difference. Plastic bottles are everywhere."
-    ],
-    [
-     "B",
-     "Yes, and it's easy to do. Everyone can start tomorrow. What do you think about posters?"
-    ],
-    [
-     "A",
-     "Hmm, I'm not sure. People often ignore posters."
-    ],
-    [
-     "B",
-     "That's true. Recycling bins might work better because they change what people do every day."
-    ],
-    [
-     "A",
-     "Good point. And the garden would be a nice project, but it takes time."
-    ],
-    [
-     "B",
-     "So, shall we choose the bottles and the bins?"
-    ],
-    [
-     "A",
-     "Yes, they are simple and effective."
-    ]
-   ],
-   "part4": [
-    "Who should do more to protect the environment, individuals or governments?",
-    "Why is it sometimes difficult for people to reduce the amount of waste they produce?",
-    "Do you think young people care more about the environment than older people?",
-    "Would you pay more for products that are better for the environment?"
-   ]
-  },
-  {
-   "id": "c1-01",
-   "level": "c1",
-   "title": "Keeping local traditions alive",
-   "theme": "Culture",
-   "context": "A small town is worried that its local traditions are being forgotten.",
-   "question": "What might be the value of each of these ways of keeping local traditions alive?",
-   "options": [
-    "School projects on local history",
-    "Festivals open to visitors",
-    "Recording older residents' stories",
-    "Support for local craftspeople",
-    "An online archive of photographs and songs"
-   ],
-   "decision": "Which one would be the most worthwhile for the town to fund?",
-   "teacherNotes": [
-    "Look for evaluation language (long-term, authentic, sustainable), not just description.",
-    "Candidates often treat tradition as purely positive. Invite a view on tradition versus change.",
-    "Part 4 follow-up: tourism, globalisation, identity."
-   ],
-   "example": [
-    [
-     "A",
-     "What strikes me about the festivals is that they bring in money as well as visitors. Would you say that's the main point?"
-    ],
-    [
-     "B",
-     "In part, but I wonder whether a festival turns tradition into a show for tourists."
-    ],
-    [
-     "A",
-     "I take your point. Recording older residents' stories feels more authentic."
-    ],
-    [
-     "B",
-     "Building on that, those stories would disappear if nobody records them soon, so it's quite urgent."
-    ],
-    [
-     "A",
-     "Which brings me to the archive. Online access would reach younger people."
-    ],
-    [
-     "B",
-     "On balance, then, shall we settle on the recordings? An archive could be built from them later."
-    ],
-    [
-     "A",
-     "I'd agree. They are urgent and they'd feed everything else."
-    ]
-   ],
-   "part4": [
-    "To what extent does tourism help or harm local cultures?",
-    "Is it important for young people to learn about the history of their area? Why?",
-    "Do traditions have a place in a modern society, or do they hold progress back?",
-    "How has technology changed the way we preserve the past?"
-   ]
-  },
-  {
-   "id": "c1-02",
-   "level": "c1",
-   "title": "Working from home and the city",
-   "theme": "Work and society",
-   "context": "More people in a large city now work from home for part of the week.",
-   "question": "How might each of these changes affect life in the city?",
-   "options": [
-    "Fewer people travelling at rush hour",
-    "Empty office buildings in the centre",
-    "More customers for neighbourhood shops",
-    "Rising house prices in nearby villages",
-    "Less contact between colleagues"
-   ],
-   "decision": "Which change would have the biggest long-term effect?",
-   "teacherNotes": [
-    "Some prompts are advantages, some are drawbacks. Strong candidates notice this and weigh them.",
-    "Encourage speculation language (might, could, would be likely to).",
-    "Part 4 follow-up: work-life balance, urban planning, loneliness."
-   ],
-   "example": [
-    [
-     "A",
-     "There's a lot to consider here. Perhaps we could start with the empty offices. What do you think they might become?"
-    ],
-    [
-     "B",
-     "Possibly flats, which would bring people back to the centre. That would also affect the shops."
-    ],
-    [
-     "A",
-     "Building on that, neighbourhood shops would gain customers, but city-centre cafés might lose them."
-    ],
-    [
-     "B",
-     "That may be true, although some people will still come in on certain days."
-    ],
-    [
-     "A",
-     "Where do you stand on the contact between colleagues? I'd say it matters more than we think."
-    ],
-    [
-     "B",
-     "It comes down to whether companies find other ways to bring people together. In the long run, I think that is the biggest issue."
-    ],
-    [
-     "A",
-     "I'd go along with that. So are we leaning towards the loss of contact?"
-    ]
-   ],
-   "part4": [
-    "Do you think working from home is better for everyone? Why, or why not?",
-    "How might cities need to change if fewer people commute?",
-    "What skills do people need to work well without supervision?",
-    "Is the line between work and private life becoming less clear?"
-   ]
-  },
-  {
-   "id": "c1-03",
-   "level": "c1",
-   "title": "Preparing young people for work",
-   "theme": "Education and careers",
-   "context": "A national education board is reviewing what schools should emphasise.",
-   "question": "How valuable would each of these be in preparing young people for the world of work?",
-   "options": [
-    "Working in teams on long projects",
-    "Learning to code",
-    "Taking part in creative subjects",
-    "Managing money and personal finances",
-    "Learning to cope with failure"
-   ],
-   "decision": "Which two should schools prioritise?",
-   "teacherNotes": [
-    "Listen for hedging and balanced evaluation.",
-    "Pairs may drift into 'everything is important'. Ask them to rank.",
-    "Part 4 follow-up: the purpose of education, how jobs are changing, work experience."
-   ],
-   "example": [
-    [
-     "A",
-     "One angle we might take is which of these skills is hardest to learn later. Coding, for example, can be picked up at any age."
-    ],
-    [
-     "B",
-     "I'd push back on that slightly, because it depends on the person. But I see what you mean."
-    ],
-    [
-     "A",
-     "Learning to cope with failure seems more basic. Would you say that's realistic for schools to teach?"
-    ],
-    [
-     "B",
-     "It would be, if teachers let students attempt difficult projects. Which brings me to teamwork."
-    ],
-    [
-     "A",
-     "Yes, long group projects would involve both failure and cooperation."
-    ],
-    [
-     "B",
-     "So if we had to prioritise, I'd suggest teamwork and coping with failure."
-    ],
-    [
-     "A",
-     "Agreed. They support all the other skills."
-    ]
-   ],
-   "part4": [
-    "To what extent should schools prepare students for specific jobs?",
-    "How do you think the world of work will change over the next twenty years?",
-    "Is it better to study what you enjoy or what will lead to a good job?",
-    "What can employers do to support young people at the start of their careers?"
-   ]
-  },
-  {
-   "id": "c1-04",
-   "level": "c1",
-   "title": "Making public spaces welcoming",
-   "theme": "Cities and community",
-   "context": "A city wants its central squares and parks to be places where more people feel comfortable.",
-   "question": "How might each of these help to make public spaces more welcoming?",
-   "options": [
-    "More trees and green areas",
-    "Public art and sculpture",
-    "Better lighting at night",
-    "Free events and performances",
-    "More seating and shelter"
-   ],
-   "decision": "Which would do most to make a space welcoming for everyone?",
-   "teacherNotes": [
-    "Good for 'for whom?' comparisons: older people, families, teenagers, people on their own.",
-    "Encourage candidates to link points (lighting and safety, events and community).",
-    "Part 4 follow-up: community, safety, who public space is for."
-   ],
-   "example": [
-    [
-     "A",
-     "What strikes me is that a space feels welcoming only if people feel safe. Better lighting seems fundamental."
-    ],
-    [
-     "B",
-     "I take your point, but lighting alone doesn't make a place pleasant. Trees and seating would invite people to stay."
-    ],
-    [
-     "A",
-     "That would also have a knock-on effect on events, since performers need an audience that lingers."
-    ],
-    [
-     "B",
-     "That may be true, although art can draw people in even without events."
-    ],
-    [
-     "A",
-     "On balance, then, shall we go for the seating and the greenery? They help almost everybody."
-    ],
-    [
-     "B",
-     "I'd agree, particularly for older people and families, who need somewhere to rest."
-    ]
-   ],
-   "part4": [
-    "Who should decide how public spaces are used?",
-    "Do you think people spend enough time outdoors in cities? Why, or why not?",
-    "How can a city make sure that no group feels left out of public life?",
-    "Does art in public places have a real impact on people's lives?"
-   ]
-  }
- ]
+  "tasks": [
+    {
+      "id": "b2-01",
+      "level": "b2",
+      "title": "Helping new students settle in",
+      "theme": "Education",
+      "context": "A language school wants to help new students feel at home in their first week.",
+      "question": "How useful would each of these ideas be for new students?",
+      "options": [
+        "A tour of the school and the town",
+        "A class buddy to answer questions",
+        "A weekly social evening",
+        "An information pack in several languages",
+        "A short chat with a teacher every day"
+      ],
+      "decision": "Which two ideas should the school start with?",
+      "teacherNotes": [
+        "Good candidates will compare, for example, short-term help (the pack) with long-term help (a buddy).",
+        "Watch for pairs who agree on everything at once. Ask them to find a reason to prefer one idea over another.",
+        "Part 4 follow-up: Is it better to study abroad or at home? What makes a teacher memorable?"
+      ],
+      "example": [
+        [
+          "A",
+          "Shall we start with the tour? I think it would be useful on the first day."
+        ],
+        [
+          "B",
+          "It would, but maybe a tour is not enough. What about a class buddy?"
+        ],
+        [
+          "A",
+          "That's a good point. A buddy can answer small questions all week."
+        ],
+        [
+          "B",
+          "Exactly. And a weekly social evening could help people make friends. Do you agree?"
+        ],
+        [
+          "A",
+          "I'm not so sure. Some students are shy, so an evening might be difficult."
+        ],
+        [
+          "B",
+          "I see what you mean. So, shall we choose the buddy and the daily chat?"
+        ],
+        [
+          "A",
+          "Yes, let's go for those two. They are personal, and students can ask anything."
+        ]
+      ],
+      "part4": [
+        "Do you think people learn a language better abroad or in their own country? Why?",
+        "What makes a teacher easy to talk to?",
+        "Some people say that adults learn languages more slowly than children. What do you think?",
+        "How can schools help students who feel shy in class?"
+      ]
+    },
+    {
+      "id": "b2-02",
+      "level": "b2",
+      "title": "Cycling to work",
+      "theme": "Transport",
+      "context": "A town council would like more people to cycle to work.",
+      "question": "How effective would each of these ideas be in getting people to cycle to work?",
+      "options": [
+        "Safe cycle lanes on main roads",
+        "Free bike repair points",
+        "Showers and lockers at workplaces",
+        "Cheaper bikes for employees",
+        "Prizes for people who cycle most often"
+      ],
+      "decision": "Which idea do you think would work best?",
+      "teacherNotes": [
+        "Easy to expand on personal experience: weather, distance, safety.",
+        "Encourage a clear contrast between ideas that remove a problem (lanes) and ideas that reward behaviour (prizes).",
+        "Part 4 follow-up: pollution in cities, public transport, working from home."
+      ],
+      "example": [
+        [
+          "A",
+          "I think safe cycle lanes are the most important thing. Many people feel nervous on busy roads."
+        ],
+        [
+          "B",
+          "That's true. But what about people who live far away? Would lanes be enough?"
+        ],
+        [
+          "A",
+          "Maybe not. Cheaper bikes might help them, but long distances are still tiring."
+        ],
+        [
+          "B",
+          "So perhaps showers at work are useful too. After a long ride you want to freshen up."
+        ],
+        [
+          "A",
+          "Good idea. And prizes? I'm not sure they would change anyone's habits."
+        ],
+        [
+          "B",
+          "I agree. They might help for a month, but not for years. So, shall we choose lanes as the best idea?"
+        ],
+        [
+          "A",
+          "Yes, and prizes as the least effective."
+        ]
+      ],
+      "part4": [
+        "Why do some people prefer to drive even for short journeys?",
+        "How could public transport in your area be improved?",
+        "Do you think cities will be less polluted in the future? Why or why not?",
+        "Would you like to work from home more often? Why?"
+      ]
+    },
+    {
+      "id": "b2-03",
+      "level": "b2",
+      "title": "A weekend for a youth club",
+      "theme": "Free time",
+      "context": "A youth club has some money for one special weekend activity for its members.",
+      "question": "How enjoyable and useful would each of these activities be for the young people?",
+      "options": [
+        "A sports tournament",
+        "A day cleaning a local beach or park",
+        "A film night",
+        "A cooking workshop",
+        "A trip to a museum"
+      ],
+      "decision": "Which activity should the club choose?",
+      "teacherNotes": [
+        "Students sometimes just list activities. Prompt them to ask: who would enjoy this, and what would they learn?",
+        "Good link to Part 4 on teamwork and volunteering.",
+        "Part 4 follow-up: team sports, volunteering, how young people spend time."
+      ],
+      "example": [
+        [
+          "A",
+          "Let's begin with the sports tournament. I think it's exciting and people work as a team."
+        ],
+        [
+          "B",
+          "It is, but not everyone enjoys sport. A cooking workshop could suit more people."
+        ],
+        [
+          "A",
+          "That's a fair point. And they learn a useful skill."
+        ],
+        [
+          "B",
+          "Yes. What about the beach cleaning? It's good for the community."
+        ],
+        [
+          "A",
+          "I agree, but it might not feel like a special weekend. Do you think young people would want to go?"
+        ],
+        [
+          "B",
+          "Probably some would. So, shall we choose the cooking workshop?"
+        ],
+        [
+          "A",
+          "Yes, I think it's the best choice for everyone."
+        ]
+      ],
+      "part4": [
+        "Is it better to do sport in a team or alone? Why?",
+        "Why is it important for young people to do volunteer work?",
+        "Do you think young people today have enough free time to take up new activities? Why, or why not?",
+        "Do films teach us anything about other cultures?"
+      ]
+    },
+    {
+      "id": "b2-04",
+      "level": "b2",
+      "title": "Cutting waste at school",
+      "theme": "Environment",
+      "context": "A school wants to produce less waste.",
+      "question": "How much difference could each of these ideas make to the amount of waste a school produces?",
+      "options": [
+        "Reusable water bottles for everyone",
+        "More recycling bins in classrooms",
+        "A school vegetable garden with a compost heap",
+        "A day without paper",
+        "Posters about waste around the school"
+      ],
+      "decision": "Which two ideas should the school try first?",
+      "teacherNotes": [
+        "Check that students give reasons, not just 'it is good for the environment'.",
+        "A strong pair will judge effort against result: the bottles are easy, the garden takes work.",
+        "Part 4 follow-up: personal responsibility versus government rules."
+      ],
+      "example": [
+        [
+          "A",
+          "I think reusable bottles would make a real difference. Plastic bottles are everywhere."
+        ],
+        [
+          "B",
+          "Yes, and it's easy to do. Everyone can start tomorrow. What do you think about posters?"
+        ],
+        [
+          "A",
+          "Hmm, I'm not sure. People often ignore posters."
+        ],
+        [
+          "B",
+          "That's true. Recycling bins might work better because they change what people do every day."
+        ],
+        [
+          "A",
+          "Good point. And the garden would be a nice project, but it takes time."
+        ],
+        [
+          "B",
+          "So, shall we choose the bottles and the bins?"
+        ],
+        [
+          "A",
+          "Yes, they are simple and effective."
+        ]
+      ],
+      "part4": [
+        "Who should do more to protect the environment, individuals or governments?",
+        "Why is it sometimes difficult for people to reduce the amount of waste they produce?",
+        "Do you think young people care more about the environment than older people?",
+        "Would you pay more for products that are better for the environment?"
+      ]
+    },
+    {
+      "id": "c1-01",
+      "level": "c1",
+      "title": "Keeping local traditions alive",
+      "theme": "Culture",
+      "context": "A small town is worried that its local traditions are being forgotten.",
+      "question": "What might be the value of each of these ways of keeping local traditions alive?",
+      "options": [
+        "School projects on local history",
+        "Festivals open to visitors",
+        "Recording older residents' stories",
+        "Support for local craftspeople",
+        "An online archive of photographs and songs"
+      ],
+      "decision": "Which one would be the most worthwhile for the town to fund?",
+      "teacherNotes": [
+        "Look for evaluation language (long-term, authentic, sustainable), not just description.",
+        "Candidates often treat tradition as purely positive. Invite a view on tradition versus change.",
+        "Part 4 follow-up: tourism, globalisation, identity."
+      ],
+      "example": [
+        [
+          "A",
+          "What strikes me about the festivals is that they bring in money as well as visitors. Would you say that's the main point?"
+        ],
+        [
+          "B",
+          "In part, but I wonder whether a festival turns tradition into a show for tourists."
+        ],
+        [
+          "A",
+          "I take your point. Recording older residents' stories feels more authentic."
+        ],
+        [
+          "B",
+          "Building on that, those stories would disappear if nobody records them soon, so it's quite urgent."
+        ],
+        [
+          "A",
+          "Which brings me to the archive. Online access would reach younger people."
+        ],
+        [
+          "B",
+          "On balance, then, shall we settle on the recordings? An archive could be built from them later."
+        ],
+        [
+          "A",
+          "I'd agree. They are urgent and they'd feed everything else."
+        ]
+      ],
+      "part4": [
+        "To what extent does tourism help or harm local cultures?",
+        "Is it important for young people to learn about the history of their area? Why?",
+        "Do traditions have a place in a modern society, or do they hold progress back?",
+        "How has technology changed the way we preserve the past?"
+      ]
+    },
+    {
+      "id": "c1-02",
+      "level": "c1",
+      "title": "Working from home and the city",
+      "theme": "Work and society",
+      "context": "More people in a large city now work from home for part of the week.",
+      "question": "How might each of these changes affect life in the city?",
+      "options": [
+        "Fewer people travelling at rush hour",
+        "Empty office buildings in the centre",
+        "More customers for neighbourhood shops",
+        "Rising house prices in nearby villages",
+        "Less contact between colleagues"
+      ],
+      "decision": "Which change would have the biggest long-term effect?",
+      "teacherNotes": [
+        "Some prompts are advantages, some are drawbacks. Strong candidates notice this and weigh them.",
+        "Encourage speculation language (might, could, would be likely to).",
+        "Part 4 follow-up: work-life balance, urban planning, loneliness."
+      ],
+      "example": [
+        [
+          "A",
+          "There's a lot to consider here. Perhaps we could start with the empty offices. What do you think they might become?"
+        ],
+        [
+          "B",
+          "Possibly flats, which would bring people back to the centre. That would also affect the shops."
+        ],
+        [
+          "A",
+          "Building on that, neighbourhood shops would gain customers, but city-centre cafés might lose them."
+        ],
+        [
+          "B",
+          "That may be true, although some people will still come in on certain days."
+        ],
+        [
+          "A",
+          "Where do you stand on the contact between colleagues? I'd say it matters more than we think."
+        ],
+        [
+          "B",
+          "It comes down to whether companies find other ways to bring people together. In the long run, I think that is the biggest issue."
+        ],
+        [
+          "A",
+          "I'd go along with that. So are we leaning towards the loss of contact?"
+        ]
+      ],
+      "part4": [
+        "Do you think working from home is better for everyone? Why, or why not?",
+        "How might cities need to change if fewer people commute?",
+        "What skills do people need to work well without supervision?",
+        "Is the line between work and private life becoming less clear?"
+      ]
+    },
+    {
+      "id": "c1-03",
+      "level": "c1",
+      "title": "Preparing young people for work",
+      "theme": "Education and careers",
+      "context": "A national education board is reviewing what schools should emphasise.",
+      "question": "How valuable would each of these be in preparing young people for the world of work?",
+      "options": [
+        "Working in teams on long projects",
+        "Learning to code",
+        "Taking part in creative subjects",
+        "Managing money and personal finances",
+        "Learning to cope with failure"
+      ],
+      "decision": "Which two should schools prioritise?",
+      "teacherNotes": [
+        "Listen for hedging and balanced evaluation.",
+        "Pairs may drift into 'everything is important'. Ask them to rank.",
+        "Part 4 follow-up: the purpose of education, how jobs are changing, work experience."
+      ],
+      "example": [
+        [
+          "A",
+          "One angle we might take is which of these skills is hardest to learn later. Coding, for example, can be picked up at any age."
+        ],
+        [
+          "B",
+          "I'd push back on that slightly, because it depends on the person. But I see what you mean."
+        ],
+        [
+          "A",
+          "Learning to cope with failure seems more basic. Would you say that's realistic for schools to teach?"
+        ],
+        [
+          "B",
+          "It would be, if teachers let students attempt difficult projects. Which brings me to teamwork."
+        ],
+        [
+          "A",
+          "Yes, long group projects would involve both failure and cooperation."
+        ],
+        [
+          "B",
+          "So if we had to prioritise, I'd suggest teamwork and coping with failure."
+        ],
+        [
+          "A",
+          "Agreed. They support all the other skills."
+        ]
+      ],
+      "part4": [
+        "To what extent should schools prepare students for specific jobs?",
+        "How do you think the world of work will change over the next twenty years?",
+        "Is it better to study what you enjoy or what will lead to a good job?",
+        "What can employers do to support young people at the start of their careers?"
+      ]
+    },
+    {
+      "id": "c1-04",
+      "level": "c1",
+      "title": "Making public spaces welcoming",
+      "theme": "Cities and community",
+      "context": "A city wants its central squares and parks to be places where more people feel comfortable.",
+      "question": "How might each of these help to make public spaces more welcoming?",
+      "options": [
+        "More trees and green areas",
+        "Public art and sculpture",
+        "Better lighting at night",
+        "Free events and performances",
+        "More seating and shelter"
+      ],
+      "decision": "Which would do most to make a space welcoming for everyone?",
+      "teacherNotes": [
+        "Good for 'for whom?' comparisons: older people, families, teenagers, people on their own.",
+        "Encourage candidates to link points (lighting and safety, events and community).",
+        "Part 4 follow-up: community, safety, who public space is for."
+      ],
+      "example": [
+        [
+          "A",
+          "What strikes me is that a space feels welcoming only if people feel safe. Better lighting seems fundamental."
+        ],
+        [
+          "B",
+          "I take your point, but lighting alone doesn't make a place pleasant. Trees and seating would invite people to stay."
+        ],
+        [
+          "A",
+          "That would also have a knock-on effect on events, since performers need an audience that lingers."
+        ],
+        [
+          "B",
+          "That may be true, although art can draw people in even without events."
+        ],
+        [
+          "A",
+          "On balance, then, shall we go for the seating and the greenery? They help almost everybody."
+        ],
+        [
+          "B",
+          "I'd agree, particularly for older people and families, who need somewhere to rest."
+        ]
+      ],
+      "part4": [
+        "Who should decide how public spaces are used?",
+        "Do you think people spend enough time outdoors in cities? Why, or why not?",
+        "How can a city make sure that no group feels left out of public life?",
+        "Does art in public places have a real impact on people's lives?"
+      ]
+    }
+  ]
 }
