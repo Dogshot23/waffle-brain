@@ -212,6 +212,7 @@ ${banner()}
   <ul>${exam.howItWorks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <p class="small">These are Cambridge-style tasks written for practice. Exact wording and timing in the real exam may differ.</p>
   <p class="small">Want the full picture first? Read the <a href="/cambridge/guides/${exam.slug}-guide/">${esc(exam.name)} Speaking Part 2 guide</a>.</p>
+  <p class="small">Next: practise <a href="/cambridge/${exam.slug.replace('part-2', 'part-3')}/">${esc(exam.name)} Speaking Part 3</a>, the collaborative task.</p>
 </section>
 
 <section class="tasks" aria-labelledby="tasks-h">
@@ -266,6 +267,9 @@ ${banner()}
 <h1>Cambridge Speaking Part 2: photograph practice</h1>
 <p class="lede">Free, exam-style photograph tasks for B2 First and C1 Advanced. Choose an exam, then use <strong>Exam practice</strong> for a clean timed task or <strong>Guided practice</strong> for useful language, a plan and teacher notes. Works on a shared screen in an online lesson, and students can open the same task on their own device.</p>
 <ul class="exam-cards">${cards}</ul>
+<section class="part3-cards" aria-labelledby="p3-h"><h2 id="p3-h">Speaking Part 3: collaborative task</h2>
+<p>Discuss a question and five ideas with a partner, then decide together. Reading timer, 2-minute discussion and 1-minute decision included.</p>
+<ul class="exam-cards"><li class="exam-card"><a href="/cambridge/b2-first-speaking-part-3/"><span class="card-text"><strong>B2 First Speaking Part 3</strong><span>Four Cambridge-style tasks with a question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-part-3/"><span class="card-text"><strong>C1 Advanced Speaking Part 3</strong><span>Four Cambridge-style tasks with a central question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li></ul></section>
 <section class="how"><h2>Two ways to practise</h2>
 <ul><li><strong>Exam practice:</strong> photographs, the written question, a one-minute timer and a partner follow-up question. Nothing else on screen.</li>
 <li><strong>Guided practice:</strong> the same task, with an optional plan, useful expressions, vocabulary, ideas for when you run out of things to say, and teacher guidance. It sits below the task and is collapsed until you open it.</li></ul>

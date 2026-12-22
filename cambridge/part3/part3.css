@@ -1,0 +1,81 @@
+/* Speaking Part 3 practice pages. Loads after /cambridge/cambridge.css. No inline styles anywhere. */
+.lab-controls { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin: 8px 0 14px; }
+.lab-controls label { font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+select, .field { font: inherit; font-size: 15px; min-height: 40px; padding: 4px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--page); color: var(--ink); max-width: 100%; }
+textarea.field { width: 100%; min-height: 80px; }
+.link-box { width: min(100%, 520px); }
+
+/* Part 3 ring: five cards around the question. Desktop 3 columns; phone stacks, question first */
+.ring { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "o1 o2 o3" "o4 q o5"; align-items: stretch; }
+.ring-q { grid-area: q; background: var(--ticket); color: var(--ticket-ink); border-radius: 10px; padding: 16px 18px; border-left: 8px solid var(--ac); box-shadow: var(--tk-shadow); display: flex; flex-direction: column; justify-content: center; text-align: center; min-height: 170px; }
+.ring-q .q-intro { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
+.ring-q .q-one { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(18px, 2.3vw, 26px); line-height: 1.25; margin-top: 6px; }
+.ring-opt { background: var(--chip); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-size: clamp(16px, 1.7vw, 20px); font-weight: 600; min-height: 84px; }
+.ring-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--seg-on); color: var(--seg-on-ink); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.ring-o1 { grid-area: o1; } .ring-o2 { grid-area: o2; } .ring-o3 { grid-area: o3; } .ring-o4 { grid-area: o4; } .ring-o5 { grid-area: o5; }
+.ring.is-blank .ring-opt, .ring.is-blank .ring-q .q-one { visibility: hidden; }
+@media (max-width: 700px) {
+  .ring { grid-template-columns: 1fr; grid-template-areas: "q" "o1" "o2" "o3" "o4" "o5"; }
+  .ring-q { min-height: 0; text-align: left; }
+  .ring-opt { min-height: 60px; }
+}
+
+.phase-steps { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 6px 0; }
+.phase-steps li { padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.phase-steps li.on { background: var(--seg-on); color: var(--seg-on-ink); border-color: var(--seg-on); }
+.phase-steps li.done { border-style: dashed; }
+.decision-q { background: var(--ticket); color: var(--ticket-ink); border-left: 8px solid var(--gold); border-radius: 6px; padding: 12px 16px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(18px, 2.2vw, 24px); }
+.sr-live { min-height: 1.4em; font-weight: 800; }
+.lab-note { font-size: 12.5px; color: var(--muted); max-width: 80ch; }
+.pill { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: var(--chip-h); }
+
+/* exam vs guided (mirrors cambridge.css behaviour) */
+body[data-mode="exam"] .guided, body[data-mode="exam"] .guided-only { display: none; }
+body[data-view="student"] [data-teacher] { display: none; }
+.guided-box { margin-top: 16px; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 16px 14px; }
+.guided-box details { border-top: 1px solid var(--line); padding: 8px 0; }
+.guided-box summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.guided-box ul { padding-left: 20px; display: grid; gap: 3px; margin-top: 6px; }
+.convo { list-style: none; padding-left: 0; display: grid; gap: 6px; }
+.convo li { padding: 6px 10px; border-radius: 8px; background: var(--chip); }
+.convo b { margin-right: 6px; color: var(--accent-text); }
+
+/* present (full screen) */
+.present-wrap.is-present { position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 14px 18px 18px; background: var(--page); align-content: start; }
+.present-wrap:fullscreen { overflow: auto; padding: 14px 18px 18px; background: var(--page); }
+.is-present .ring-opt, .present-wrap:fullscreen .ring-opt { font-size: clamp(20px, 2.4vw, 32px); }
+.is-present .ring-q .q-one, .present-wrap:fullscreen .ring-q .q-one { font-size: clamp(24px, 3vw, 40px); }
+.is-present .timer-time, .present-wrap:fullscreen .timer-time { font-size: clamp(56px, 8vw, 110px); }
+body.present-open .cam-top, body.present-open .cam-foot, body.present-open .cam-main > :not(.present-host) { display: none; }
+body.present-open { overflow: hidden; }
+/* QA fix 2026-12-22: ../cambridge.css hides every .cam-main child except .tasks-wrap while presenting, which also hid .present-host and left a blank screen. This is more specific, so the prototype stage stays visible. */
+body.present-open main.cam-main > .present-host { display: block; }
+.present-wrap { display: grid; gap: 14px; }
+.is-present .not-in-present, .present-wrap:fullscreen .not-in-present { display: none; }
+
+.modebar { position: static; } .not-in-present h2 { margin: 18px 0 6px; }
+/* Part 3 compact layout (release-candidate pass): toolbar on one row, timer above the cards, so the question, the five ideas and the timer are visible without scrolling on a laptop screen. */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 4px 0 8px; }
+.toolbar .modebar { margin: 0; padding: 0; position: static; }
+.toolbar .lab-controls { margin: 0; }
+.cam-main h1 { font-size: clamp(22px, 3vw, 32px); margin: 2px 0 4px; }
+.crumbs { margin-top: 2px; }
+.present-wrap { gap: 8px; }
+.present-wrap > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.present-wrap > header h2 { font-size: clamp(18px, 2.2vw, 24px); margin: 0; }
+.timer { grid-template-columns: auto 1fr; grid-template-areas: "read controls" "bar bar" "status status"; align-items: center; padding: 8px 14px; gap: 6px 18px; }
+.timer-read { grid-area: read; } .timer-controls { grid-area: controls; justify-content: flex-end; } .timer-bar { grid-area: bar; height: 6px; } .timer-status { grid-area: status; min-height: 0; margin: 0; font-size: 13px; }
+.timer-time { font-size: clamp(36px, 4.4vw, 52px); }
+.ring { gap: 8px; }
+.ring-q { min-height: 110px; padding: 10px 16px; }
+.ring-opt { min-height: 64px; padding: 8px 14px; }
+.decision-q { margin: 0; }
+.instruction { margin: 0; font-size: 14px; }
+.phase-steps { margin: 0; }
+@media (max-width: 760px) {
+  .timer { grid-template-columns: 1fr; grid-template-areas: "read" "bar" "controls" "status"; }
+  .timer-controls { justify-content: flex-start; }
+  .timer-controls .btn { flex: 1 1 40%; }
+}
+.is-present .timer-time, .present-wrap:fullscreen .timer-time { font-size: clamp(56px, 8vw, 110px); }
+
