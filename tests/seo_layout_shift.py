@@ -7,7 +7,8 @@ def chk(n, ok, i=""):
 INIT = "window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentInput)window.__cls+=e.value}}).observe({type:'layout-shift',buffered:true});"
 # (page, desktop budget, mobile budget). "Good" in web.dev terms is 0.1.
 BUDGET = [("/", 0.12, 0.06), ("/student.html", 0.08, 0.1), ("/cambridge/", 0.05, 0.08), ("/cambridge/b2-first-speaking-part-2/", 0.1, 0.05), ("/cambridge/c1-advanced-speaking-part-2/", 0.1, 0.05),
-          ("/cambridge/b2-first-speaking-part-3/", 0.1, 0.1), ("/cambridge/c1-advanced-speaking-part-3/", 0.1, 0.1), ("/cambridge/guides/", 0.05, 0.05)]
+          ("/cambridge/b2-first-speaking-part-3/", 0.1, 0.1), ("/cambridge/c1-advanced-speaking-part-3/", 0.1, 0.1), ("/cambridge/guides/", 0.05, 0.05),
+          ("/cambridge/b2-first-speaking-questions/", 0.05, 0.05), ("/cambridge/c1-advanced-speaking-questions/", 0.05, 0.05)]
 with sync_playwright() as p:
     b = getattr(p, __import__('os').environ.get('WB_BROWSER','chromium')).launch()
     for path, bd, bm in BUDGET:

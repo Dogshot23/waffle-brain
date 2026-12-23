@@ -194,6 +194,7 @@ def question_page(part):
     <li><a href="/cambridge/practice/mock/"><strong>Mock speaking test</strong><span>All four parts in order, with timers and a practice sheet.</span></a></li>
     <li><a href="/cambridge/b2-first-speaking-part-2/"><strong>Part 2 and Part 3 practice</strong><span>Photograph long turns and collaborative tasks, with timers.</span></a></li>
   </ul>
+  <p class="small">Read the questions as text: <a href="/cambridge/b2-first-speaking-questions/">B2 First Speaking questions</a> &middot; <a href="/cambridge/c1-advanced-speaking-questions/">C1 Advanced Speaking questions</a>.</p>
 </section>
 '''
     h += foot(["/cambridge/practice/practice-lib.js", "/cambridge/practice/qpractice.js"])

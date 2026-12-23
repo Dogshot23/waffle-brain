@@ -4,6 +4,7 @@ BASE = os.environ.get('WB_BASE', 'http://127.0.0.1:9202').rstrip('/')
 PAGES = ['/cambridge/', '/cambridge/b2-first-speaking-part-2/', '/cambridge/c1-advanced-speaking-part-2/',
          '/cambridge/b2-first-speaking-part-3/', '/cambridge/c1-advanced-speaking-part-3/',
          '/cambridge/practice/interview/', '/cambridge/practice/discussion/', '/cambridge/practice/mock/',
+         '/cambridge/b2-first-speaking-questions/', '/cambridge/c1-advanced-speaking-questions/',
          '/cambridge/guides/']
 BAD = [r'payment\.js', r'WaffleAccess', r'paywall', r'stripe', r'checkout', r'\$\s?\d', r'9\.99', r'lifetime', r'unlock', r'\bPRO\b', r'premium', r'sign[ -]?in\b(?!\W*(needed|required)?\W*$)', r'log ?in\b', r'<form', r'type="email"', r'type="password"']
 OK_PHRASES = ['no sign-in', 'no sign-up', 'without sign']
