@@ -215,6 +215,7 @@ def page(key):
   <h2 id="time-h">About the timings</h2>
   <p class="lab-note" id="timing-note"></p>
   <p class="small">Looking for the other level? Try <a href="{L['other'][1]}">{esc(L['other'][0])} Speaking Part 3</a>.</p>
+  <p class="small">Part 4 follows Part 3: read the <a href="/cambridge/{'c1-advanced' if key == 'c1' else 'b2-first'}-speaking-questions/">{L['name']} Speaking questions for Part 1 and Part 4</a>.</p>
 </section>
 
 <section class="more" aria-labelledby="more-h">
