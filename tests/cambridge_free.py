@@ -16,6 +16,9 @@ def js_files(html):
 for p in PAGES:
     html = get(p); texts = [html] + [get(j) for j in js_files(html) if not j.endswith('analytics.js')]
     html_nocard = re.sub(r'<li><a href="/"><strong>Premium collections</strong>.*?</li>', '', html, flags=re.S)  # the one existing, labelled link to the app's separate paid collections
+    if p == '/cambridge/':  # the hub (a signpost page, not an activity) carries the one labelled Premium panel and the free-versus-Premium explainer
+        html_nocard = re.sub(r'<section class="hub-two".*?</section>', '', html_nocard, flags=re.S)
+        html_nocard = re.sub(r'<section class="hub-premium".*?</section>', '', html_nocard, flags=re.S)
     texts[0] = re.sub(r'<form method="dialog">.*?</form>', '', html_nocard, flags=re.S)
     texts[1:] = [re.sub(r"'Part \$1, '", '', t) for t in texts[1:]]
     for pat in BAD:

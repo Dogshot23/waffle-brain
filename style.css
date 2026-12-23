@@ -466,7 +466,7 @@ html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 
 .pc-tab.is-on { background: var(--seg-on); color: var(--seg-on-ink); border-color: transparent; } .pc-tab.is-on small { color: inherit; opacity: .75; }
 .pc-tab.pc-cam { background: #16305C; color: #FFF6DD; border: 2px solid #F5B531; } .pc-tab.pc-cam small { color: #C4CFE8; }
 .pc-tab.pc-cam:hover { background: #1F3D72; }
-html[data-theme="light"] .pc-tab.pc-cam { background: #FFF9E8; color: #0E2347; } html[data-theme="light"] .pc-tab.pc-cam small { color: #46506E; } html[data-theme="light"] .pc-tab.pc-cam small em { color: #B4811A; } html[data-theme="light"] .pc-tab.pc-cam:hover { background: #fff; }
+html[data-theme="light"] .pc-tab.pc-cam { background: #FFF9E8; color: #0E2347; } html[data-theme="light"] .pc-tab.pc-cam small { color: #46506E; } html[data-theme="light"] .pc-tab.pc-cam small em { color: #8F5200; } html[data-theme="light"] .pc-tab.pc-cam:hover { background: #fff; }
 .pc-tab.pc-guides { flex: 0 1 auto; }
 @media (max-width: 700px) {
   .pc-products { margin: 0 0 8px; } .pc-tab { padding: 6px 9px; gap: 6px; } .pc-tab small { display: none; } .pc-tab b { font-size: 12.5px; } .pc-ico { font-size: 18px; }

@@ -76,7 +76,7 @@ with sync_playwright() as p:
     c.route('**/.netlify/functions/create-checkout', create)
     c.route('https://checkout.stripe.com/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<h1>mock stripe</h1>'))
     pg.goto(BASE + '/cambridge/')
-    with pg.expect_navigation(): pg.click('.cam-nav a[href="/"]')
+    with pg.expect_navigation(): pg.click('.hub-tab[href="/"]')
     pg.wait_for_function("document.getElementById('prompt-card').dataset.waffleId")
     chk('no from= parameter and nothing stored from Cambridge', 'from=' not in pg.url and pg.evaluate("sessionStorage.getItem('wb_from')") is None)
     pg.evaluate("document.querySelector('li.waffle-option[data-collection=medical]').click()"); pg.wait_for_timeout(200)
