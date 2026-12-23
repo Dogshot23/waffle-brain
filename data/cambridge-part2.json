@@ -124,7 +124,7 @@
             "Common errors: \"in the picture 1\" for \"in the first picture\"; might without a reason; very long descriptions.",
             "Pronunciation to check: comfortable, atmosphere, productive."
           ],
-          "modelAnswer": "Both photos show people working, but in very different places. In the first photo a woman is working in a busy café, whereas in the second a man is working at a desk in a quiet room at home. I think the woman might have chosen the café because she enjoys the lively atmosphere, or perhaps she wanted a change from working at home. It looks as if she's concentrating, so the noise probably doesn't bother her. The man, on the other hand, may prefer working at home because it's peaceful and he can avoid the journey to an office, which saves time. He's wearing headphones, so he might want to avoid distractions.",
+          "modelAnswer": "Both photos show people working, but in very different places. In the first photo a woman is working in a busy café, whereas in the second a man is working at a desk in a quiet room, perhaps at home. I think the woman might have chosen the café because she enjoys the lively atmosphere, or perhaps she wanted a change from working at home. It looks as if she's concentrating, so the noise probably doesn't bother her. The man, on the other hand, may prefer working at home because it's peaceful and he can avoid the journey to an office, which saves time. He's wearing headphones, so he might want to avoid distractions.",
           "modelPartnerAnswer": "I'd prefer the café, because I like being around other people and I get lonely working alone at home.",
           "extensionQuestions": [
             "What kinds of job are easiest to do from home?",
