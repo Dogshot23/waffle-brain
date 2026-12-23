@@ -453,3 +453,25 @@ html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 
 
 /* Long Collection names ("Cambridge Prompt Cards") wrap to a second line in the list instead of being cut off. */
 .waffle-option-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+
+/* ── Product navigation (Speaking prompts | Cambridge exam practice | Guides): navy, cream and gold ── */
+.pc-products { display: flex; gap: 8px; margin: 0 0 12px; }
+.pc-tab { flex: 1 1 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 48px; border-radius: 10px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); background: var(--chip); min-width: 0; }
+.pc-tab:hover { background: var(--chip-h); }
+.pc-tab b { display: block; font: 700 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
+.pc-tab small { display: block; font-size: 11.5px; color: var(--muted); }
+.pc-tab small em { font-style: normal; font-weight: 800; color: #F5B531; }
+.pc-ico { font-size: 22px; }
+.pc-free { display: none; margin-left: 4px; padding: 1px 7px; border-radius: 99px; background: #F5B531; color: #0E2347; font: 800 9.5px/1.6 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+.pc-tab.is-on { background: var(--seg-on); color: var(--seg-on-ink); border-color: transparent; } .pc-tab.is-on small { color: inherit; opacity: .75; }
+.pc-tab.pc-cam { background: #16305C; color: #FFF6DD; border: 2px solid #F5B531; } .pc-tab.pc-cam small { color: #C4CFE8; }
+.pc-tab.pc-cam:hover { background: #1F3D72; }
+html[data-theme="light"] .pc-tab.pc-cam { background: #FFF9E8; color: #0E2347; } html[data-theme="light"] .pc-tab.pc-cam small { color: #46506E; } html[data-theme="light"] .pc-tab.pc-cam small em { color: #B4811A; } html[data-theme="light"] .pc-tab.pc-cam:hover { background: #fff; }
+.pc-tab.pc-guides { flex: 0 1 auto; }
+@media (max-width: 700px) {
+  .pc-products { margin: 0 0 8px; } .pc-tab { padding: 6px 9px; gap: 6px; } .pc-tab small { display: none; } .pc-tab b { font-size: 12.5px; } .pc-ico { font-size: 18px; }
+  .pc-free { display: inline-block; }
+}
+html[data-view="compact"] .pc-products { display: none; }
+/* one-column layout (phones, narrow windows): product navigation goes first, above the Collection and Level controls */
+.pc-products { order: 0; flex: 1 1 100%; }

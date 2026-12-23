@@ -200,3 +200,15 @@
 
   setMode(mode);
 })();
+
+// Hub only: exam selector (B2 First / C1 Advanced). Without JavaScript every card stays visible.
+(function () {
+  var box = document.getElementById('hub-levels'); if (!box) return;
+  box.hidden = false;
+  var btns = box.querySelectorAll('.hub-lv'), cards = document.querySelectorAll('.hub-cards .exam-card[data-lv]');
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var lv = b.getAttribute('data-lv');
+    btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.hidden = !(lv === 'all' || c.getAttribute('data-lv') === lv); });
+  }); });
+})();

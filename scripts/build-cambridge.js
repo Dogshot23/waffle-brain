@@ -72,29 +72,38 @@ function partNav(active, level) {
   return `<nav class="parts-row" aria-label="Speaking parts">${items.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>\n`;
 }
 
+function productTabs() {
+  return `<nav class="hub-tabs" aria-label="WaffleBrain sections">
+    <a class="hub-tab" href="/"><span class="hub-ico" aria-hidden="true">🧇</span><span><b>Speaking prompts</b><small>Any lesson, any level</small></span></a>
+    <a class="hub-tab is-on" href="/cambridge/" aria-current="page"><span class="hub-ico" aria-hidden="true">🏛️</span><span><b>Cambridge exam practice <span class="hub-free">Free</span></b><small>B2 First &amp; C1 Advanced</small></span></a>
+    <a class="hub-tab hub-guides" href="/cambridge/guides/"><span class="hub-ico" aria-hidden="true">📖</span><span><b>Guides</b><small>For teachers</small></span></a>
+  </nav>`;
+}
+
 function siteHeader(active) {
-  return `<header class="cam-top">
-  <a class="cam-logo" href="/" aria-label="WaffleBrain home"><span class="logo-img" role="img" aria-label="WaffleBrain"></span></a>
-  <nav class="cam-nav" aria-label="Main">
+  const nav = active === 'hub' ? productTabs() : `<nav class="cam-nav" aria-label="Main">
     <a href="/cambridge/"${active === 'hub' ? ' aria-current="page"' : ''}>Cambridge practice</a>
     <a href="/cambridge/guides/">Guides</a>
     <a href="/">WaffleBrain app</a>
     <a href="/student.html">Student Mode</a>
-  </nav>
+  </nav>`;
+  return `<header class="cam-top">
+  <a class="cam-logo" href="/" aria-label="WaffleBrain home"><span class="logo-img" role="img" aria-label="WaffleBrain"></span></a>
+  ${nav}
   <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Light theme" title="Switch between dark and light theme"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </header>`;
 }
 
 const banner = () => PUBLISH ? '' : `<p class="proto-banner" role="note"><strong>Prototype for owner review.</strong> One task per exam so far; hidden from search engines (noindex). Not deployed.</p>`;
 
-function moreStrip() {
+function moreStrip(noPremium) {
   return `<section class="more" aria-labelledby="more-h">
   <h2 id="more-h">More free speaking activities from WaffleBrain</h2>
   <p>WaffleBrain gives online English teachers an instant speaking prompt: press Space and your student has something to talk about. 1,600+ prompts are free.</p>
   <ul class="more-cards">
     <li><a href="/"><strong>Open WaffleBrain (free)</strong><span>Teacher view: General English, Business, Kids, Travel, Debate and Conversation Club, three levels from A1 to B2+.</span></a></li>
     <li><a href="/student.html"><strong>Student Mode (free, no sign-in)</strong><span>Share one link and your student opens the same activities on their own device.</span></a></li>
-    <li><a href="/"><strong>Premium collections</strong><span>Cambridge Prompt Cards: 180 quick cards from A2 Key to C1 (not needed for the free practice here), plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>
+${noPremium ? '' : `    <li><a href="/"><strong>Premium collections</strong><span>Cambridge Prompt Cards: 180 quick cards from A2 Key to C1 (not needed for the free practice here), plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>`}
   </ul>
 </section>`;
 }
@@ -268,7 +277,16 @@ function hubPage() {
       { '@type': 'CollectionPage', name: 'Cambridge Speaking practice: Parts 1 to 4 and mock test', url: SITE + '/cambridge/', inLanguage: 'en', isAccessibleForFree: true }
     ]
   };
-  const cards = DATA.exams.map((e) => `<li class="exam-card"><a href="/cambridge/${e.slug}/"><img src="/images/cambridge/${e.tasks[0].photos[0].file}.webp" width="1200" height="800" alt="" loading="lazy"><span class="card-text"><strong>${esc(e.name)} Speaking Part 2</strong><span>${esc(e.intro)}</span><span class="card-go">Practise now &rarr;</span></span></a></li>`).join('');
+  const P3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'cambridge', 'part3', 'part3-tasks.json'), 'utf8')).tasks;
+  const QS = JSON.parse(fs.readFileSync(path.join(ROOT, 'cambridge', 'practice', 'data', 'questions.json'), 'utf8')).themes[0];
+  const LV = { 'b2-first': 'b2', 'c1-advanced': 'c1' };
+  const cards = DATA.exams.map((e) => { const ph = e.tasks[0].photos.slice(0, 2).map((p) => `<img src="/images/cambridge/${p.file}.webp" width="1200" height="800" alt="" loading="lazy">`).join('');
+    return `<li class="exam-card" data-lv="${LV[e.slug]}"><a href="/cambridge/${e.slug}/"><span class="hub-art hub-photos">${ph}</span><span class="card-text"><strong>${esc(e.name)} Speaking Part 2</strong><span>${esc(e.intro)}</span><span class="card-go">Practise now &rarr;</span></span></a></li>`; }).join('');
+  const MOCKART = DATA.exams[0].tasks[0].photos.slice(0, 2).map((p) => `<img src="/images/cambridge/${p.file}.webp" width="1200" height="800" alt="" loading="lazy">`).join('');
+  const p3card = (lv, name, blurb) => { const t = P3.find((x) => x.level === lv); return `<li class="exam-card" data-lv="${lv}"><a href="/cambridge/${lv === 'c1' ? 'c1-advanced' : 'b2-first'}-speaking-part-3/"><span class="hub-art hub-task"><span class="hub-q">${esc(t.question)}</span><span class="hub-ideas">${t.options.map((o) => `<span>${esc(o)}</span>`).join('')}</span></span><span class="card-text"><strong>${name} Speaking Part 3</strong><span>${blurb}</span><span class="card-go">Practise now &rarr;</span></span></a></li>`; };
+  const p3cards = p3card('b2', 'B2 First', 'Four Cambridge-style tasks with a question, five ideas and the exam timings.') + p3card('c1', 'C1 Advanced', 'Four Cambridge-style tasks with a central question, five ideas and the exam timings.');
+  const bub = (a) => a.map((x) => `<span class="hub-bubble">${esc(x)}</span>`).join('');
+  const p14cards = `<li class="exam-card"><a href="/cambridge/practice/interview/"><span class="hub-art hub-chat"><i>Part 1</i>${bub(QS.b2.p1.slice(0, 2))}</span><span class="card-text"><strong>Speaking Part 1: interview</strong><span>Personal questions by theme, with follow-up prompts and a 2-minute timer.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/discussion/"><span class="hub-art hub-chat"><i>Part 4</i>${bub(QS.b2.p4.slice(0, 2))}</span><span class="card-text"><strong>Speaking Part 4: discussion</strong><span>Discussion questions, including sets that follow each Part 3 task.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/mock/"><span class="card-text"><strong>Mock speaking test</strong><span>Parts 1 to 4 in order, with timers and a practice sheet.</span><span class="card-go">Start a mock test &rarr;</span></span></a></li>`;
   return head({
     title: 'Cambridge Speaking Part 2 Photographs, Parts 1 to 4 | WaffleBrain',
     description: 'Free Cambridge-style Speaking practice for B2 First and C1 Advanced: interview, photograph tasks, collaborative tasks, discussion and a mock test, with timers.',
@@ -279,20 +297,53 @@ ${siteHeader('hub')}
 ${banner()}
 <h1>Cambridge Speaking practice: all four parts and a mock test</h1>
 <p class="lede">Free, exam-style speaking practice for B2 First and C1 Advanced: the interview (Part 1), photograph long turns (Part 2), collaborative tasks (Part 3), discussion (Part 4) and a full mock test. Start with <strong>Part 2</strong> below, or jump straight to any part. Choose an exam, then use <strong>Exam practice</strong> for a clean timed task or <strong>Guided practice</strong> for useful language, a plan and teacher notes. Works on a shared screen in an online lesson, and students can open the same task on their own device.</p>
+<div class="hub-levels" id="hub-levels" role="group" aria-label="Choose your exam" hidden>
+  <button type="button" class="hub-lv is-on" data-lv="all" aria-pressed="true"><b>Both exams</b></button>
+  <button type="button" class="hub-lv" data-lv="b2" aria-pressed="false"><b>B2 First</b><small>FCE</small></button>
+  <button type="button" class="hub-lv" data-lv="c1" aria-pressed="false"><b>C1 Advanced</b><small>CAE</small></button>
+</div>
+<p class="hub-names small">B2 First (FCE, formerly First Certificate) and C1 Advanced (CAE, formerly Certificate in Advanced English). B1 Preliminary practice is coming.</p>
+<section class="hub-mock" aria-labelledby="mock-h">
+  <div class="hub-mock-main">
+    <p class="hub-eyebrow">Full mock examination <span class="hub-free">Free</span></p>
+    <h2 id="mock-h">Run a complete speaking test, start to finish</h2>
+    <p>One screen for you and your partner: Parts 1 to 4 in order, with timers, photographs, the collaborative task and a practice sheet.</p>
+    <ul class="hub-steps" aria-label="What the mock test covers"><li><b>1</b> Interview</li><li><b>2</b> Long turn</li><li><b>3</b> Collaborative task</li><li><b>4</b> Discussion</li></ul>
+    <p class="hub-cta"><a class="hub-btn" href="/cambridge/practice/mock/">Start a mock test</a><span class="small">Choose B2 First or C1 Advanced on the next screen.</span></p>
+  </div>
+  <div class="hub-mock-art" aria-hidden="true">${MOCKART}<span class="hub-timer">1:00</span></div>
+</section>
 ${partNav('', 'b2')}<h2 id="p2-h">Speaking Part 2: photograph long turn</h2>
-<ul class="exam-cards">${cards}</ul>
+<ul class="exam-cards hub-cards">${cards}</ul>
 <section class="part3-cards" aria-labelledby="p3-h"><h2 id="p3-h">Speaking Part 3: collaborative task</h2>
 <p>Discuss a question and five ideas with a partner, then decide together. Reading timer, 2-minute discussion and 1-minute decision included.</p>
-<ul class="exam-cards"><li class="exam-card"><a href="/cambridge/b2-first-speaking-part-3/"><span class="card-text"><strong>B2 First Speaking Part 3</strong><span>Four Cambridge-style tasks with a question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-part-3/"><span class="card-text"><strong>C1 Advanced Speaking Part 3</strong><span>Four Cambridge-style tasks with a central question, five ideas and the exam timings.</span><span class="card-go">Practise now &rarr;</span></span></a></li></ul></section>
+<ul class="exam-cards hub-cards">${p3cards}</ul></section>
 <section class="part3-cards" aria-labelledby="p14-h"><h2 id="p14-h">Part 1, Part 4 and the mock test</h2>
 <p>Interview and discussion questions for both exams, and a full practice speaking test for a pair of candidates.</p>
-<ul class="exam-cards"><li class="exam-card"><a href="/cambridge/practice/interview/"><span class="card-text"><strong>Speaking Part 1: interview</strong><span>Personal questions by theme, with follow-up prompts and a 2-minute timer.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/discussion/"><span class="card-text"><strong>Speaking Part 4: discussion</strong><span>Discussion questions, including sets that follow each Part 3 task.</span><span class="card-go">Practise now &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/practice/mock/"><span class="card-text"><strong>Mock speaking test</strong><span>Parts 1 to 4 in order, with timers and a practice sheet.</span><span class="card-go">Start a mock test &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/b2-first-speaking-questions/"><span class="card-text"><strong>B2 First Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-questions/"><span class="card-text"><strong>C1 Advanced Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li></ul></section>
+<ul class="exam-cards hub-cards">${p14cards}
+<li class="exam-card"><a href="/cambridge/b2-first-speaking-questions/"><span class="card-text"><strong>B2 First Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-questions/"><span class="card-text"><strong>C1 Advanced Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li></ul></section>
+<section class="hub-two" aria-labelledby="two-h"><h2 id="two-h">Two different things: which do you need?</h2>
+<div class="hub-two-grid">
+  <article class="hub-col hub-col-free"><p class="hub-eyebrow">Free interactive practice <span class="hub-free">Free</span></p><h3>Cambridge Speaking Practice</h3>
+  <p>Timed practice you run on screen: photographs, collaborative tasks, interview and discussion questions, and the mock test.</p>
+  <ul><li>Parts 1 to 4 and a full mock test</li><li>B2 First and C1 Advanced</li><li>Timers and teacher notes, no sign-up</li><li>Everything on this page stays free</li></ul></article>
+  <article class="hub-col hub-col-cards"><p class="hub-eyebrow">Premium</p><h3>Cambridge Prompt Cards</h3>
+  <p>180 quick imagine-and-describe prompt cards from A2 Key to C1, for the WaffleBrain app. Handy for warm-ups and short speaking bursts.</p>
+  <ul><li>Teacher view and matching Student view</li><li>Not needed for the free practice on this page</li></ul></article>
+</div></section>
+<section class="hub-premium" aria-labelledby="prem-h">
+  <div class="hub-prem-text"><p class="hub-eyebrow">WaffleBrain Premium</p><h2 id="prem-h">765 Premium prompts. One payment. Lifetime access.</h2>
+  <p class="hub-price"><b>$9.99</b> once, for good</p>
+  <p class="hub-cta"><a class="hub-btn" href="/">Unlock Premium</a><a class="hub-btn hub-ghost" href="/student.html?collection=cambridge">See an example card</a></p></div>
+  <ul class="hub-prem-list" aria-label="Premium collections"><li><b>180</b> Cambridge Prompt Cards</li><li><b>135</b> IELTS-style Speaking</li><li><b>180</b> Medical English</li><li><b>270</b> Hospitality English</li></ul>
+</section>
 <section class="how"><h2>Two ways to practise</h2>
 <ul><li><strong>Exam practice:</strong> photographs, the written question, a one-minute timer and a partner follow-up question. Nothing else on screen.</li>
 <li><strong>Guided practice:</strong> the same task, with an optional plan, useful expressions, vocabulary, ideas for when you run out of things to say, and teacher guidance. It sits below the task and is collapsed until you open it.</li></ul>
 <p class="small">All tasks are Cambridge-style practice written for this site.</p>
 <p class="small">New to Speaking Part 2? Read the <a href="/cambridge/guides/b2-first-speaking-part-2-guide/">B2 First guide</a> or the <a href="/cambridge/guides/c1-advanced-speaking-part-2-guide/">C1 Advanced guide</a>, or see <a href="/cambridge/guides/">all Cambridge Speaking guides</a>.</p></section>
-${moreStrip()}
+
+${moreStrip(true)}
 </main>
 ${footer()}
 <script src="/cambridge/cambridge.js"></script>
