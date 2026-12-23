@@ -450,3 +450,6 @@ html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 
   html:not([data-view="compact"]) #prompt-text:empty { min-height: 93px; }
   html:not([data-view="compact"]) .waffle-text:empty { min-height: 63px; }
 }
+
+/* Long Collection names ("Cambridge Prompt Cards") wrap to a second line in the list instead of being cut off. */
+.waffle-option-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
