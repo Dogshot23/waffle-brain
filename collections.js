@@ -48,7 +48,7 @@ const COLLECTIONS = [
   { id: 'conversation-club', name: 'Conversation Club', icon: '☕', group: 'everyday',  categoryLabel: 'Topic',     locked: false, comingSoon: false },
   { id: 'medical',           name: 'Medical',           icon: '🩺', group: 'pro',       categoryLabel: 'Topic',     locked: false, comingSoon: false, isPremium: true },
   { id: 'ielts',             name: 'IELTS',             icon: '🎓', group: 'pro',       categoryLabel: 'Exam part', studentCategoryLabel: 'Part', locked: false, comingSoon: false, isPremium: true },
-  { id: 'cambridge',         name: 'Cambridge',         icon: '🏛️', group: 'pro',       categoryLabel: 'Exam task', studentCategoryLabel: 'Task', locked: false, comingSoon: false, isPremium: true },
+  { id: 'cambridge',         name: 'Cambridge Prompt Cards',         icon: '🏛️', group: 'pro',       categoryLabel: 'Exam task', studentCategoryLabel: 'Task', locked: false, comingSoon: false, isPremium: true },
   { id: 'hospitality',       name: 'Hospitality',       icon: '🛎️', group: 'pro',       categoryLabel: 'Topic',     locked: false, comingSoon: false, isPremium: true },
 ];
 

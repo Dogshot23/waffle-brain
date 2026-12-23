@@ -94,7 +94,7 @@ function moreStrip() {
   <ul class="more-cards">
     <li><a href="/"><strong>Open WaffleBrain (free)</strong><span>Teacher view: General English, Business, Kids, Travel, Debate and Conversation Club, three levels from A1 to B2+.</span></a></li>
     <li><a href="/student.html"><strong>Student Mode (free, no sign-in)</strong><span>Share one link and your student opens the same activities on their own device.</span></a></li>
-    <li><a href="/"><strong>Premium collections</strong><span>180 more Cambridge-style prompts, plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>
+    <li><a href="/"><strong>Premium collections</strong><span>Cambridge Prompt Cards: 180 quick cards from A2 Key to C1 (not needed for the free practice here), plus IELTS-style, Medical and Hospitality: $9.99 once, for good.</span></a></li>
   </ul>
 </section>`;
 }
