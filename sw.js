@@ -15,7 +15,7 @@
 //  change here (network-first always fetches them).
 // ─────────────────────────────────────────────
 
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const CACHE = `wafflebrain-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -64,6 +64,9 @@ self.addEventListener('activate', (event) => {
       .then(keys => Promise.all(keys
         .filter(k => k.startsWith('wafflebrain-') && k !== CACHE)
         .map(k => caches.delete(k))))
+      .then(() => caches.open(CACHE))
+      // v9 saved payment-verification answers by mistake; remove any that are still there.
+      .then(cache => cache.keys().then(reqs => Promise.all(reqs.filter(r => new URL(r.url).pathname.startsWith('/.netlify/')).map(r => cache.delete(r)))))
       .then(() => self.clients.claim())
   );
 });
@@ -76,6 +79,8 @@ self.addEventListener('fetch', (event) => {
   // Only this site's own files; never the separate Kids app.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/wafflebrain-kids/')) return;
+  // Never touch the payment functions: a Stripe verification answer must always come live from the network, never from (or into) the saved copies.
+  if (url.pathname.startsWith('/.netlify/')) return;
 
   event.respondWith(networkFirst(req));
 });

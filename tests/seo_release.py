@@ -113,7 +113,8 @@ st, h, _ = get("/images/logo-clean.webp"); chk("caching: images cached 1 day", "
 # service worker lists the new logo files and the cache version moved on
 sw = open(os.path.join(ROOT, "sw.js"), encoding="utf8").read()
 chk("sw.js precaches the webp logos", "images/logo-clean.webp" in sw and "images/logo-clean-light.webp" in sw and "logo-clean.png" not in sw)
-chk("sw.js cache version bumped", "CACHE_VERSION = 'v9'" in sw)
+chk("sw.js cache version bumped (v9 or later)", bool(re.search(r"CACHE_VERSION = 'v(9|1\d)'", sw)))
+chk("sw.js never stores payment-function requests", "startsWith('/.netlify/')" in sw)
 for f in re.findall(r"^\s+'([^']+)',?\s*$", sw, re.M):
     if f in ("./",): continue
     if not os.path.exists(os.path.join(ROOT, f)): chk("sw.js precache file exists: " + f, False)
