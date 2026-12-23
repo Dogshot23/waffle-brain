@@ -98,7 +98,7 @@
    "part": 1,
    "theme": "Work or study",
    "themeId": "work-or-study",
-   "text": "What are you hoping to do after you finish your current studies or job?",
+   "text": "What are you hoping to do when you finish your current studies, or leave your current job?",
    "follow": [
     "What might stop you from doing that?",
     "Who has influenced your plans most?"
@@ -890,7 +890,7 @@
    "part": 1,
    "theme": "Culture and interests",
    "themeId": "culture-and-interests",
-   "text": "Is there something cultural you've always wanted to see or do but haven't yet?",
+   "text": "Is there a cultural event, place or activity you've always wanted to experience but haven't yet?",
    "follow": [
     "What has stopped you?",
     "What do you expect to get from it?"
@@ -1550,7 +1550,7 @@
    "themeId": "wellbeing",
    "text": "Do you think young people today are under more pressure than previous generations? Why, or why not?",
    "follow": [
-    "Or are young people simply more willing to talk about it than before?"
+    "Or are young people simply more willing than before to talk about the pressure they are under?"
    ],
    "note": "",
    "language": [

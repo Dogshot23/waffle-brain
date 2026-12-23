@@ -85,7 +85,7 @@ def build(bp):
   </section>
 
   <section class="mock-part" data-for="sheet" aria-label="Practice sheet">
-    <p class="lab-note">An informal sheet for your own feedback on a 0 to 5 scale, using four areas of speaking. It is not an official mark or a prediction of an exam result. Check Cambridge's own assessment scales for exact descriptors.</p>
+    <p class="lab-note">An informal sheet for your own feedback on a 0 to 5 scale, using four simplified areas of speaking (at C1, Cambridge scores grammar and vocabulary separately). It is not an official mark or a prediction of an exam result. Check Cambridge's own assessment scales for exact descriptors.</p>
     <ul class="qlist"><li>Part 2, <span id="sum-p2a"></span></li><li>Part 2, <span id="sum-p2b"></span></li><li>Part 3: <span id="sum-p3"></span></li><li>Part 4: <span id="sum-p4"></span></li></ul>
     <table class="sheet" id="sheet"><thead><tr><th>Area</th><th><span data-name="a">A</span></th><th><span data-name="b">B</span></th></tr></thead><tbody></tbody></table>
     <h3>Notes</h3>
