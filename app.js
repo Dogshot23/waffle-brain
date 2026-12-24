@@ -633,7 +633,31 @@ WB.load()
 // payment is confirmed, js/payment.js unlocks Pro; redraw the menu.
 WaffleAccess.handleCheckoutReturn().then(unlocked => {
   if (unlocked) renderCollectionList();
+  showPremiumNote(unlocked);
 });
+
+// Premium Cambridge notice. Shown right after a purchase, and to anyone who already
+// has the old Premium unlock on this browser but has not yet unlocked the Cambridge
+// packs (no wb_premium_pass). It only reads two flags; it never changes access.
+function showPremiumNote(justBought) {
+  const note = document.getElementById('prem-note');
+  if (!note) return;
+  let has = false, off = false;
+  try {
+    has = !!localStorage.getItem('wb_premium_pass');
+    off = localStorage.getItem('wb_prem_note_off') === '1';
+  } catch (e) { /* storage blocked: show nothing */ return; }
+  if (has) return;
+  if (!justBought && (off || !WaffleAccess.isProUnlocked())) return;
+  document.getElementById('prem-note-text').textContent = justBought
+    ? 'Payment confirmed. Your Premium also includes the Premium Cambridge practice: 25 more Part 3 tasks and 25 full mock tests.'
+    : 'Your Premium now includes Cambridge practice packs (25 Part 3 tasks and 25 full mock tests). Unlock them once on this browser. No extra payment.';
+  note.hidden = false;
+  document.getElementById('prem-note-close').addEventListener('click', () => {
+    note.hidden = true;
+    try { localStorage.setItem('wb_prem_note_off', '1'); } catch (e) { /* not saved */ }
+  });
+}
 
 // ── Keyboard focus after mouse use ────────────
 // Space means "Next Waffle". After a control is used with the mouse,

@@ -19,6 +19,7 @@ for p in PAGES:
     if p == '/cambridge/':  # the hub (a signpost page, not an activity) carries the one labelled Premium panel and the free-versus-Premium explainer
         html_nocard = re.sub(r'<section class="hub-two".*?</section>', '', html_nocard, flags=re.S)
         html_nocard = re.sub(r'<section class="hub-premium".*?</section>', '', html_nocard, flags=re.S)
+        html_nocard = re.sub(r'<a class="hub-tab hub-prem".*?</a>', '', html_nocard, flags=re.S)      # the hub's Premium Cambridge tab (links to /premium/)
         html_nocard = re.sub(r'<section class="part3-cards hub-premcam".*?</section>', '', html_nocard, flags=re.S)      # the deliberate, separate Premium Cambridge practice block on the hub (links to /premium/)
     texts[0] = re.sub(r'<form method="dialog">.*?</form>', '', html_nocard, flags=re.S)
     texts[1:] = [re.sub(r"'Part \$1, '", '', t) for t in texts[1:]]

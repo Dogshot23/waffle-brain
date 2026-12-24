@@ -76,6 +76,7 @@ function productTabs() {
   return `<nav class="hub-tabs" aria-label="WaffleBrain sections">
     <a class="hub-tab" href="/"><span class="hub-ico" aria-hidden="true">🧇</span><span><b>Speaking prompts</b><small>Any lesson, any level</small></span></a>
     <a class="hub-tab is-on" href="/cambridge/" aria-current="page"><span class="hub-ico" aria-hidden="true">🏛️</span><span><b>Cambridge exam practice <span class="hub-free">Free</span></b><small>B2 First &amp; C1 Advanced</small></span></a>
+    <a class="hub-tab hub-prem" href="/premium/"><span class="hub-ico" aria-hidden="true">⭐</span><span><b>Premium Cambridge</b><small>More tasks &amp; full mocks</small></span></a>
     <a class="hub-tab hub-guides" href="/cambridge/guides/"><span class="hub-ico" aria-hidden="true">📖</span><span><b>Guides</b><small>For teachers</small></span></a>
   </nav>`;
 }
@@ -337,8 +338,9 @@ ${partNav('', 'b2')}<h2 id="p2-h">Speaking Part 2: photograph long turn</h2>
 <section class="hub-premium" aria-labelledby="prem-h">
   <div class="hub-prem-text"><p class="hub-eyebrow">WaffleBrain Premium</p><h2 id="prem-h">765 Premium prompts. One payment. Lifetime access.</h2>
   <p class="hub-price"><b>$9.99</b> once, for good</p>
-  <p class="hub-cta"><a class="hub-btn" href="/">Unlock Premium</a><a class="hub-btn hub-ghost" href="/student.html?collection=cambridge">See an example card</a></p></div>
-  <ul class="hub-prem-list" aria-label="Premium collections"><li><b>180</b> Cambridge Prompt Cards</li><li><b>135</b> IELTS-style Speaking</li><li><b>180</b> Medical English</li><li><b>270</b> Hospitality English</li></ul>
+  <p class="hub-cta"><a class="hub-btn" href="/">Unlock Premium</a><a class="hub-btn hub-ghost" href="/premium/">See Premium Cambridge practice</a><a class="hub-btn hub-ghost" href="/student.html?collection=cambridge">See an example card</a></p>
+  <p class="hub-note">Bought Premium before? You get the Cambridge practice above too, with no new payment. Open Premium Cambridge practice and unlock it once on this browser.</p></div>
+  <ul class="hub-prem-list" aria-label="Premium collections"><li><b>180</b> Cambridge Prompt Cards</li><li><b>135</b> IELTS-style Speaking</li><li><b>180</b> Medical English</li><li><b>270</b> Hospitality English</li><li><b>25 + 25</b> Cambridge Part 3 tasks and full mock tests (B2 &amp; C1)</li></ul>
 </section>
 <section class="how"><h2>Two ways to practise</h2>
 <ul><li><strong>Exam practice:</strong> photographs, the written question, a one-minute timer and a partner follow-up question. Nothing else on screen.</li>
