@@ -15,7 +15,7 @@ module.exports = function runtime(deps) {      // deps = { getStore, Stripe }, i
   // Premium uses its OWN read-only Stripe key (PREMIUM_STRIPE_KEY: Checkout Sessions, PaymentIntents, Charges = Read). The checkout functions keep STRIPE_SECRET_KEY untouched.
   // If PREMIUM_STRIPE_KEY is absent we fall back to STRIPE_SECRET_KEY, so nothing changes where only the old variable exists.
   const stripeKey = process.env.PREMIUM_STRIPE_KEY || process.env.STRIPE_SECRET_KEY;
-  const stripe = stripeKey ? Stripe(stripeKey) : null;
+  const stripe = stripeKey ? new Stripe(stripeKey) : null;       // `new`: in the ES-module wrappers the stripe package is a class (calling it without new throws; found by the real-Stripe preview test)
   // State store (single-use links, rate limits, revocations). UNVERIFIED on real Netlify: @netlify/blobs is in package.json (approved 24 Dec).
   const store = createBlobsStore({ getStore: deps.getStore });
   cached = createHandlers({ stripe, mailer: createMailer(process.env), store, env: process.env, dataDir: resolveDataDir(__dirname), log: (m) => console.error('[premium]', m) });

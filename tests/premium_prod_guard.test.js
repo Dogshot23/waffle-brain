@@ -34,3 +34,6 @@ test('the payment files and dependency lists are the production ones', () => {
   let d = ''; try { d = git(['diff', '--stat', 'origin/main', '--', 'js/payment.js', 'netlify/functions/create-checkout.js', 'netlify/functions/verify-checkout.js']); } catch (e) { return; }
   assert.equal(d.trim(), '', 'payment code differs from origin/main: ' + d);
 });
+test('Stripe is constructed with new (the stripe package is a class in the ES-module wrappers)', () => {
+  const rt = text(path.join(fdir, '_premium', 'runtime.js')); assert.match(rt, /new Stripe\(/); assert.ok(!/[^w] Stripe\(stripeKey\)/.test(rt.replace(/new Stripe\(stripeKey\)/g, '')));
+});
