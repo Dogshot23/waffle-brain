@@ -10,6 +10,7 @@
 // ─────────────────────────────────────────────
 const crypto = require('crypto');
 const fs = require('fs');
+const { restoreEmail } = require('./email');
 const path = require('path');
 
 const OWNER_DAYS = 7;          // owner pass lifetime; refund/revoke takes effect at the next refresh
@@ -148,8 +149,9 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       let s; try { s = await findEntitledByEmail(stripe, email, priceId, 10, log); } catch (x) { log('stripe_unavailable_on_restore'); return unavailable(); }
       if (s) {
         const t = now(); const link = `${siteUrl}/premium/#r=${sign({ typ: 'restore', sid: s.id, jti: jti(), iat: t, exp: t + RESTORE_MINUTES * 60 }, secret)}`;
-        try { await mailer.send({ to: email, subject: 'Your WaffleBrain Premium access link', text: `Open this link within 30 minutes, on the browser you want to unlock. It works once.\n\n${link}\n\nIf you did not ask for this, ignore this email.` }); }
-        catch (x) { log('mail_failed'); }                                               // same reply either way; the owner's manual route covers it
+        const mail = restoreEmail({ link, minutes: RESTORE_MINUTES, siteUrl });
+        try { await mailer.send({ to: email, subject: mail.subject, text: mail.text, html: mail.html, idempotencyKey: 'restore-' + link.slice(-24) }); }
+        catch (x) { log(/_429$/.test(String(x && x.message)) ? 'mail_quota_reached' : 'mail_failed'); }                                               // same reply either way; the owner's manual route covers it
       }
       return out(200, { ok: true, message: 'If we find a purchase for that email address, we have sent a link to it. It works once, for 30 minutes.' });
     },
