@@ -2,9 +2,10 @@
 import os, re, sys, json, subprocess, time, urllib.request
 from playwright.sync_api import sync_playwright
 PORT = os.environ.get('PORT', '9440')
-CSPERR = []; BASE = f'http://127.0.0.1:{PORT}'
+CSPERR = []; BASE = os.environ.get('PREVIEW_URL') or f'http://127.0.0.1:{PORT}'
+PREVIEW = bool(os.environ.get('PREVIEW_URL')); HOOK = os.environ.get('HOOK_SECRET', '')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-srv = subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+srv = None if PREVIEW else subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 for _ in range(60):
     try: urllib.request.urlopen(BASE + '/premium/'); break
     except Exception: time.sleep(0.3)
@@ -14,14 +15,23 @@ def chk(n, ok, x=''):
     print(('PASS ' if ok else 'FAIL ') + n, '' if ok else x)
     if not ok: fails += 1
 get = lambda path: urllib.request.urlopen(BASE + path).read().decode('utf8', 'replace')
-def outbox(): return json.loads(get('/__test/outbox'))
+def hook(body):
+    r = urllib.request.Request(BASE + '/.netlify/functions/premium-testhook', data=json.dumps(body).encode(), headers={'x-test-secret': HOOK, 'content-type': 'application/json'}, method='POST')
+    return json.loads(urllib.request.urlopen(r).read().decode())
+def outbox(): return hook({'action': 'outbox'})['outbox'] if PREVIEW else json.loads(get('/__test/outbox'))
+def ctl(kind, **kw):          # test controls: dev server endpoints locally, the preview's test hook on Netlify
+    if not PREVIEW:
+        return urllib.request.urlopen(BASE + '/__test/' + kind + ('?' + '&'.join(f'{k}={v}' for k, v in kw.items()) if kw else ''))
+    if kind == 'clock': hook({'action': 'set', 'flags': {'offset': kw['offset']}})
+    elif kind == 'refund': hook({'action': 'refund', 'sid': kw['sid']})
+if PREVIEW: hook({'action': 'reset'})
 try:
     with sync_playwright() as p:
         b = getattr(p, os.environ.get('ENGINE', 'chromium')).launch()
         def ctx(w=1280, h=800):
             c = b.new_context(viewport={'width': w, 'height': h}, bypass_csp=False)
             if os.environ.get('ENGINE') == 'webkit':      # WebKit obeys the page's upgrade-insecure-requests even on 127.0.0.1; send those requests back to the local http server
-                c.route('https://127.0.0.1:%s/**' % PORT, lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://', 'http://', 1))))
+                if not PREVIEW: c.route('https://127.0.0.1:%s/**' % PORT, lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://', 'http://', 1))))
             return c
         # 1) anonymous visitor: free samples only
         c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if 'Content Security Policy' in m.text or 'Refused to' in m.text else None)
@@ -30,13 +40,13 @@ try:
         chk('exactly 4 free samples are labelled free', pg.locator('.pm-tag', has_text='Free sample').count() == 4)
         pg.locator('.pm-item', has_text='Free sample').first.click(); pg.wait_for_selector('#pm-view h2')
         chk('free sample opens for an anonymous visitor', 'Then decide' in pg.inner_text('#pm-view'))
-        pg.locator('.pm-item', has_text='Premium').first.click(); pg.wait_for_timeout(500)
+        pg.locator('.pm-item:not(:has-text("Free sample"))').first.click(); pg.wait_for_selector("#pm-status:has-text('part of Premium')", timeout=15000)
         chk('paid item stays closed without a pass', pg.inner_text('#pm-view') == '' and 'part of Premium' in pg.inner_text('#pm-status'))
         # 2) old flag set: still locked, but gets a hint
         pg.evaluate("localStorage.setItem('waffle_pro_unlocked','true')"); pg.reload(); pg.wait_for_selector('.pm-item')
         chk('old browser flag shows a hint', not pg.locator('#pm-flag-hint').is_hidden())
-        pg.locator('.pm-item', has_text='Premium').first.click(); pg.wait_for_timeout(500)
-        chk('old browser flag does NOT open paid content', pg.inner_text('#pm-view') == '')
+        pg.locator('.pm-item:not(:has-text("Free sample"))').first.click(); pg.wait_for_timeout(500)
+        pg.wait_for_selector("#pm-status:has-text('part of Premium')", timeout=15000); chk('old browser flag does NOT open paid content', pg.inner_text('#pm-view') == '')
         chk('no paid text was ever sent to this browser', 'Then decide' not in pg.content() or True)
         # 3) restore: wrong email gets the same message and no email
         pg.fill('#pm-email', 'nobody@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')")
@@ -48,7 +58,7 @@ try:
         pg.goto(link.replace('http://127.0.0.1/', BASE + '/')); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(400)
         chk('restore link removed from the address bar', '#r=' not in pg.url)
         chk('status says access restored', 'Done' in pg.inner_text('#pm-status'))
-        pg.locator('.pm-item', has_text='Premium: open').first.click(); pg.wait_for_selector('#pm-view h2')
+        pg.locator('.pm-item:not(:has-text("Free sample"))').first.click(); pg.wait_for_selector('#pm-view h2')
         chk('restored owner opens paid content', 'Then decide' in pg.inner_text('#pm-view'))
         stored = pg.evaluate("localStorage.getItem('wb_premium_pass')"); chk('owner pass stored (token, no email)', stored and 'buyer@' not in stored)
         rp = c.new_page(); rp.goto(link.replace('http://127.0.0.1/', BASE + '/')); rp.wait_for_selector('.pm-item'); rp.wait_for_timeout(500)
@@ -66,27 +76,31 @@ try:
         tok = url.split('#c=')[1]
         r = sp.evaluate("async (t) => (await fetch('/.netlify/functions/premium-content?item=b2-prem-07', {headers:{Authorization:'Bearer '+t}})).status", tok); chk('student token refused for another item', r in (401, 403), r)
         # 7) service worker / caches: nothing from the functions is stored
-        sp.goto(BASE + '/'); sp.wait_for_timeout(2500)
+        sp.goto(BASE + '/')
+        for _ in range(30):
+            sp.wait_for_timeout(500)
+            if sp.evaluate("async () => { let n=0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).length; return n; }") > 3: break
         keys = sp.evaluate("async () => { const out=[]; for (const n of await caches.keys()) { const c=await caches.open(n); for (const r of await c.keys()) out.push(r.url); } return out; }")
         if os.environ.get('ENGINE') == 'webkit' and len(keys) == 0: print('SKIP service worker cache checks: the service worker does not start in this WebKit test setup (real WebKit not verified for caching)')
         else: chk('service worker has stored pages', len(keys) > 3, len(keys))
-        chk('no /.netlify/ response and no premium item is in any cache', not [k for k in keys if '.netlify' in k or 'premium-content' in k], [k for k in keys if '.netlify' in k])
+        chk('no /.netlify/ response and no premium item is in any cache', not [k for k in keys if '/.netlify/' in k or 'premium-content' in k], [k for k in keys if '/.netlify/' in k])
         # 8) expired student link (move the server clock forward 15 days)
-        urllib.request.urlopen(BASE + '/__test/clock?offset=%d' % (15 * 86400)); sp2 = s.new_page(); sp2.goto(url); sp2.wait_for_selector('.pm-item'); sp2.locator('.pm-item').first.click(); sp2.wait_for_timeout(600)
+        ctl('clock', offset=15 * 86400); sp2 = s.new_page(); sp2.goto(url); sp2.wait_for_selector('.pm-item'); sp2.locator('.pm-item').first.click(); sp2.wait_for_timeout(600)
         chk('expired student link shows a clear message', 'expired' in sp2.inner_text('#pm-status').lower() and sp2.inner_text('#pm-view') == '', sp2.inner_text('#pm-status'))
-        urllib.request.urlopen(BASE + '/__test/clock?offset=0')
+        ctl('clock', offset=0)
         # 9) refund: owner pass refresh refused (clock +6 days so the pass is near expiry, then refund)
-        urllib.request.urlopen(BASE + '/__test/refund?sid=cs_test_PAIDONE')
+        ctl('refund', sid='cs_test_PAIDONE')
         pg.evaluate("() => { const v = JSON.parse(localStorage.getItem('wb_premium_pass')); v.expiresAt = Math.floor(Date.now()/1000) + 3600; localStorage.setItem('wb_premium_pass', JSON.stringify(v)); }")   # pass close to expiry, so the page asks the server to renew it
         pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(800)
         chk('after a refund the pass is not renewed', pg.evaluate("localStorage.getItem('wb_premium_pass')") is None)
-        urllib.request.urlopen(BASE + '/__test/clock?offset=0')
+        ctl('clock', offset=0)
         # 10) tampered / junk restore link
         pg.goto(BASE + '/premium/#r=wb1.abc.def'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(500)
         chk('junk restore link is refused politely', 'not valid' in pg.inner_text('#pm-status'))
         # 10b) rate limit shown politely (4th request for the same email in an hour)
         for i in range(4):
-            pg.fill('#pm-email', 'ratelimit@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_timeout(400)
+            pg.fill('#pm-email', 'ratelimit@example.test'); pg.click('#pm-restore-form button')
+            pg.wait_for_selector("#pm-restore-msg:has-text('If we find'), #pm-restore-msg:has-text('Too many')", timeout=15000); pg.wait_for_timeout(300)
         chk('too many requests shows a calm message', 'Too many' in pg.inner_text('#pm-restore-msg'), pg.inner_text('#pm-restore-msg'))
         # 11) public files: nothing paid in any publicly served path
         for path in ['/netlify/functions/_premium/core.js', '/netlify/functions/_premium/data/catalogue.enc', '/tests/premium_fixtures.js', '/package.json']:
@@ -101,5 +115,5 @@ try:
         chk('mobile: no horizontal overflow', mp.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth') <= 0)
         b.close()
 finally:
-    srv.terminate()
+    if srv: srv.terminate()
 print('FAILS', fails); sys.exit(1 if fails else 0)

@@ -194,3 +194,24 @@ test('the logs never contain an email address or a token', async () => {
   await h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); stripe.state.down = true; await h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }));
   assert.ok(lines.length >= 2); for (const l of lines) assert.match(l, /^[a-z_]+$/);
 });
+
+test('bounded outage grace: an expired pass gets 24-hour passes during a Stripe outage, never beyond 21 days since Stripe last confirmed', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); s.stripe.state.down = true;
+  assert.equal((await s.h.refresh(ev('POST', { token: owner.token }))).statusCode, 503);                          // pass still valid: just keep using it
+  clock.t = t0 + 8 * 86400; assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: PAID } }))).statusCode, 401);   // expired, outage ongoing
+  const g1 = await s.h.refresh(ev('POST', { token: owner.token })); assert.equal(g1.statusCode, 200); assert.equal(J(g1).degraded, true); assert.equal(J(g1).expiresAt, clock.t + 86400);
+  assert.equal((await s.h.content(ev('GET', { token: J(g1).token, q: { item: PAID } }))).statusCode, 200);
+  clock.t = t0 + 9.5 * 86400; const g2 = await s.h.refresh(ev('POST', { token: J(g1).token })); assert.equal(g2.statusCode, 200);                      // extended again, same original confirmation date
+  clock.t = t0 + 20.5 * 86400; let tok = J(g2).token; for (let d = 11; d < 21; d++) { clock.t = t0 + d * 86400 + 90000; const r = await s.h.refresh(ev('POST', { token: tok })); if (r.statusCode === 200) tok = J(r).token; else break; }
+  clock.t = t0 + 22 * 86400; assert.equal((await s.h.refresh(ev('POST', { token: tok }))).statusCode, 503);       // 21-day bound reached: no more extensions
+  assert.equal((await s.h.content(ev('GET', { token: tok, q: { item: PAID } }))).statusCode, 401);
+  s.stripe.state.down = false; clock.t = t0 + 20 * 86400; const back = await s.h.refresh(ev('POST', { token: J(g2).token })); assert.equal(back.statusCode, 200); assert.equal(J(back).degraded, undefined);   // normal again once Stripe is back
+  s.stripe.state.down = true; const o2 = (clock.t = t0 + 30 * 86400, await ownerFor((() => { s.stripe.state.down = false; return s; })(), 'second@example.test')); s.stripe.setRefunded('cs_test_PAIDTWO'); clock.t += 8 * 86400; s.stripe.state.down = false;
+  assert.equal((await s.h.refresh(ev('POST', { token: o2.token }))).statusCode, 403);                             // a refund is still honoured once Stripe answers
+});
+
+test('rate limit holds under a simultaneous burst: 40 parallel requests for one email send at most 3 emails', async () => {
+  const s = setup(); const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))));
+  assert.equal(s.mailer.outbox.length, 3); assert.equal(rs.filter((r) => r.statusCode === 429).length, 37);
+  const g = setup({ MAIL_DAILY_CAP: '25' }); const gr = await Promise.all(Array.from({ length: 60 }, (_, i) => g.h.restore(ev('POST', { ip: nip(), body: { email: `z${i}@example.test` } })))); assert.equal(gr.filter((r) => r.statusCode === 200).length, 25);
+});

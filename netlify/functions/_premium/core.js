@@ -89,6 +89,12 @@ async function findEntitledByEmail(stripe, email, priceId, maxPages = 10) {
   return null;
 }
 
+// Where the encrypted files are once Netlify has bundled the function (found by testing on a real preview: the bundle's own folder is NOT where included_files land).
+function resolveDataDir(here) {
+  const root = process.env.LAMBDA_TASK_ROOT || process.cwd();
+  const c = [path.join(root, 'netlify', 'functions', '_premium', 'data'), path.join(here || '', 'data'), path.join(here || '', '_premium', 'data'), path.join(root, '_premium', 'data')];
+  return c.find((d) => fs.existsSync(path.join(d, 'catalogue.enc'))) || c[0];
+}
 const SESSION_CLAIM_HOURS = 24;   // a checkout session id can be claimed directly only this soon after purchase, and only once
 const RL = { emailPerHour: 3, ipPerHour: 10 };
 const sha = (secret, v) => crypto.createHmac('sha256', subkey(secret, 'rl')).update(String(v)).digest('hex').slice(0, 24);
@@ -104,13 +110,20 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
   const readBody = (e) => { if (e.body && e.body.length > 2048) return null; try { return JSON.parse(e.body || '{}') || {}; } catch (x) { return null; } };
   const guard = (e, method) => (e.httpMethod !== method ? out(405, { error: 'method_not_allowed' }, { Allow: method }) : (!secret ? out(500, { error: 'not_configured' }) : null));
   const jti = () => crypto.randomBytes(12).toString('base64url');
-  const ownerPass = (sid) => { const t = now(); return { token: sign({ typ: 'owner', sid, jti: jti(), iat: t, exp: t + OWNER_DAYS * DAY }, secret), expiresAt: t + OWNER_DAYS * DAY }; };
+  // vt = when Stripe last confirmed the purchase. Outage passes keep the old vt, so they can never stretch access past vt + 21 days.
+  const ownerPass = (sid, vt, expOverride) => { const t = now(), exp = expOverride || t + OWNER_DAYS * DAY; return { token: sign({ typ: 'owner', sid, jti: jti(), iat: t, vt: vt || t, exp }, secret), expiresAt: exp }; };
   const ipOf = (e) => { const h = e.headers || {}; return h['x-nf-client-connection-ip'] || String(h['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'; };
   // Revocation is checked on every paid request. If the state store is down this FAILS OPEN on purpose: passes already issued keep working
   // (they are short-lived and refreshes re-check Stripe), so a store outage never locks paying customers out.
   const revoked = async (p) => { try { return !!((p.jti && await store.get('rev/jti/' + p.jti)) || (p.sid && await store.get('rev/sid/' + p.sid))); } catch (x) { log('store_unavailable_on_revocation_check'); return false; } };
-  // Best-effort counter (the store has no atomic increment): good enough to stop floods, not a precise meter.
-  const hit = async (key, limit, windowSec) => { const k = `rl/${key}/${Math.floor(now() / windowSec)}`; const n = (await store.get(k)) || 0; if (n >= limit) return false; await store.set(k, n + 1, windowSec * 2); return true; };
+  // Atomic limiter: each allowed request must CLAIM one of `limit` numbered slots for the current window with a create-only write, so simultaneous
+  // requests cannot all slip through (found on the real preview: a read-then-write counter let 14 of 30 simultaneous requests through a limit of 3).
+  const hit = async (key, limit, windowSec) => {
+    const w = Math.floor(now() / windowSec), base = `rl/${key}/${w}`; let start = 0;
+    if (limit > 10) { const h = await store.get(base + '/h'); start = Math.max(0, (h || 0) - 3); }       // big limits: start near the last claimed slot (a hint only; the slots stay authoritative)
+    for (let i = start; i < limit; i++) { if (await store.setIfNew(`${base}/${i}`, 1, windowSec * 2)) { if (limit > 10) await store.set(base + '/h', i + 1, windowSec * 2); return true; } }
+    return false;
+  };
   let catalogueCache;
   const loadBlob = (name) => decryptJson(fs.readFileSync(path.join(dataDir, name + '.enc')), contentKey(env));
   const catalogue = () => catalogueCache || (catalogueCache = loadBlob('catalogue'));
@@ -157,7 +170,13 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       const v = verify(bearer(e), secrets, now(), { typ: 'owner', graceSeconds: OWNER_GRACE_DAYS * DAY }); if (!v.ok) return tokErr(v);
       if (await revoked(v.payload)) return out(403, { error: 'no_purchase' });
       const r = await sessionEntitled(stripe, v.payload.sid, priceId);
-      if (!r.ok) return r.reason === 'unavailable' ? unavailable() : out(403, { error: 'no_purchase' });
+      if (!r.ok && r.reason === 'unavailable') {
+        // Bounded outage grace: a customer whose purchase Stripe confirmed within the last 21 days and whose pass has just run out gets a 24-hour pass.
+        const vt = v.payload.vt || v.payload.iat, t = now();
+        if (t > v.payload.exp && t - vt <= (OWNER_DAYS + OWNER_GRACE_DAYS) * DAY) return out(200, { ...ownerPass(v.payload.sid, vt, Math.min(t + DAY, vt + (OWNER_DAYS + OWNER_GRACE_DAYS) * DAY)), degraded: true });
+        return unavailable();
+      }
+      if (!r.ok) return out(403, { error: 'no_purchase' });
       return out(200, ownerPass(v.payload.sid));
     },
     // POST {item, days?} with an owner pass: a temporary link pass for ONE item. Class passes cannot create passes.
@@ -197,4 +216,4 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
     },
   };
 }
-module.exports = { sign, verify, encryptJson, decryptJson, contentKey, sessionEntitled, findEntitledByEmail, createHandlers, OWNER_DAYS, RESTORE_MINUTES, CLASS_MAX_DAYS, RL };
+module.exports = { sign, verify, encryptJson, decryptJson, contentKey, sessionEntitled, findEntitledByEmail, createHandlers, resolveDataDir, OWNER_DAYS, RESTORE_MINUTES, CLASS_MAX_DAYS, RL };
