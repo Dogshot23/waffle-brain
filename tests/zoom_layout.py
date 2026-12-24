@@ -14,7 +14,7 @@ REAL = os.environ.get('WB_REAL_ZOOM') == '1'
 SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 ZOOMS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3]
 SCREENS = [(1366, 768), (1536, 864), (1920, 1080), (2560, 1440)]
-SHORT = [(1280, 400), (1280, 500), (1280, 600), (1280, 700), (1440, 560), (1100, 450)]
+SHORT = [(420, 700), (360, 520), (500, 380), (1280, 400), (1280, 500), (1280, 600), (1280, 700), (1440, 560), (1100, 450)]
 
 SIDEBAR_JS = """() => {
   const out = [], b = document.querySelector('.board'), root = document.documentElement;

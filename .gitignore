@@ -35,3 +35,4 @@ npm-debug.log*
 *.7z
 *.tmp
 *.bak
+tests/.axe/
