@@ -6,7 +6,7 @@
   'use strict';
   var F = '/.netlify/functions/', $ = function (id) { return document.getElementById(id); };
   var PASS_KEY = 'wb_premium_pass', CLASS_KEY = 'wb_premium_class';
-  var status = $('pm-status'), view = $('pm-view'), listBox = $('pm-list');
+  var status = $('pm-status'), listBox = $('pm-list');
   function say(t) { status.textContent = t || ''; }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function ul(arr) { var u = el('ul'); (arr || []).forEach(function (x) { u.appendChild(el('li', x)); }); return u; }
@@ -28,59 +28,24 @@
   }
   function token() { return owner ? owner.token : cls ? cls.token : ''; }
 
-  function render(d, itemId) {
-    view.textContent = '';
-    view.appendChild(el('h2', d.title));
-    if (d.kind === 'mock') {
-      var ol = el('ol'); var p3 = d.part3;
-      ol.appendChild(el('li', 'Part 1, interview: use the free "' + d.part1Theme + '" questions on the free Part 1 page.'));
-      ol.appendChild(el('li', 'Part 2, photograph long turn: free task ' + d.part2Task + ' on the free Part 2 page.'));
-      ol.appendChild(el('li', 'Part 3, collaborative task: ' + p3.title + ': ' + p3.question));
-      var li4 = el('li', 'Part 4, discussion:'); li4.appendChild(ul(p3.part4.slice(0, 3))); ol.appendChild(li4); view.appendChild(ol);
-      d = p3;
-    } else view.appendChild(el('p', d.context));
-    view.appendChild(el('p', d.question, 'q')); view.appendChild(ul(d.options));
-    view.appendChild(el('p', 'Then decide: ' + d.decision));
-    view.appendChild(el('h3', 'Example discussion')); view.appendChild(el('p', d.exampleNote || '', 'pm-hint'));
-    (d.example || []).forEach(function (t) { var p = el('p'); p.appendChild(el('strong', t[0] + ': ')); p.appendChild(document.createTextNode(t[1])); view.appendChild(p); });
-    [['Useful language', d.usefulLanguage], ['Vocabulary', d.vocabulary], ['Teacher notes', d.teacherNotes], ['Common errors to watch for', d.commonErrors], ['Part 4 follow-up questions', d.part4]].forEach(function (s) { if (s[1]) { view.appendChild(el('h3', s[0])); view.appendChild(ul(s[1])); } });
-    if (d.assessmentNotes) { view.appendChild(el('h3', 'What to listen for')); view.appendChild(el('p', d.assessmentNotes)); view.appendChild(el('p', d.guidanceNote || '', 'pm-hint')); }
-    var meta = items.filter(function (i) { return i.id === itemId; })[0];
-    if (owner && meta && !meta.free) {
-      var b = el('button', 'Share with students', 'pm-btn'); b.type = 'button'; b.addEventListener('click', function () { share(itemId, b); }); view.appendChild(b);
-    }
-    view.focus();
-  }
-  function share(id, btn) {
-    api('premium-share', { method: 'POST', headers: headers(owner.token), body: JSON.stringify({ item: id }) }).then(function (r) {
-      var box = el('p', '', 'pm-share'); box.id = 'pm-share-out';
-      if (r.status !== 200) { box.textContent = 'Could not make a link. Please unlock again.'; } else {
-        var url = location.origin + '/premium/#c=' + r.body.token;
-        box.textContent = 'Student link (works until ' + new Date(r.body.expiresAt * 1000).toLocaleDateString('en-GB') + '): ' + url;
-      }
-      var old = $('pm-share-out'); if (old) old.remove(); btn.after(box);
-    });
-  }
-  function open(id) {
-    refreshIfNeeded().then(function () {
-      return api('premium-content?item=' + encodeURIComponent(id), { headers: token() ? { Authorization: 'Bearer ' + token() } : {} });
-    }).then(function (r) {
-      if (r.status === 200) { say(''); render(r.body, id); }
-      else if (r.status === 401 && r.body.error === 'expired') { say(cls && !owner ? 'This student link has expired. Ask your teacher for a new one.' : 'Your access has expired. Use the form to unlock it again.'); view.textContent = ''; }
-      else if (r.status === 401 && r.body.error === 'revoked') { say('This link has been switched off by your teacher.'); view.textContent = ''; }
-      else if (r.status === 401 || r.status === 403) { say(cls && !owner ? 'This link does not open that item.' : 'This item is part of Premium. Unlock it with the form above, or try one of the free samples.'); view.textContent = ''; }
-      else say('Something went wrong. Please try again.');
-    });
-  }
+  function pageFor(i) { return i.kind === 'mock' ? '/premium/mock/?pack=' + encodeURIComponent(i.id) : '/premium/part3/#' + encodeURIComponent(i.id); }
   function drawList() {
-    listBox.textContent = ''; listBox.className = 'pm-list';
+    var box = listBox; box.textContent = ''; box.className = '';
     var sc = cls && !owner ? cls.scope : null;
-    items.forEach(function (i) {
-      if (sc && i.id !== sc) return;
-      var b = el('button', '', 'pm-item'); b.type = 'button';
-      b.appendChild(el('span', i.free ? 'Free sample' : (owner || (cls && cls.scope === i.id) ? 'Premium: open' : 'Premium'), 'pm-tag' + (i.free || owner ? '' : ' lock')));
-      b.appendChild(document.createTextNode((i.level === 'b2' ? 'B2 First' : 'C1 Advanced') + ' · ' + (i.kind === 'mock' ? 'Mock pack · ' : 'Part 3 · ') + i.title));
-      b.addEventListener('click', function () { open(i.id); }); listBox.appendChild(b);
+    [['b2', 'B2 First'], ['c1', 'C1 Advanced']].forEach(function (lv) {
+      [['task', 'Part 3 collaborative tasks'], ['mock', 'Full mock speaking tests']].forEach(function (kd) {
+        var rows = items.filter(function (i) { return i.level === lv[0] && i.kind === kd[0] && (!sc || i.id === sc); }); if (!rows.length) return;
+        box.appendChild(el('h3', lv[1] + ': ' + kd[1]));
+        var g = el('ul', null, 'pm-grid');
+        rows.forEach(function (i) {
+          var li = el('li'), a = el('a', null, 'pm-card'); a.href = pageFor(i);
+          a.appendChild(el('span', i.free ? 'Free sample' : (owner || (cls && cls.scope === i.id) ? 'Premium: open' : 'Premium'), 'pm-tag' + (i.free || owner ? '' : ' lock')));
+          a.appendChild(el('strong', i.title.replace(/^Premium mock \d+: /, '')));
+          a.appendChild(el('span', i.kind === 'mock' ? 'Parts 1 to 4 with timers' : 'Timer, five-idea diagram, teacher and student views', 'pm-meta'));
+          li.appendChild(a); g.appendChild(li);
+        });
+        box.appendChild(g);
+      });
     });
   }
   // The emailed link only OPENS this page. Using it up needs a click, so an email scanner that merely loads the page (even one that runs scripts) cannot waste it.
@@ -100,7 +65,7 @@
         else if (r.status === 503) say('We cannot check your purchase right now. Please open the link again in a few minutes. It has not been used up.');
         else say(r.body && r.body.error === 'used' ? 'That link has already been used. Ask for a new one below.' : r.body && r.body.error === 'expired' ? 'That link has expired. Ask for a new one below.' : r.body && r.body.error === 'no_purchase' ? 'We could not confirm a purchase. Please check the email address.' : 'That link is not valid. Ask for a new one below.');
       });
-      else { var t = m[2]; try { var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); cls = { token: t, scope: p.scope, expiresAt: p.exp }; save(CLASS_KEY, sessionStorage, cls); } catch (e) { say('That student link is not valid.'); } }
+      else { var t = m[2]; try { var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); location.replace((/mock/.test(p.scope) ? '/premium/mock/' : '/premium/part3/') + '?view=student#c=' + t); return; } catch (e) { say('That student link is not valid.'); } }
     }
     var sm = /^\?session_id=(cs_(?:test|live)_[A-Za-z0-9]+)$/.exec(location.search || '');       // automatic unlock right after buying (only works once the checkout return address points here)
     if (sm && !m) { history.replaceState(null, '', location.pathname); pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ session_id: sm[1] }) }).then(function (r) { if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Thank you. This browser can now open the Premium packs.'); } else say('Use the form below with your purchase email to unlock the new packs.'); }); }

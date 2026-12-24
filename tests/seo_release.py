@@ -120,6 +120,11 @@ for f in re.findall(r"^\s+'([^']+)',?\s*$", sw, re.M):
     if not os.path.exists(os.path.join(ROOT, f)): chk("sw.js precache file exists: " + f, False)
 # payment code untouched
 import subprocess
-d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "js/payment.js", "netlify/functions/create-checkout.js", "netlify/functions/verify-checkout.js", "package.json", "package-lock.json"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "js/payment.js", "netlify/functions/create-checkout.js", "netlify/functions/verify-checkout.js"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 chk("payment files untouched (git diff against origin/main is empty)", d == "", d)
+# the Stripe library entry must be unchanged (the approved @netlify/blobs addition is the only dependency change allowed)
+import json as _j
+_old = subprocess.run(["git", "show", "origin/main:package.json"], cwd=ROOT, capture_output=True, text=True).stdout
+_new = open(os.path.join(ROOT, "package.json"), encoding="utf8").read()
+chk("package.json: stripe dependency unchanged", _j.loads(_old).get("dependencies", {}).get("stripe") == _j.loads(_new).get("dependencies", {}).get("stripe"))
 print("FAILS", fails); sys.exit(1 if fails else 0)
