@@ -5,11 +5,15 @@
 const path = require('path');
 const { createHandlers } = require('./core');
 const { createMailer } = require('./mailer');
+const { createBlobsStore } = require('./store');
 let cached;
-module.exports = function runtime() {
+module.exports = function runtime(event) {
   if (cached) return cached;
   const Stripe = require('stripe');
   const stripe = process.env.STRIPE_SECRET_KEY ? Stripe(process.env.STRIPE_SECRET_KEY) : null;
-  cached = createHandlers({ stripe, mailer: createMailer(process.env), env: process.env, dataDir: path.join(__dirname, 'data') });
+  // State store (single-use links, rate limits, revocations). UNVERIFIED on real Netlify: needs @netlify/blobs in package.json (not added: needs approval).
+  const blobs = require('@netlify/blobs'); if (event && blobs.connectLambda) blobs.connectLambda(event);
+  const store = createBlobsStore({ getStore: blobs.getStore });
+  cached = createHandlers({ stripe, mailer: createMailer(process.env), store, env: process.env, dataDir: path.join(__dirname, 'data'), log: (m) => console.error('[premium]', m) });
   return cached;
 };

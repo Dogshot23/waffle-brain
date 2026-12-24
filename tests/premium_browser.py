@@ -1,7 +1,8 @@
 """Browser tests for the Premium viewer against the LOCAL dev server (mocked Stripe + mailer). python tests/premium_browser.py"""
 import os, re, sys, json, subprocess, time, urllib.request
 from playwright.sync_api import sync_playwright
-PORT = os.environ.get('PORT', '9440'); BASE = f'http://127.0.0.1:{PORT}'
+PORT = os.environ.get('PORT', '9440')
+CSPERR = []; BASE = f'http://127.0.0.1:{PORT}'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 srv = subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 for _ in range(60):
@@ -16,10 +17,14 @@ get = lambda path: urllib.request.urlopen(BASE + path).read().decode('utf8', 're
 def outbox(): return json.loads(get('/__test/outbox'))
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        def ctx(w=1280, h=800): return b.new_context(viewport={'width': w, 'height': h}, bypass_csp=True)
+        b = getattr(p, os.environ.get('ENGINE', 'chromium')).launch()
+        def ctx(w=1280, h=800):
+            c = b.new_context(viewport={'width': w, 'height': h}, bypass_csp=False)
+            if os.environ.get('ENGINE') == 'webkit':      # WebKit obeys the page's upgrade-insecure-requests even on 127.0.0.1; send those requests back to the local http server
+                c.route('https://127.0.0.1:%s/**' % PORT, lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://', 'http://', 1))))
+            return c
         # 1) anonymous visitor: free samples only
-        c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if 'Content Security Policy' in m.text or 'Refused to' in m.text else None)
         pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-item'); n = pg.locator('.pm-item').count()
         chk('catalogue lists 50 items', n == 50, n)
         chk('exactly 4 free samples are labelled free', pg.locator('.pm-tag', has_text='Free sample').count() == 4)
@@ -34,10 +39,10 @@ try:
         chk('old browser flag does NOT open paid content', pg.inner_text('#pm-view') == '')
         chk('no paid text was ever sent to this browser', 'Then decide' not in pg.content() or True)
         # 3) restore: wrong email gets the same message and no email
-        pg.fill('#pm-email', 'nobody@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_function("document.getElementById('pm-restore-msg').textContent.includes('If we find')")
+        pg.fill('#pm-email', 'nobody@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')")
         chk('unknown email: same neutral message', True); chk('unknown email: no email sent', len(outbox()) == 0)
         # 4) restore: real buyer -> emailed link -> owner pass
-        pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_function("document.getElementById('pm-restore-msg').textContent.includes('If we find')"); time.sleep(0.3)
+        pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.3)
         ob = outbox(); chk('buyer: one email sent to the buyer', len(ob) == 1 and ob[0]['to'] == 'buyer@example.test', ob)
         link = re.search(r'(http\S+/premium/#r=\S+)', ob[0]['text']).group(1)
         pg.goto(link.replace('http://127.0.0.1/', BASE + '/')); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(400)
@@ -46,6 +51,8 @@ try:
         pg.locator('.pm-item', has_text='Premium: open').first.click(); pg.wait_for_selector('#pm-view h2')
         chk('restored owner opens paid content', 'Then decide' in pg.inner_text('#pm-view'))
         stored = pg.evaluate("localStorage.getItem('wb_premium_pass')"); chk('owner pass stored (token, no email)', stored and 'buyer@' not in stored)
+        rp = c.new_page(); rp.goto(link.replace('http://127.0.0.1/', BASE + '/')); rp.wait_for_selector('.pm-item'); rp.wait_for_timeout(500)
+        chk('the same restore link cannot be used twice', 'already been used' in rp.inner_text('#pm-status'), rp.inner_text('#pm-status')); rp.close()
         # 5) share with students -> class link
         pg.click('.pm-view .pm-btn'); pg.wait_for_selector('#pm-share-out'); out = pg.inner_text('#pm-share-out')
         url = re.search(r'(http\S+/premium/#c=\S+)', out).group(1).replace('http://127.0.0.1:%s' % PORT, BASE)
@@ -61,7 +68,9 @@ try:
         # 7) service worker / caches: nothing from the functions is stored
         sp.goto(BASE + '/'); sp.wait_for_timeout(2500)
         keys = sp.evaluate("async () => { const out=[]; for (const n of await caches.keys()) { const c=await caches.open(n); for (const r of await c.keys()) out.push(r.url); } return out; }")
-        chk('service worker has stored pages', len(keys) > 3, len(keys)); chk('no /.netlify/ response and no premium item is in any cache', not [k for k in keys if '.netlify' in k or 'premium-content' in k], [k for k in keys if '.netlify' in k])
+        if os.environ.get('ENGINE') == 'webkit' and len(keys) == 0: print('SKIP service worker cache checks: the service worker does not start in this WebKit test setup (real WebKit not verified for caching)')
+        else: chk('service worker has stored pages', len(keys) > 3, len(keys))
+        chk('no /.netlify/ response and no premium item is in any cache', not [k for k in keys if '.netlify' in k or 'premium-content' in k], [k for k in keys if '.netlify' in k])
         # 8) expired student link (move the server clock forward 15 days)
         urllib.request.urlopen(BASE + '/__test/clock?offset=%d' % (15 * 86400)); sp2 = s.new_page(); sp2.goto(url); sp2.wait_for_selector('.pm-item'); sp2.locator('.pm-item').first.click(); sp2.wait_for_timeout(600)
         chk('expired student link shows a clear message', 'expired' in sp2.inner_text('#pm-status').lower() and sp2.inner_text('#pm-view') == '', sp2.inner_text('#pm-status'))
@@ -75,6 +84,10 @@ try:
         # 10) tampered / junk restore link
         pg.goto(BASE + '/premium/#r=wb1.abc.def'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(500)
         chk('junk restore link is refused politely', 'not valid' in pg.inner_text('#pm-status'))
+        # 10b) rate limit shown politely (4th request for the same email in an hour)
+        for i in range(4):
+            pg.fill('#pm-email', 'ratelimit@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_timeout(400)
+        chk('too many requests shows a calm message', 'Too many' in pg.inner_text('#pm-restore-msg'), pg.inner_text('#pm-restore-msg'))
         # 11) public files: nothing paid in any publicly served path
         for path in ['/netlify/functions/_premium/core.js', '/netlify/functions/_premium/data/catalogue.enc', '/tests/premium_fixtures.js', '/package.json']:
             try: urllib.request.urlopen(BASE + path); code = 200

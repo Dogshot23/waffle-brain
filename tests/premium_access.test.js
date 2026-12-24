@@ -4,20 +4,22 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
 const core = require('../netlify/functions/_premium/core');
 const F = require('./premium_fixtures');
+const { createMemoryStore } = require('../netlify/functions/_premium/store');
 const PACK = process.env.PACK_DIR || path.join(__dirname, '..', '..', '23_premium_rc');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-premium-'));
 cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-premium-data.js'), PACK, dataDir], { env: { ...process.env, PREMIUM_CONTENT_KEY: F.ENV.PREMIUM_CONTENT_KEY } });
-let t0 = 1800000000; const clock = { t: t0 };
-function setup() { const stripe = F.makeStripe(F.defaultSessions()), mailer = F.makeMailer(); const h = core.createHandlers({ stripe, mailer, env: F.ENV, now: () => clock.t, dataDir }); return { stripe, mailer, h }; }
-const ev = (method, o = {}) => ({ httpMethod: method, headers: o.token ? { authorization: 'Bearer ' + o.token } : {}, queryStringParameters: o.q || {}, body: o.body ? JSON.stringify(o.body) : '' });
+let t0 = F.T0; const clock = { t: t0 };
+function setup(envOver = {}) { const stripe = F.makeStripe(F.defaultSessions()), mailer = F.makeMailer(), store = createMemoryStore(() => clock.t); const h = core.createHandlers({ stripe, mailer, store, env: { ...F.ENV, ...envOver }, now: () => clock.t, dataDir }); return { stripe, mailer, store, h }; }
+const ev = (method, o = {}) => ({ httpMethod: method, headers: { ...(o.token ? { authorization: 'Bearer ' + o.token } : {}), ...(o.ip ? { 'x-nf-client-connection-ip': o.ip } : {}) }, queryStringParameters: o.q || {}, body: o.body ? JSON.stringify(o.body) : '' });
 const J = (r) => JSON.parse(r.body);
 const linkToken = (m) => /#r=(\S+)/.exec(m.text)[1];
-async function ownerFor(s, email) { await s.h.restore(ev('POST', { body: { email } })); const m = s.mailer.outbox.pop(); const r = await s.h.claim(ev('POST', { body: { restore: linkToken(m) } })); return J(r); }
+let ipn = 0; const nip = () => '10.0.' + Math.floor(++ipn / 250) + '.' + (ipn % 250);
+async function ownerFor(s, email) { await s.h.restore(ev('POST', { ip: nip(), body: { email } })); const m = s.mailer.outbox.pop(); const r = await s.h.claim(ev('POST', { body: { restore: linkToken(m) } })); return J(r); }
 const PAID = 'b2-prem-06', FREE = 'b2-prem-05';
 test.beforeEach(() => { clock.t = t0; });
 
 test('legitimate: purchase email -> link -> owner pass -> paid content opens', async () => {
-  const s = setup(); const r = await s.h.restore(ev('POST', { body: { email: 'buyer@example.test' } })); assert.equal(r.statusCode, 200);
+  const s = setup(); const r = await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); assert.equal(r.statusCode, 200);
   assert.equal(s.mailer.outbox.length, 1); assert.equal(s.mailer.outbox[0].to, 'buyer@example.test');
   const pass = J(await s.h.claim(ev('POST', { body: { restore: linkToken(s.mailer.outbox[0]) } }))); assert.ok(pass.token);
   const c = await s.h.content(ev('GET', { token: pass.token, q: { item: PAID } })); assert.equal(c.statusCode, 200); assert.ok(J(c).question);
@@ -29,7 +31,7 @@ test('restore reply is identical whether or not a purchase exists (no email enum
 });
 test('restore finds purchases past the first page and ignores case', async () => { const s = setup(); await s.h.restore(ev('POST', { body: { email: ' BUYER@example.TEST ' } })); assert.equal(s.mailer.outbox.length, 1); await s.h.restore(ev('POST', { body: { email: 'second@example.test' } })); assert.equal(s.mailer.outbox.length, 2); });
 test('restore sends nothing for refunded, unpaid, wrong-product, subscription or unknown buyers', async () => {
-  const s = setup(); for (const e of ['refunded', 'unpaid', 'wrong', 'sub', 'nobody']) await s.h.restore(ev('POST', { body: { email: e + '@example.test' } })); assert.equal(s.mailer.outbox.length, 0);
+  const s = setup(); for (const e of ['refunded', 'unpaid', 'wrong', 'sub', 'nobody']) await s.h.restore(ev('POST', { ip: nip(), body: { email: e + '@example.test' } })); assert.equal(s.mailer.outbox.length, 0);
 });
 test('restore rejects malformed emails and oversize bodies', async () => {
   const s = setup(); assert.equal((await s.h.restore(ev('POST', { body: { email: 'not-an-email' } }))).statusCode, 400);
@@ -106,4 +108,89 @@ test('content at rest: encrypted blobs contain no plain text and need the key; t
   const root = path.join(__dirname, '..'); const hits = []; (function walk(d) { for (const n of fs.readdirSync(d)) { if (['.git', 'node_modules'].includes(n)) continue; const p = path.join(d, n); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else if (st.size < 3e6 && !/\.(webp|png|jpg|ico|woff2?|pdf)$/.test(n)) { const txt = fs.readFileSync(p, 'latin1'); for (const ph of phrases.slice(0, 60)) if (txt.includes(ph)) hits.push([p, ph]); } } })(root);
   assert.deepEqual(hits.filter(([p]) => !p.includes(path.join('tests', 'premium_access.test.js'))), [], 'paid text found in a repository file');
 });
-test('missing server secret fails closed', async () => { const h = core.createHandlers({ stripe: null, mailer: F.makeMailer(), env: { ...F.ENV, PREMIUM_TOKEN_SECRET: '' }, dataDir }); assert.equal((await h.content(ev('GET', { q: { item: FREE } }))).statusCode, 500); });
+test('missing server secret fails closed', async () => { const h = core.createHandlers({ stripe: null, store: createMemoryStore(), mailer: F.makeMailer(), env: { ...F.ENV, PREMIUM_TOKEN_SECRET: '' }, dataDir }); assert.equal((await h.content(ev('GET', { q: { item: FREE } }))).statusCode, 500); });
+
+// ───────── round 2: single use, rate limits, outages, revocation, rotation ─────────
+test('restore links are SINGLE USE: the second attempt is refused, and a new request gives a new link', async () => {
+  const s = setup(); await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); const tok = linkToken(s.mailer.outbox[0]);
+  assert.equal((await s.h.claim(ev('POST', { body: { restore: tok } }))).statusCode, 200);
+  const again = await s.h.claim(ev('POST', { body: { restore: tok } })); assert.equal(again.statusCode, 401); assert.equal(J(again).error, 'used');
+  await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); assert.equal(s.mailer.outbox.length, 2);
+  assert.equal((await s.h.claim(ev('POST', { body: { restore: linkToken(s.mailer.outbox[1]) } }))).statusCode, 200);
+});
+test('concurrent use of one restore link: exactly one request wins', async () => {
+  const s = setup(); await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); const tok = linkToken(s.mailer.outbox[0]);
+  const rs = await Promise.all(Array.from({ length: 8 }, () => s.h.claim(ev('POST', { body: { restore: tok } })))); assert.equal(rs.filter((r) => r.statusCode === 200).length, 1);
+});
+test('a new purchase can claim its session id once, within 24 hours only', async () => {
+  const s = setup(); assert.equal((await s.h.claim(ev('POST', { body: { session_id: 'cs_test_PAIDONE' } }))).statusCode, 200);
+  const second = await s.h.claim(ev('POST', { body: { session_id: 'cs_test_PAIDONE' } })); assert.equal(second.statusCode, 401); assert.equal(J(second).error, 'used');
+  const old = await s.h.claim(ev('POST', { body: { session_id: 'cs_test_OLDPAID' } })); assert.equal(old.statusCode, 403); assert.equal(J(old).error, 'use_email_restore');
+  assert.equal((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'old@example.test' } }))).statusCode, 200); assert.equal(s.mailer.outbox.length, 1);   // email restore still works for it
+});
+test('rate limit: 3 requests per email per hour, then 429; the same answer for known and unknown emails; resets after the window', async () => {
+  const s = setup(); const codes = [];
+  for (let i = 0; i < 5; i++) codes.push((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))).statusCode); assert.deepEqual(codes, [200, 200, 200, 429, 429]);
+  const codes2 = []; for (let i = 0; i < 5; i++) codes2.push((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'nobody@example.test' } }))).statusCode); assert.deepEqual(codes2, codes);    // no enumeration through the limit
+  assert.equal(s.mailer.outbox.length, 3);
+  const r = await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); assert.equal(r.headers['Retry-After'], '3600');
+  clock.t += 2 * 3600; assert.equal((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))).statusCode, 200);
+});
+test('rate limit: 10 per address per hour across different emails; a global daily cap protects the mail quota', async () => {
+  const s = setup(); let n429 = 0; for (let i = 0; i < 13; i++) if ((await s.h.restore(ev('POST', { ip: '9.9.9.9', body: { email: `x${i}@example.test` } }))).statusCode === 429) n429++; assert.equal(n429, 3);
+  const c = setup({ MAIL_DAILY_CAP: '5' }); const codes = []; for (let i = 0; i < 8; i++) codes.push((await c.h.restore(ev('POST', { ip: nip(), body: { email: `y${i}@example.test` } }))).statusCode); assert.deepEqual(codes, [200, 200, 200, 200, 200, 429, 429, 429]);
+});
+test('Stripe outage: existing passes keep working, nothing is consumed, refresh/claim/restore say "try again"', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); await s.h.restore(ev('POST', { ip: nip(), body: { email: 'second@example.test' } })); const link = linkToken(s.mailer.outbox.pop());
+  s.stripe.state.down = true; s.stripe.calls.length = 0;
+  assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: PAID } }))).statusCode, 200);                       // reading content never calls Stripe
+  assert.equal(s.stripe.calls.length, 0);
+  const rf = await s.h.refresh(ev('POST', { token: owner.token })); assert.equal(rf.statusCode, 503); assert.equal(rf.headers['Retry-After'], '120');
+  assert.equal((await s.h.claim(ev('POST', { body: { restore: link } }))).statusCode, 503);
+  assert.equal((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))).statusCode, 503);
+  s.stripe.state.down = false; assert.equal((await s.h.claim(ev('POST', { body: { restore: link } }))).statusCode, 200);          // the link was NOT used up by the outage
+  assert.equal((await s.h.refresh(ev('POST', { token: owner.token }))).statusCode, 200);
+});
+test('email outage: the visitor sees the same neutral reply, no crash, and the owner can still issue a link by hand', async () => {
+  const s = setup(); s.mailer.fail = true; const r = await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); assert.equal(r.statusCode, 200); assert.equal(s.mailer.outbox.length, 0);
+  const m = require('../netlify/functions/_premium/mailer'); const mm = m.createMailer({}); await assert.rejects(() => mm.send({ to: 'a@b.cd', subject: 's', text: 't' }));  // unconfigured provider refuses rather than pretending
+});
+test('state-store outage: restore and claim fail closed, paid content for valid passes still opens', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); await s.h.restore(ev('POST', { ip: nip(), body: { email: 'second@example.test' } })); const link = linkToken(s.mailer.outbox.pop());
+  s.store.down = true;
+  assert.equal((await s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))).statusCode, 503); assert.equal(s.mailer.outbox.length, 0);
+  assert.equal((await s.h.claim(ev('POST', { body: { restore: link } }))).statusCode, 503);
+  assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: PAID } }))).statusCode, 200);
+  s.store.down = false; assert.equal((await s.h.claim(ev('POST', { body: { restore: link } }))).statusCode, 200);
+});
+test('revocation: a class link can be switched off by the owner who made it, and only by them; an owner can be revoked', async () => {
+  const s = setup(); const a = await ownerFor(s, 'buyer@example.test'), b = await ownerFor(s, 'second@example.test');
+  const link = J(await s.h.share(ev('POST', { token: a.token, body: { item: PAID } })));
+  assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: PAID } }))).statusCode, 200);
+  assert.equal((await s.h.revoke(ev('POST', { token: b.token, body: { token: link.token } }))).statusCode, 403);                      // another buyer cannot
+  assert.equal((await s.h.revoke(ev('POST', { token: link.token, body: { token: link.token } }))).statusCode, 401);                   // the link cannot revoke itself
+  assert.equal((await s.h.revoke(ev('POST', { token: a.token, body: { token: link.token } }))).statusCode, 200);
+  const dead = await s.h.content(ev('GET', { token: link.token, q: { item: PAID } })); assert.equal(dead.statusCode, 401); assert.equal(J(dead).error, 'revoked');
+  assert.equal((await s.h.content(ev('GET', { token: a.token, q: { item: PAID } }))).statusCode, 200);                               // owner pass unaffected
+  await s.store.set('rev/sid/cs_test_PAIDONE', 1, 0);                                                                                  // owner switches a purchase off (refund handling by hand)
+  assert.equal((await s.h.content(ev('GET', { token: a.token, q: { item: PAID } }))).statusCode, 401); assert.equal((await s.h.refresh(ev('POST', { token: a.token }))).statusCode, 403);
+  assert.equal((await s.h.content(ev('GET', { token: b.token, q: { item: PAID } }))).statusCode, 200);
+});
+test('secret rotation: passes signed with the previous secret work while it is configured, and stop when it is removed', async () => {
+  const old = { ...F.ENV, PREMIUM_TOKEN_SECRET: 'the-old-secret-the-old-secret-0000' }; const tok = core.sign({ typ: 'owner', sid: 'cs_test_PAIDONE', jti: 'x', iat: t0, exp: t0 + 3600 }, old.PREMIUM_TOKEN_SECRET);
+  const withPrev = setup({ PREMIUM_TOKEN_SECRET_PREVIOUS: old.PREMIUM_TOKEN_SECRET }), without = setup();
+  assert.equal((await withPrev.h.content(ev('GET', { token: tok, q: { item: PAID } }))).statusCode, 200); assert.equal((await without.h.content(ev('GET', { token: tok, q: { item: PAID } }))).statusCode, 401);
+  const fresh = J(await withPrev.h.refresh(ev('POST', { token: tok }))); assert.equal(core.verify(fresh.token, F.ENV.PREMIUM_TOKEN_SECRET, t0, { typ: 'owner' }).ok, true);   // refresh re-signs with the new secret
+});
+test('replay and scope: tokens are bound to type and item; an owner pass is a bearer token valid until it expires', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); const cls = J(await s.h.share(ev('POST', { token: owner.token, body: { item: PAID } })));
+  assert.equal((await s.h.claim(ev('POST', { body: { restore: owner.token } }))).statusCode, 401); assert.equal((await s.h.claim(ev('POST', { body: { restore: cls.token } }))).statusCode, 401);
+  assert.equal((await s.h.share(ev('POST', { token: cls.token, body: { item: PAID } }))).statusCode, 401); assert.equal((await s.h.revoke(ev('POST', { token: cls.token, body: { token: cls.token } }))).statusCode, 401);
+  const rf = J(await s.h.refresh(ev('POST', { token: owner.token }))); assert.notEqual(rf.token, owner.token);
+});
+test('the logs never contain an email address or a token', async () => {
+  const lines = []; const stripe = F.makeStripe(F.defaultSessions()), mailer = F.makeMailer(); mailer.fail = true; const store = createMemoryStore(() => clock.t);
+  const h = core.createHandlers({ stripe, mailer, store, env: F.ENV, now: () => clock.t, dataDir, log: (m) => lines.push(m) });
+  await h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } })); stripe.state.down = true; await h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }));
+  assert.ok(lines.length >= 2); for (const l of lines) assert.match(l, /^[a-z_]+$/);
+});

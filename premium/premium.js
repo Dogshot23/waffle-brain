@@ -23,6 +23,7 @@
       if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); }
       else if (r.status === 403) { owner = null; try { localStorage.removeItem(PASS_KEY); } catch (e) { } say('This browser no longer has Premium access for the new packs.'); }
       else if (r.status === 401) { owner = null; try { localStorage.removeItem(PASS_KEY); } catch (e) { } say('Your access has expired. Use the form to unlock it again.'); }
+      else if (r.status === 503) { say('We could not re-check your access just now. Your current access still works. It will be re-checked next time.'); }   // outage: keep the pass
     });
   }
   function token() { return owner ? owner.token : cls ? cls.token : ''; }
@@ -66,6 +67,7 @@
     }).then(function (r) {
       if (r.status === 200) { say(''); render(r.body, id); }
       else if (r.status === 401 && r.body.error === 'expired') { say(cls && !owner ? 'This student link has expired. Ask your teacher for a new one.' : 'Your access has expired. Use the form to unlock it again.'); view.textContent = ''; }
+      else if (r.status === 401 && r.body.error === 'revoked') { say('This link has been switched off by your teacher.'); view.textContent = ''; }
       else if (r.status === 401 || r.status === 403) { say(cls && !owner ? 'This link does not open that item.' : 'This item is part of Premium. Unlock it with the form above, or try one of the free samples.'); view.textContent = ''; }
       else say('Something went wrong. Please try again.');
     });
@@ -87,16 +89,19 @@
     if (m) { history.replaceState(null, '', location.pathname);       // never leave a pass in the address bar or history
       if (m[1] === 'r') pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ restore: m[2] }) }).then(function (r) {
         if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Done. This browser can now open the Premium packs.'); }
-        else say(r.body && r.body.error === 'expired' ? 'That link has expired. Ask for a new one below.' : r.body && r.body.error === 'no_purchase' ? 'We could not confirm a purchase. Please check the email address.' : 'That link is not valid. Ask for a new one below.');
+        else if (r.status === 503) say('We cannot check your purchase right now. Please open the link again in a few minutes. It has not been used up.');
+        else say(r.body && r.body.error === 'used' ? 'That link has already been used. Ask for a new one below.' : r.body && r.body.error === 'expired' ? 'That link has expired. Ask for a new one below.' : r.body && r.body.error === 'no_purchase' ? 'We could not confirm a purchase. Please check the email address.' : 'That link is not valid. Ask for a new one below.');
       });
       else { var t = m[2]; try { var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); cls = { token: t, scope: p.scope, expiresAt: p.exp }; save(CLASS_KEY, sessionStorage, cls); } catch (e) { say('That student link is not valid.'); } }
     }
+    var sm = /^\?session_id=(cs_(?:test|live)_[A-Za-z0-9]+)$/.exec(location.search || '');       // automatic unlock right after buying (only works once the checkout return address points here)
+    if (sm && !m) { history.replaceState(null, '', location.pathname); pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ session_id: sm[1] }) }).then(function (r) { if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Thank you. This browser can now open the Premium packs.'); } else say('Use the form below with your purchase email to unlock the new packs.'); }); }
     pending.then(function () { return refreshIfNeeded(); }).then(function () { return api('premium-content?list=1'); }).then(function (r) { items = r.status === 200 ? r.body.items : []; drawList(); if (owner || cls) $('pm-restore').hidden = true; });
     try { if (localStorage.getItem('waffle_pro_unlocked') === 'true' && !owner) $('pm-flag-hint').hidden = false; } catch (e) { }
   }
   $('pm-restore-form').addEventListener('submit', function (e) {
     e.preventDefault(); var msg = $('pm-restore-msg'); msg.textContent = 'Checking...';
-    api('premium-restore', { method: 'POST', headers: headers(), body: JSON.stringify({ email: $('pm-email').value }) }).then(function (r) { msg.textContent = r.status === 200 ? r.body.message : 'Please check the email address.'; });
+    api('premium-restore', { method: 'POST', headers: headers(), body: JSON.stringify({ email: $('pm-email').value }) }).then(function (r) { msg.textContent = r.status === 200 ? r.body.message : r.status === 429 ? r.body.message : r.status === 503 ? r.body.message : 'Please check the email address.'; });
   });
   window.addEventListener('hashchange', function () { if (/^#[rc]=/.test(location.hash)) start(); });
   start();
