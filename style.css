@@ -296,7 +296,10 @@ html[data-view="compact"] footer { display: none; }
   html:not([data-view="compact"]) #app > *, html:not([data-view="compact"]) .work > *, html:not([data-view="compact"]) .board > * { order: 0; flex: 0 0 auto; }
   html:not([data-view="compact"]) .board {
     display: flex; flex-direction: column; background: var(--board); color: var(--board-ink); padding: 18px 12px 14px;
-    position: sticky; top: 0; height: 100vh; border-right: 1px solid rgba(14, 35, 71, 0.18); overflow: visible;
+    position: sticky; top: 0; height: 100vh; height: 100dvh; border-right: 1px solid rgba(14, 35, 71, 0.18);
+    /* The cream panel is exactly one window tall. When browser zoom or a short window makes the Collection list taller than that, the list
+       SCROLLS inside the panel. (It used to overflow: the list spilled past the cream onto the navy page, where the cream text became unreadable.) */
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(14, 35, 71, 0.45) transparent;
   }
   html:not([data-view="compact"]) .logo-link { align-self: center; margin-bottom: 4px; }
   html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.webp"); }
@@ -455,8 +458,8 @@ html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 
 .waffle-option-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
 
 /* ── Product navigation (Speaking prompts | Cambridge exam practice | Guides): navy, cream and gold ── */
-.pc-products { display: flex; gap: 8px; margin: 0 0 12px; }
-.pc-tab { flex: 1 1 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 48px; border-radius: 10px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); background: var(--chip); min-width: 0; }
+.pc-products { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }   /* wraps onto a second row on very narrow windows (320px / 400% zoom) instead of sticking out sideways */
+.pc-tab { flex: 1 1 120px; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 48px; border-radius: 10px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); background: var(--chip); min-width: 0; }
 .pc-tab:hover { background: var(--chip-h); }
 .pc-tab b { display: block; font: 700 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
 .pc-tab small { display: block; font-size: 11.5px; color: var(--muted); }
