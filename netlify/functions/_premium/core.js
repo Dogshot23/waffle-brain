@@ -75,7 +75,8 @@ async function sessionEntitled(stripe, sessionId, priceId) {
   if (!items.some((i) => i.price && prices.includes(i.price.id))) return { ok: false, reason: 'wrong_product' };
   const ch = s.payment_intent && s.payment_intent.latest_charge;
   // Policy: a FULL refund or an open/lost dispute ends access; a partial (goodwill) refund does not.
-  if (ch && (ch.refunded === true || ch.disputed === true || (s.amount_total && (ch.amount_refunded || 0) >= s.amount_total))) return { ok: false, reason: 'refunded' };
+  // Compare the charge's own amounts (same currency as amount_refunded). The session's amount_total can be in the buyer's presentment currency (e.g. EUR with adaptive pricing).
+  if (ch && (ch.refunded === true || ch.disputed === true || (ch.amount && (ch.amount_refunded || 0) >= ch.amount))) return { ok: false, reason: 'refunded' };
   return { ok: true, session: s };
 }
 // Scans completed sessions (documented list API, newest first), bounded to maxPages x 100.

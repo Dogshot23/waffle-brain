@@ -221,14 +221,16 @@ test('rate limit holds under a simultaneous burst: 40 parallel requests for one 
 
 test('purchase rules: full refund and dispute end access, partial refund does not; several price ids may be listed; customer_email also matches', async () => {
   const sess = F.defaultSessions(); const add = (id, email, over) => sess.push({ id, created: t0 - 600, mode: 'payment', status: 'complete', payment_status: 'paid', amount_total: 999, customer_details: { email }, line_items: { data: [{ price: { id: F.PRICE } }] }, payment_intent: { latest_charge: { refunded: false, amount_refunded: 0 } }, ...over });
-  add('cs_test_PARTIAL', 'partial@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 200 } } });
-  add('cs_test_FULLAMT', 'full@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 999 } } });
+  add('cs_test_PARTIAL', 'partial@example.test', { payment_intent: { latest_charge: { refunded: false, amount: 999, amount_refunded: 200 } } });
+  add('cs_test_FULLAMT', 'full@example.test', { payment_intent: { latest_charge: { refunded: false, amount: 999, amount_refunded: 999 } } });
   add('cs_test_DISPUTE', 'dispute@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 0, disputed: true } } });
   add('cs_test_OLDPRICE', 'oldprice@example.test', { line_items: { data: [{ price: { id: 'price_old_lifetime' } }] } });
+  add('cs_test_EURFULL', 'eur@example.test', { currency: 'eur', amount_total: 920, payment_intent: { latest_charge: { refunded: false, amount: 920, currency: 'eur', amount_refunded: 920 } } });
+  add('cs_test_EURPART', 'eurpart@example.test', { currency: 'eur', amount_total: 920, payment_intent: { latest_charge: { refunded: false, amount: 920, currency: 'eur', amount_refunded: 100 } } });
   add('cs_test_CUSTEMAIL', 'x@example.test', { customer_details: {}, customer_email: 'custemail@example.test' });
   const stripe = F.makeStripe(sess), mailer = F.makeMailer(), store = createMemoryStore(() => clock.t);
   const mk = (env) => core.createHandlers({ stripe, mailer, store, env: { ...F.ENV, ...env }, now: () => clock.t, dataDir });
   const h = mk({}); const asks = async (email) => { const before = mailer.outbox.length; await h.restore(ev('POST', { ip: nip(), body: { email } })); return mailer.outbox.length > before; };
-  assert.equal(await asks('partial@example.test'), true); assert.equal(await asks('full@example.test'), false); assert.equal(await asks('dispute@example.test'), false); assert.equal(await asks('custemail@example.test'), true);
+  assert.equal(await asks('partial@example.test'), true); assert.equal(await asks('full@example.test'), false); assert.equal(await asks('dispute@example.test'), false); assert.equal(await asks('custemail@example.test'), true); assert.equal(await asks('eur@example.test'), false); assert.equal(await asks('eurpart@example.test'), true);   // currency-safe refund test
   assert.equal(await asks('oldprice@example.test'), false); const h2 = mk({ PRICE_ID: F.PRICE + ', price_old_lifetime' }); const n = mailer.outbox.length; await h2.restore(ev('POST', { ip: nip(), body: { email: 'oldprice@example.test' } })); assert.equal(mailer.outbox.length, n + 1);
 });
