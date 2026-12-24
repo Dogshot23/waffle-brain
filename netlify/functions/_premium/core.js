@@ -69,22 +69,26 @@ async function sessionEntitled(stripe, sessionId, priceId) {
   try { s = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['line_items', 'payment_intent.latest_charge'] }); } catch (e) { return { ok: false, reason: e && (e.code === 'resource_missing' || e.statusCode === 404) ? 'not_found' : 'unavailable' }; }
   if (!s || s.mode !== 'payment' || s.payment_status !== 'paid') return { ok: false, reason: 'not_paid' };
   const items = (s.line_items && s.line_items.data) || [];
-  if (priceId && !items.some((i) => i.price && i.price.id === priceId)) return { ok: false, reason: 'wrong_product' };
+  const prices = String(priceId || '').split(',').map((x) => x.trim()).filter(Boolean);       // PRICE_ID may list older Lifetime prices too, comma separated
+  if (!prices.length) return { ok: false, reason: 'not_configured' };                         // no price configured: refuse everything rather than accept any paid session
+  if (!items.some((i) => i.price && prices.includes(i.price.id))) return { ok: false, reason: 'wrong_product' };
   const ch = s.payment_intent && s.payment_intent.latest_charge;
-  if (ch && (ch.refunded === true || (ch.amount_refunded || 0) > 0)) return { ok: false, reason: 'refunded' };
+  // Policy: a FULL refund or an open/lost dispute ends access; a partial (goodwill) refund does not.
+  if (ch && (ch.refunded === true || ch.disputed === true || (s.amount_total && (ch.amount_refunded || 0) >= s.amount_total))) return { ok: false, reason: 'refunded' };
   return { ok: true, session: s };
 }
 // Scans completed sessions (documented list API, newest first), bounded to maxPages x 100.
-async function findEntitledByEmail(stripe, email, priceId, maxPages = 10) {
+async function findEntitledByEmail(stripe, email, priceId, maxPages = 10, log = () => {}) {
   const want = String(email).trim().toLowerCase(); let after, pages = 0;
   while (pages++ < maxPages) {
     const page = await stripe.checkout.sessions.list({ status: 'complete', limit: 100, ...(after ? { starting_after: after } : {}) });
     for (const s of page.data) {
-      const e = s.customer_details && s.customer_details.email;
+      const e = (s.customer_details && s.customer_details.email) || s.customer_email;
       if (e && e.trim().toLowerCase() === want) { const r = await sessionEntitled(stripe, s.id, priceId); if (r.ok) return r.session; if (r.reason === 'unavailable') throw Object.assign(new Error('stripe_unavailable'), { unavailable: true }); }
     }
     if (!page.has_more || !page.data.length) break;
     after = page.data[page.data.length - 1].id;
+    if (pages >= maxPages) log('scan_limit_reached');     // the buyer may be further back than we looked: they need the owner's manual link
   }
   return null;
 }
@@ -108,7 +112,8 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
   const unavailable = () => out(503, { error: 'unavailable', message: 'We cannot check this right now. Nothing is lost: please try again in a few minutes.' }, { 'Retry-After': '120' });
   const bearer = (e) => { const h = (e.headers && (e.headers.authorization || e.headers.Authorization)) || ''; const m = /^Bearer (\S+)$/.exec(h); return m ? m[1] : ''; };
   const readBody = (e) => { if (e.body && e.body.length > 2048) return null; try { return JSON.parse(e.body || '{}') || {}; } catch (x) { return null; } };
-  const guard = (e, method) => (e.httpMethod !== method ? out(405, { error: 'method_not_allowed' }, { Allow: method }) : (!secret ? out(500, { error: 'not_configured' }) : null));
+  const configured = !!secret && String(secret).length >= 32 && !!priceId;      // too-short signing secret or no price: fail closed
+  const guard = (e, method) => (e.httpMethod !== method ? out(405, { error: 'method_not_allowed' }, { Allow: method }) : (!configured ? out(500, { error: 'not_configured' }) : null));
   const jti = () => crypto.randomBytes(12).toString('base64url');
   // vt = when Stripe last confirmed the purchase. Outage passes keep the old vt, so they can never stretch access past vt + 21 days.
   const ownerPass = (sid, vt, expOverride) => { const t = now(), exp = expOverride || t + OWNER_DAYS * DAY; return { token: sign({ typ: 'owner', sid, jti: jti(), iat: t, vt: vt || t, exp }, secret), expiresAt: exp }; };
@@ -140,7 +145,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
         const ok = (await hit('em/' + sha(secret, email), RL.emailPerHour, 3600)) && (await hit('ip/' + sha(secret, ipOf(e)), RL.ipPerHour, 3600)) && (await hit('day', dailyCap, 86400));
         if (!ok) return out(429, { error: 'rate_limited', message: 'Too many requests. Please wait an hour and try once more.' }, { 'Retry-After': '3600' });
       } catch (x) { log('store_unavailable_on_restore'); return unavailable(); }       // cannot rate-limit, so do not send mail
-      let s; try { s = await findEntitledByEmail(stripe, email, priceId); } catch (x) { log('stripe_unavailable_on_restore'); return unavailable(); }
+      let s; try { s = await findEntitledByEmail(stripe, email, priceId, 10, log); } catch (x) { log('stripe_unavailable_on_restore'); return unavailable(); }
       if (s) {
         const t = now(); const link = `${siteUrl}/premium/#r=${sign({ typ: 'restore', sid: s.id, jti: jti(), iat: t, exp: t + RESTORE_MINUTES * 60 }, secret)}`;
         try { await mailer.send({ to: email, subject: 'Your WaffleBrain Premium access link', text: `Open this link within 30 minutes, on the browser you want to unlock. It works once.\n\n${link}\n\nIf you did not ask for this, ignore this email.` }); }
@@ -201,7 +206,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
     // GET ?list=1 or ?item=ID. Free samples need no pass. Paid items need an owner pass or a class pass for that item. Never calls Stripe, so a Stripe outage cannot block a valid pass.
     async content(e) {
       if (e.httpMethod !== 'GET') return out(405, { error: 'method_not_allowed' }, { Allow: 'GET' });
-      if (!secret) return out(500, { error: 'not_configured' });
+      if (!configured) return out(500, { error: 'not_configured' });
       const q = e.queryStringParameters || {};
       if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, free }) => ({ id, kind, level, title, free: !!free })) });
       const it = typeof q.item === 'string' ? catalogue().items.find((x) => x.id === q.item) : null; if (!it) return out(404, { error: 'not_found' });

@@ -17,4 +17,5 @@ for (const lv of Object.keys(MP)) for (const m of MP[lv]) { const t = P3.tasks[l
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'catalogue.enc'), encryptJson({ items }, key));
 for (const id of Object.keys(blobs)) fs.writeFileSync(path.join(outDir, id + '.enc'), encryptJson(blobs[id], key));
+fs.writeFileSync(path.join(outDir, 'MANIFEST.json'), JSON.stringify({ synthetic: !!P3.synthetic, items: items.length }));   // plaintext on purpose: the production guard reads it
 console.log('encrypted', items.length, 'items into', outDir);

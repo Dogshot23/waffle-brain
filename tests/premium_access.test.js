@@ -102,11 +102,14 @@ test('Stripe is only read: the mocked client saw retrieve and list calls and not
 test('content at rest: encrypted blobs contain no plain text and need the key; the repository holds none', async () => {
   const phrases = []; const P3 = JSON.parse(fs.readFileSync(path.join(PACK, 'data', 'part3-premium.json'), 'utf8'));
   for (const lv of Object.values(P3.tasks)) for (const t of lv) phrases.push(t.question, t.decision, t.title, t.example[0][1], t.teacherNotes[0]);
-  const files = fs.readdirSync(dataDir); assert.equal(files.length, 51);
+  const files = fs.readdirSync(dataDir).filter((f) => f.endsWith('.enc')); assert.equal(files.length, 51); assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dataDir, 'MANIFEST.json'), 'utf8')).synthetic, false);
   for (const f of files) { const raw = fs.readFileSync(path.join(dataDir, f)).toString('latin1'); for (const p of phrases) assert.ok(!raw.includes(p), f + ' leaks plain text'); }
   assert.throws(() => core.decryptJson(fs.readFileSync(path.join(dataDir, 'b2-prem-06.enc')), Buffer.alloc(32, 9)));
   const root = path.join(__dirname, '..'); const hits = []; (function walk(d) { for (const n of fs.readdirSync(d)) { if (['.git', 'node_modules'].includes(n)) continue; const p = path.join(d, n); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else if (st.size < 3e6 && !/\.(webp|png|jpg|ico|woff2?|pdf)$/.test(n)) { const txt = fs.readFileSync(p, 'latin1'); for (const ph of phrases.slice(0, 60)) if (txt.includes(ph)) hits.push([p, ph]); } } })(root);
   assert.deepEqual(hits.filter(([p]) => !p.includes(path.join('tests', 'premium_access.test.js'))), [], 'paid text found in a repository file');
+});
+test('missing or weak server settings fail closed: no secret, short secret, no price', async () => {
+  for (const over of [{ PREMIUM_TOKEN_SECRET: '' }, { PREMIUM_TOKEN_SECRET: 'short' }, { PRICE_ID: '' }]) { const s = setup(over); assert.equal((await s.h.restore(ev('POST', { body: { email: 'buyer@example.test' } }))).statusCode, 500); assert.equal((await s.h.content(ev('GET', { q: { item: FREE } }))).statusCode, 500); assert.equal(s.mailer.outbox.length, 0); }
 });
 test('missing server secret fails closed', async () => { const h = core.createHandlers({ stripe: null, store: createMemoryStore(), mailer: F.makeMailer(), env: { ...F.ENV, PREMIUM_TOKEN_SECRET: '' }, dataDir }); assert.equal((await h.content(ev('GET', { q: { item: FREE } }))).statusCode, 500); });
 
@@ -214,4 +217,18 @@ test('rate limit holds under a simultaneous burst: 40 parallel requests for one 
   const s = setup(); const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => s.h.restore(ev('POST', { ip: nip(), body: { email: 'buyer@example.test' } }))));
   assert.equal(s.mailer.outbox.length, 3); assert.equal(rs.filter((r) => r.statusCode === 429).length, 37);
   const g = setup({ MAIL_DAILY_CAP: '25' }); const gr = await Promise.all(Array.from({ length: 60 }, (_, i) => g.h.restore(ev('POST', { ip: nip(), body: { email: `z${i}@example.test` } })))); assert.equal(gr.filter((r) => r.statusCode === 200).length, 25);
+});
+
+test('purchase rules: full refund and dispute end access, partial refund does not; several price ids may be listed; customer_email also matches', async () => {
+  const sess = F.defaultSessions(); const add = (id, email, over) => sess.push({ id, created: t0 - 600, mode: 'payment', status: 'complete', payment_status: 'paid', amount_total: 999, customer_details: { email }, line_items: { data: [{ price: { id: F.PRICE } }] }, payment_intent: { latest_charge: { refunded: false, amount_refunded: 0 } }, ...over });
+  add('cs_test_PARTIAL', 'partial@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 200 } } });
+  add('cs_test_FULLAMT', 'full@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 999 } } });
+  add('cs_test_DISPUTE', 'dispute@example.test', { payment_intent: { latest_charge: { refunded: false, amount_refunded: 0, disputed: true } } });
+  add('cs_test_OLDPRICE', 'oldprice@example.test', { line_items: { data: [{ price: { id: 'price_old_lifetime' } }] } });
+  add('cs_test_CUSTEMAIL', 'x@example.test', { customer_details: {}, customer_email: 'custemail@example.test' });
+  const stripe = F.makeStripe(sess), mailer = F.makeMailer(), store = createMemoryStore(() => clock.t);
+  const mk = (env) => core.createHandlers({ stripe, mailer, store, env: { ...F.ENV, ...env }, now: () => clock.t, dataDir });
+  const h = mk({}); const asks = async (email) => { const before = mailer.outbox.length; await h.restore(ev('POST', { ip: nip(), body: { email } })); return mailer.outbox.length > before; };
+  assert.equal(await asks('partial@example.test'), true); assert.equal(await asks('full@example.test'), false); assert.equal(await asks('dispute@example.test'), false); assert.equal(await asks('custemail@example.test'), true);
+  assert.equal(await asks('oldprice@example.test'), false); const h2 = mk({ PRICE_ID: F.PRICE + ', price_old_lifetime' }); const n = mailer.outbox.length; await h2.restore(ev('POST', { ip: nip(), body: { email: 'oldprice@example.test' } })); assert.equal(mailer.outbox.length, n + 1);
 });

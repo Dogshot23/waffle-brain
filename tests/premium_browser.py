@@ -55,14 +55,21 @@ try:
         pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.3)
         ob = outbox(); chk('buyer: one email sent to the buyer', len(ob) == 1 and ob[0]['to'] == 'buyer@example.test', ob)
         link = re.search(r'(http\S+/premium/#r=\S+)', ob[0]['text']).group(1)
-        pg.goto(link.replace('http://127.0.0.1/', BASE + '/')); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(400)
+        pg.goto(link.replace('http://127.0.0.1/', BASE + '/')); pg.wait_for_selector('#pm-status button'); pg.wait_for_timeout(300)
+        chk('opening the emailed link does NOT use it up (a button must be pressed)', 'Unlock Premium' in pg.inner_text('#pm-status'))
+        peek = c.new_page(); peek.goto(link.replace('http://127.0.0.1/', BASE + '/')); peek.wait_for_selector('#pm-status button'); peek.close()      # a scanner opening it must not consume it
+        pg.click('#pm-status button'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(400)
         chk('restore link removed from the address bar', '#r=' not in pg.url)
         chk('status says access restored', 'Done' in pg.inner_text('#pm-status'))
         pg.locator('.pm-item:not(:has-text("Free sample"))').first.click(); pg.wait_for_selector('#pm-view h2')
         chk('restored owner opens paid content', 'Then decide' in pg.inner_text('#pm-view'))
         stored = pg.evaluate("localStorage.getItem('wb_premium_pass')"); chk('owner pass stored (token, no email)', stored and 'buyer@' not in stored)
-        rp = c.new_page(); rp.goto(link.replace('http://127.0.0.1/', BASE + '/')); rp.wait_for_selector('.pm-item'); rp.wait_for_timeout(500)
+        rp = c.new_page(); rp.goto(link.replace('http://127.0.0.1/', BASE + '/')); rp.wait_for_selector('#pm-status button'); rp.click('#pm-status button'); rp.wait_for_selector("#pm-status:has-text('already been used')", timeout=15000)
         chk('the same restore link cannot be used twice', 'already been used' in rp.inner_text('#pm-status'), rp.inner_text('#pm-status')); rp.close()
+        nc = ctx(); np_ = nc.new_page(); np_.goto(BASE + '/premium/'); np_.wait_for_selector('.pm-item'); np_.fill('#pm-email', 'buyer@example.test'); np_.click('#pm-restore-form button'); np_.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.5)
+        lk2 = re.search(r'(http\S+/premium/#r=\S+)', outbox()[-1]['text']).group(1); np_.goto(lk2.replace('http://127.0.0.1/', BASE + '/')); np_.wait_for_selector('#pm-status button'); np_.click('#pm-status button'); np_.wait_for_selector('.pm-item'); np_.wait_for_timeout(500)
+        np_.locator('.pm-item:not(:has-text("Free sample"))').first.click(); np_.wait_for_selector('#pm-view h2')
+        chk('restored access works on a replacement computer/browser (fresh profile, same purchase email)', 'Then decide' in np_.inner_text('#pm-view')); nc.close()
         # 5) share with students -> class link
         pg.click('.pm-view .pm-btn'); pg.wait_for_selector('#pm-share-out'); out = pg.inner_text('#pm-share-out')
         url = re.search(r'(http\S+/premium/#c=\S+)', out).group(1).replace('http://127.0.0.1:%s' % PORT, BASE)
@@ -95,7 +102,7 @@ try:
         chk('after a refund the pass is not renewed', pg.evaluate("localStorage.getItem('wb_premium_pass')") is None)
         ctl('clock', offset=0)
         # 10) tampered / junk restore link
-        pg.goto(BASE + '/premium/#r=wb1.abc.def'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(500)
+        pg.goto(BASE + '/premium/#r=wb1.abc.def'); pg.wait_for_selector('#pm-status button'); pg.click('#pm-status button'); pg.wait_for_selector("#pm-status:has-text('not valid')", timeout=15000)
         chk('junk restore link is refused politely', 'not valid' in pg.inner_text('#pm-status'))
         # 10b) rate limit shown politely (4th request for the same email in an hour)
         for i in range(4):

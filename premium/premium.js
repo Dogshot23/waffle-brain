@@ -83,11 +83,19 @@
       b.addEventListener('click', function () { open(i.id); }); listBox.appendChild(b);
     });
   }
+  // The emailed link only OPENS this page. Using it up needs a click, so an email scanner that merely loads the page (even one that runs scripts) cannot waste it.
+  function askToUnlock() {
+    return new Promise(function (resolve) {
+      var box = $('pm-status'); box.textContent = ''; var b = document.createElement('button'); b.type = 'button'; b.className = 'pm-btn'; b.textContent = 'Unlock Premium on this browser';
+      var p = document.createElement('p'); p.textContent = 'Your link is ready. Press the button to use it (it works once).'; box.appendChild(p); box.appendChild(b);
+      b.addEventListener('click', function () { box.textContent = 'Checking...'; resolve(); });
+    });
+  }
   function start() {
     var m = /^#([rc])=([A-Za-z0-9._-]+)$/.exec(location.hash || '');
     var pending = Promise.resolve();
     if (m) { history.replaceState(null, '', location.pathname);       // never leave a pass in the address bar or history
-      if (m[1] === 'r') pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ restore: m[2] }) }).then(function (r) {
+      if (m[1] === 'r') pending = askToUnlock().then(function () { return api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ restore: m[2] }) }); }).then(function (r) {
         if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Done. This browser can now open the Premium packs.'); }
         else if (r.status === 503) say('We cannot check your purchase right now. Please open the link again in a few minutes. It has not been used up.');
         else say(r.body && r.body.error === 'used' ? 'That link has already been used. Ask for a new one below.' : r.body && r.body.error === 'expired' ? 'That link has expired. Ask for a new one below.' : r.body && r.body.error === 'no_purchase' ? 'We could not confirm a purchase. Please check the email address.' : 'That link is not valid. Ask for a new one below.');
