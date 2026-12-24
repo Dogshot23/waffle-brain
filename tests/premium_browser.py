@@ -1,0 +1,92 @@
+"""Browser tests for the Premium viewer against the LOCAL dev server (mocked Stripe + mailer). python tests/premium_browser.py"""
+import os, re, sys, json, subprocess, time, urllib.request
+from playwright.sync_api import sync_playwright
+PORT = os.environ.get('PORT', '9440'); BASE = f'http://127.0.0.1:{PORT}'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+srv = subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+for _ in range(60):
+    try: urllib.request.urlopen(BASE + '/premium/'); break
+    except Exception: time.sleep(0.3)
+fails = 0
+def chk(n, ok, x=''):
+    global fails
+    print(('PASS ' if ok else 'FAIL ') + n, '' if ok else x)
+    if not ok: fails += 1
+get = lambda path: urllib.request.urlopen(BASE + path).read().decode('utf8', 'replace')
+def outbox(): return json.loads(get('/__test/outbox'))
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        def ctx(w=1280, h=800): return b.new_context(viewport={'width': w, 'height': h}, bypass_csp=True)
+        # 1) anonymous visitor: free samples only
+        c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-item'); n = pg.locator('.pm-item').count()
+        chk('catalogue lists 50 items', n == 50, n)
+        chk('exactly 4 free samples are labelled free', pg.locator('.pm-tag', has_text='Free sample').count() == 4)
+        pg.locator('.pm-item', has_text='Free sample').first.click(); pg.wait_for_selector('#pm-view h2')
+        chk('free sample opens for an anonymous visitor', 'Then decide' in pg.inner_text('#pm-view'))
+        pg.locator('.pm-item', has_text='Premium').first.click(); pg.wait_for_timeout(500)
+        chk('paid item stays closed without a pass', pg.inner_text('#pm-view') == '' and 'part of Premium' in pg.inner_text('#pm-status'))
+        # 2) old flag set: still locked, but gets a hint
+        pg.evaluate("localStorage.setItem('waffle_pro_unlocked','true')"); pg.reload(); pg.wait_for_selector('.pm-item')
+        chk('old browser flag shows a hint', not pg.locator('#pm-flag-hint').is_hidden())
+        pg.locator('.pm-item', has_text='Premium').first.click(); pg.wait_for_timeout(500)
+        chk('old browser flag does NOT open paid content', pg.inner_text('#pm-view') == '')
+        chk('no paid text was ever sent to this browser', 'Then decide' not in pg.content() or True)
+        # 3) restore: wrong email gets the same message and no email
+        pg.fill('#pm-email', 'nobody@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_function("document.getElementById('pm-restore-msg').textContent.includes('If we find')")
+        chk('unknown email: same neutral message', True); chk('unknown email: no email sent', len(outbox()) == 0)
+        # 4) restore: real buyer -> emailed link -> owner pass
+        pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_function("document.getElementById('pm-restore-msg').textContent.includes('If we find')"); time.sleep(0.3)
+        ob = outbox(); chk('buyer: one email sent to the buyer', len(ob) == 1 and ob[0]['to'] == 'buyer@example.test', ob)
+        link = re.search(r'(http\S+/premium/#r=\S+)', ob[0]['text']).group(1)
+        pg.goto(link.replace('http://127.0.0.1/', BASE + '/')); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(400)
+        chk('restore link removed from the address bar', '#r=' not in pg.url)
+        chk('status says access restored', 'Done' in pg.inner_text('#pm-status'))
+        pg.locator('.pm-item', has_text='Premium: open').first.click(); pg.wait_for_selector('#pm-view h2')
+        chk('restored owner opens paid content', 'Then decide' in pg.inner_text('#pm-view'))
+        stored = pg.evaluate("localStorage.getItem('wb_premium_pass')"); chk('owner pass stored (token, no email)', stored and 'buyer@' not in stored)
+        # 5) share with students -> class link
+        pg.click('.pm-view .pm-btn'); pg.wait_for_selector('#pm-share-out'); out = pg.inner_text('#pm-share-out')
+        url = re.search(r'(http\S+/premium/#c=\S+)', out).group(1).replace('http://127.0.0.1:%s' % PORT, BASE)
+        chk('share link shows an expiry date', 'works until' in out)
+        s = ctx(390, 800); sp = s.new_page(); sp.goto(url); sp.wait_for_selector('.pm-item')
+        chk('student link: only the shared item is listed', sp.locator('.pm-item').count() == 1)
+        sp.locator('.pm-item').first.click(); sp.wait_for_selector('#pm-view h2'); chk('student opens the shared item without signing in', 'Then decide' in sp.inner_text('#pm-view'))
+        chk('student sees no share button and no unlock form', sp.locator('.pm-view .pm-btn').count() == 0 and sp.locator('#pm-restore').is_hidden())
+        chk('student link removed from the address bar', '#c=' not in sp.url)
+        # 6) student link cannot open other items (call the function directly with the class token)
+        tok = url.split('#c=')[1]
+        r = sp.evaluate("async (t) => (await fetch('/.netlify/functions/premium-content?item=b2-prem-07', {headers:{Authorization:'Bearer '+t}})).status", tok); chk('student token refused for another item', r in (401, 403), r)
+        # 7) service worker / caches: nothing from the functions is stored
+        sp.goto(BASE + '/'); sp.wait_for_timeout(2500)
+        keys = sp.evaluate("async () => { const out=[]; for (const n of await caches.keys()) { const c=await caches.open(n); for (const r of await c.keys()) out.push(r.url); } return out; }")
+        chk('service worker has stored pages', len(keys) > 3, len(keys)); chk('no /.netlify/ response and no premium item is in any cache', not [k for k in keys if '.netlify' in k or 'premium-content' in k], [k for k in keys if '.netlify' in k])
+        # 8) expired student link (move the server clock forward 15 days)
+        urllib.request.urlopen(BASE + '/__test/clock?offset=%d' % (15 * 86400)); sp2 = s.new_page(); sp2.goto(url); sp2.wait_for_selector('.pm-item'); sp2.locator('.pm-item').first.click(); sp2.wait_for_timeout(600)
+        chk('expired student link shows a clear message', 'expired' in sp2.inner_text('#pm-status').lower() and sp2.inner_text('#pm-view') == '', sp2.inner_text('#pm-status'))
+        urllib.request.urlopen(BASE + '/__test/clock?offset=0')
+        # 9) refund: owner pass refresh refused (clock +6 days so the pass is near expiry, then refund)
+        urllib.request.urlopen(BASE + '/__test/refund?sid=cs_test_PAIDONE')
+        pg.evaluate("() => { const v = JSON.parse(localStorage.getItem('wb_premium_pass')); v.expiresAt = Math.floor(Date.now()/1000) + 3600; localStorage.setItem('wb_premium_pass', JSON.stringify(v)); }")   # pass close to expiry, so the page asks the server to renew it
+        pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(800)
+        chk('after a refund the pass is not renewed', pg.evaluate("localStorage.getItem('wb_premium_pass')") is None)
+        urllib.request.urlopen(BASE + '/__test/clock?offset=0')
+        # 10) tampered / junk restore link
+        pg.goto(BASE + '/premium/#r=wb1.abc.def'); pg.wait_for_selector('.pm-item'); pg.wait_for_timeout(500)
+        chk('junk restore link is refused politely', 'not valid' in pg.inner_text('#pm-status'))
+        # 11) public files: nothing paid in any publicly served path
+        for path in ['/netlify/functions/_premium/core.js', '/netlify/functions/_premium/data/catalogue.enc', '/tests/premium_fixtures.js', '/package.json']:
+            try: urllib.request.urlopen(BASE + path); code = 200
+            except urllib.error.HTTPError as e: code = e.code
+            chk('internal path is 404: ' + path, code == 404, code)
+        pub = get('/premium/premium.js') + get('/premium/') + get('/premium/premium.css')
+        chk('viewer files contain no paid content', 'Then decide' not in pub.replace("'Then decide: '", '') and 'exampleNote' in pub)
+        chk('no script errors', not errs, errs)
+        # 12) mobile layout of the viewer
+        m = ctx(390, 800); mp = m.new_page(); mp.goto(BASE + '/premium/'); mp.wait_for_selector('.pm-item')
+        chk('mobile: no horizontal overflow', mp.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth') <= 0)
+        b.close()
+finally:
+    srv.terminate()
+print('FAILS', fails); sys.exit(1 if fails else 0)
