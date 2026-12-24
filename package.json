@@ -6,6 +6,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "stripe": "^23.0.0"
+    "stripe": "^23.0.0",
+    "@netlify/blobs": "^10.7.13"
   }
 }
