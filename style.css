@@ -296,7 +296,10 @@ html[data-view="compact"] footer { display: none; }
   html:not([data-view="compact"]) #app > *, html:not([data-view="compact"]) .work > *, html:not([data-view="compact"]) .board > * { order: 0; flex: 0 0 auto; }
   html:not([data-view="compact"]) .board {
     display: flex; flex-direction: column; background: var(--board); color: var(--board-ink); padding: 18px 12px 14px;
-    position: sticky; top: 0; height: 100vh; border-right: 1px solid rgba(14, 35, 71, 0.18); overflow: visible;
+    position: sticky; top: 0; height: 100vh; height: 100dvh; border-right: 1px solid rgba(14, 35, 71, 0.18);
+    /* The cream panel is exactly one window tall. When browser zoom or a short window makes the Collection list taller than that, the list
+       SCROLLS inside the panel. (It used to overflow: the list spilled past the cream onto the navy page, where the cream text became unreadable.) */
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(14, 35, 71, 0.45) transparent;
   }
   html:not([data-view="compact"]) .logo-link { align-self: center; margin-bottom: 4px; }
   html:not([data-view="compact"]) .logo-img { width: clamp(100px, 15vh, 140px); height: clamp(84px, 12.4vh, 116px); background-image: url("images/logo-clean.webp"); }
