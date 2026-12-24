@@ -2,15 +2,20 @@
    python tests/premium_interface.py            (ENGINE=chromium|firefox|webkit, SHOTS=<folder> to save screenshots)"""
 import os, re, sys, json, subprocess, time, urllib.request
 from playwright.sync_api import sync_playwright
-PORT = os.environ.get('PORT', '9462'); BASE = f'http://127.0.0.1:{PORT}'; ENGINE = os.environ.get('ENGINE', 'chromium'); SHOTS = os.environ.get('SHOTS')
+PV = os.environ.get('PV')   # REMOTE mode: a deployed preview (real Stripe sandbox purchase, no mocked mail). Needs REVIEW_KEYS=<json file with PREMIUM_TOKEN_SECRET> and SANDBOX_SESSION=<cs_test_...>.
+PORT = os.environ.get('PORT', '9462'); BASE = PV.rstrip('/') if PV else f'http://127.0.0.1:{PORT}'; ENGINE = os.environ.get('ENGINE', 'chromium'); SHOTS = os.environ.get('SHOTS')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Paid wording is read from the content pack at run time, never typed into a repository file.
 _PACK = os.environ.get('PACK_DIR') or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '23_premium_rc')
 _T = json.load(open(os.path.join(_PACK, 'data', 'part3-premium.json'), encoding='utf8'))['tasks']['b2'][1]
 TASK_TITLE, TASK_OPT, TASK_LOW = _T['title'], _T['options'][0], _T['title'].split(' ')[0].lower() + ' ' + _T['title'].split(' ')[1].lower()
 
-srv = subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-for _ in range(60):
+srv = None if PV else subprocess.Popen(['node', 'tests/premium_dev_server.js', PORT], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+def mint_restore():
+    K = json.load(open(os.environ['REVIEW_KEYS'])); core = os.path.join(os.path.dirname(ROOT), '32_review_preview', 'build', 'netlify', 'functions', '_premium', 'core.js')
+    js = "const {sign}=require(process.argv[1]);const n=Math.floor(Date.now()/1000);console.log(sign({typ:'restore',sid:process.argv[2],jti:require('crypto').randomBytes(12).toString('base64url'),iat:n-5,exp:n+1800},process.env.K))"
+    return subprocess.run(['node', '-e', js, core, os.environ['SANDBOX_SESSION']], capture_output=True, text=True, env=dict(os.environ, K=K['PREMIUM_TOKEN_SECRET'])).stdout.strip()
+for _ in range(0 if PV else 60):
     try: urllib.request.urlopen(BASE + '/premium/'); break
     except Exception: time.sleep(0.3)
 def open_card(page, loc):
@@ -27,7 +32,7 @@ def shot(pg, name):
 errs = []
 def watch(pg):
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'status of 401' not in m.text and 'status of 403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text + ' @ ' + pg.url + ' ' + str(m.location)) if m.type == 'error' and 'status of 401' not in m.text and 'status of 403' not in m.text and 'about:srcdoc' not in ((m.location or {}).get('url', '') or '') else None)   # about:srcdoc = Netlify's own draft-deploy badge, not our page
 try:
     with sync_playwright() as p:
         b = getattr(p, ENGINE).launch()
@@ -54,8 +59,10 @@ try:
         pg.goto(BASE + '/premium/mock/?pack=b2-mock-p01'); pg.wait_for_selector('#mock-body:not([hidden])')
         chk('anonymous: the free sample mock test opens', pg.locator('#part-strip li').count() == 5)
         # ---------- owner: restore ----------
-        pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card'); pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.4)
-        link = re.search(r'(http\S+/premium/#r=\S+)', outbox()[-1]['text']).group(1).replace('http://127.0.0.1/', BASE + '/')
+        if PV: link = BASE + '/premium/#r=' + mint_restore()
+        else:
+            pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card'); pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.4)
+            link = re.search(r'(http\S+/premium/#r=\S+)', outbox()[-1]['text']).group(1).replace('http://127.0.0.1/', BASE + '/')
         pg.goto(link); pg.wait_for_selector('#pm-status button'); pg.click('#pm-status button'); pg.wait_for_selector('.pm-card'); pg.wait_for_timeout(500)
         chk('owner: hub cards say Premium: open', pg.locator('.pm-tag', has_text='Premium: open').count() == 46)
         shot(pg, 'hub_owner')
@@ -136,5 +143,5 @@ try:
         chk('no script, CSP or network errors in any page', not errs, errs[:4])
         b.close()
 finally:
-    srv.terminate()
+    if srv: srv.terminate()
 print('FAILS', fails); sys.exit(1 if fails else 0)
