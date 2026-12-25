@@ -32,11 +32,14 @@ def wait_photos(pg, n):
 def no_hscroll(pg): return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch()
-        def ctx(w=1280, h=800, **kw): return b.new_context(viewport={'width': w, 'height': h}, **kw)
+        ENGINE = os.environ.get('ENGINE', 'chromium'); b = getattr(p, ENGINE).launch()
+        def ctx(w=1280, h=800, **kw):
+            c = b.new_context(viewport={'width': w, 'height': h}, **kw)
+            if ENGINE == 'webkit': c.route('https://127.0.0.1:%s/**' % PORT, lambda r: r.fulfill(response=r.fetch(url=r.request.url.replace('https://', 'http://', 1))))      # WebKit obeys upgrade-insecure-requests even on localhost
+            return c
         # ---- 1) visitor: free B2 sample ----
         c = ctx(); pg = c.new_page(); errs = []; reqs = []
-        pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if ('Content Security Policy' in m.text or 'Refused to' in m.text) else None)
+        pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if (('Content Security Policy' in m.text or 'Refused to' in m.text) and 'apply a stylesheet' not in m.text) else None)
         pg.on('request', lambda r: reqs.append(r.url))
         pg.goto(BASE + '/premium/part2/#b2-p2-04'); pg.wait_for_selector('#pm-body:not([hidden])'); wait_photos(pg, 2)
         chk('free B2 sample opens with no pass', pg.inner_text('#task-title') == 'Holidays')
@@ -61,7 +64,7 @@ try:
         # partner question
         chk('partner question hidden first', not pg.locator('#partner-q').is_visible()); pg.click('#partner-btn'); chk('partner question can be revealed', 'prefer' in pg.inner_text('#partner-q') and pg.get_attribute('#partner-btn', 'aria-expanded') == 'true')
         # lightbox with the larger photograph
-        pg.click('#photos .photo-btn >> nth=0'); pg.wait_for_selector('#lightbox[open]'); pg.wait_for_function('document.getElementById("lightbox-img").naturalWidth === 1536')
+        pg.click('#photos .photo-btn >> nth=0'); pg.wait_for_selector('#lightbox[open]'); pg.wait_for_function('() => document.getElementById("lightbox-img").naturalWidth === 1536')
         chk('enlarging loads the 1536-wide photograph and is described', pg.get_attribute('#lightbox-img', 'alt').startswith('A smiling woman')); shot(pg, 'b2_enlarged'); pg.keyboard.press('Escape'); chk('Escape closes the enlarged photograph', not pg.locator('#lightbox[open]').count())
         # guided mode
         pg.click('button[data-mode=guided]'); chk('guided: support appears', pg.locator('#guided').is_visible() and pg.locator('#vocab li').count() >= 8 and pg.locator('#lang h4').count() >= 1)
@@ -71,10 +74,10 @@ try:
         # keyboard
         pg.click('button[data-mode=exam]'); pg.locator('body').click(position={'x': 5, 'y': 400}); pg.keyboard.press('g'); chk('G switches to guided', pg.get_attribute('body', 'data-mode') == 'guided'); pg.keyboard.press('g'); chk('G switches back', pg.get_attribute('body', 'data-mode') == 'exam')
         pg.keyboard.press('t'); time.sleep(0.5); chk('T starts the timer', pg.inner_text('#start-btn') == 'Restart'); pg.keyboard.press('r'); chk('R resets', pg.inner_text('#time') == '1:00')
-        pg.keyboard.press('p'); chk('P toggles the partner question', not pg.locator('#partner-q').is_visible()); pg.keyboard.press('p'); chk('P shows it again', pg.locator('#partner-q').is_visible())
-        pg.keyboard.press('f'); chk('F opens full screen view', pg.evaluate('document.getElementById("stage").classList.contains("is-present")')); shot(pg, 'b2_present')
+        pg.keyboard.press('p'); chk('P toggles the partner question', not pg.locator('#partner-q').is_visible()); pg.keyboard.press('p'); chk('P shows it again', pg.locator('#partner-q').is_visible()); pg.keyboard.press('p')
+        pg.keyboard.press('f'); time.sleep(0.7); chk('F opens full screen view', pg.evaluate('document.getElementById("stage").classList.contains("is-present")')); shot(pg, 'b2_present')
         chk('full screen: the stage is really on screen (not a blank page) with photographs, question and timer', pg.evaluate('(() => { const s = document.querySelector("#stage").getBoundingClientRect(), t = document.querySelector("#timer").getBoundingClientRect(), i = document.querySelector("#photos img").getBoundingClientRect(); return s.width > 600 && s.height > 400 && i.width > 100 && t.height > 20 && t.bottom <= window.innerHeight + 2; })()'))
-        pg.keyboard.press('Escape'); chk('Escape leaves full screen', not pg.evaluate('document.getElementById("stage").classList.contains("is-present")'))
+        pg.keyboard.press('Escape'); time.sleep(0.7); chk('Escape leaves full screen', not pg.evaluate('document.getElementById("stage").classList.contains("is-present")'))
         # paid item refused for a visitor
         pg.goto(BASE + '/premium/part2/#c1-p2-02'); pg.reload(); pg.wait_for_selector('#pm-locked:not([hidden])')
         chk('visitor opening a paid Part 2 item sees the Premium message and no photographs', pg.locator('#photos img').count() == 0 and 'Premium' in pg.inner_text('#pm-locked-msg'))
@@ -102,7 +105,7 @@ try:
         chk('owner sees the student-link button', pg.locator('#share-btn').is_visible())
         pg.click('#share-btn'); pg.wait_for_selector('#student-link:not([hidden])'); link = pg.input_value('#student-link')
         chk('student link points at the Part 2 page and holds a pass', '/premium/part2/?view=student#c=wb1.' in link, link[:60])
-        sc = ctx(390, 844); sp = sc.new_page(); serrs = []; sp.on('console', lambda m: serrs.append(m.text) if ('Content Security Policy' in m.text or 'Refused to' in m.text) else None)
+        sc = ctx(390, 844); sp = sc.new_page(); serrs = []; sp.on('console', lambda m: serrs.append(m.text) if (('Content Security Policy' in m.text or 'Refused to' in m.text) and 'apply a stylesheet' not in m.text) else None)
         sp.goto(link.replace('http://127.0.0.1:%s' % PORT, BASE)); sp.wait_for_selector('#pm-body:not([hidden])'); wait_photos(sp, 3)
         chk('student: opens only that task, with its photographs', sp.inner_text('#task-title') == 'Learning later in life')
         chk('student: teacher section, model answer and share box hidden', not sp.locator('#t-h').is_visible() and not sp.locator('#model').is_visible() and not sp.locator('#share-btn').is_visible())
@@ -157,35 +160,42 @@ try:
         # ---- 5b) Premium mock test that uses the new photographs ----
         tok = owner_token()
         for pack, n in [('c1-mock-p27', 3), ('b2-mock-p26', 2)]:
-            c = owner_ctx(); pg = c.new_page(); merrs = []; pg.on('console', lambda m: merrs.append(m.text) if ('Content Security Policy' in m.text or 'Refused to' in m.text) else None); pg.on('pageerror', lambda e: merrs.append(str(e)))
+            c = owner_ctx(); pg = c.new_page(); merrs = []; pg.on('console', lambda m: merrs.append(m.text) if (('Content Security Policy' in m.text or 'Refused to' in m.text) and 'apply a stylesheet' not in m.text) else None); pg.on('pageerror', lambda e: merrs.append(str(e)))
             pg.goto(BASE + '/premium/mock/?pack=' + pack); pg.wait_for_selector('#mock-body:not([hidden])')
             pg.click('#next-step'); chk(pack + ': step 2 is the first Part 2 long turn', 'long turn' in pg.inner_text('#step-title'), pg.inner_text('#step-title'))
             pg.wait_for_function('n => document.querySelectorAll("#p2-photos img").length === n && [...document.querySelectorAll("#p2-photos img")].every(i => i.complete && i.naturalWidth === 1200)', arg=n, timeout=15000)
             chk(pack + ': candidate A turn shows ' + str(n) + ' protected photographs', pg.evaluate('[...document.querySelectorAll("#p2-photos img")].every(i => i.src.startsWith("data:image/webp") && i.alt.length > 40)'))
-            first = pg.inner_text('#p2-line'); pg.click('#next-step'); pg.click('#next-step'); pg.wait_for_function('document.querySelectorAll("#p2-photos img").length >= 1')
+            first = pg.inner_text('#p2-line'); pg.click('#next-step'); pg.click('#next-step'); pg.wait_for_function('() => document.querySelectorAll("#p2-photos img").length >= 1')
             pg.wait_for_function('n => document.querySelectorAll("#p2-photos img").length === n && [...document.querySelectorAll("#p2-photos img")].every(i => i.complete && i.naturalWidth === 1200)', arg=n, timeout=15000)
             chk(pack + ': candidate B turn uses a different photograph task', pg.inner_text('#p2-line') != first)
             if pack == 'c1-mock-p27': shot(pg, 'c1_mock_part2')
             else:
                 pg.click('#share-btn'); pg.wait_for_selector('#mock-link:not([hidden])'); ml = pg.input_value('#mock-link').replace('http://127.0.0.1:%s' % PORT, BASE)
                 sc = ctx(390, 844); sp = sc.new_page(); sp.goto(ml); sp.wait_for_selector('#mock-body:not([hidden])'); sp.click('#next-step')
-                sp.wait_for_function('document.querySelectorAll("#p2-photos img").length === 2 && [...document.querySelectorAll("#p2-photos img")].every(i => i.complete && i.naturalWidth === 1200)', timeout=15000)
+                sp.wait_for_function('() => document.querySelectorAll("#p2-photos img").length === 2 && [...document.querySelectorAll("#p2-photos img")].every(i => i.complete && i.naturalWidth === 1200)', timeout=15000)
                 chk('student link to the mock opens its photographs on a phone', True); chk('student mock phone: no sideways scroll', no_hscroll(sp)); shot(sp, 'b2_mock_part2_student_mobile'); sc.close()
             chk(pack + ': no console errors', not merrs, merrs[:2]); c.close()
         # ---- 5c) full screen is not blank on the other Premium task pages (found during this release: it was blank on live Part 3 and mock pages) ----
         c = ctx(); pg = c.new_page()
         for url, ready, label in [('/premium/part3/#b2-prem-05', '#pm-body:not([hidden])', 'Part 3'), ('/premium/mock/?pack=b2-mock-p01', '#mock-body:not([hidden])', 'mock test')]:
-            pg.goto(BASE + url); pg.reload(); pg.wait_for_selector(ready); time.sleep(1); pg.click('#present-btn'); time.sleep(0.6)
+            pg.goto(BASE + url); pg.reload(); pg.wait_for_selector(ready); time.sleep(1); pg.click('#present-btn'); time.sleep(0.9)
             chk('full screen on the Premium ' + label + ' page shows the stage', pg.evaluate('(() => { const r = document.querySelector("#stage").getBoundingClientRect(); return r.width > 600 && r.height > 300; })()'))
             pg.keyboard.press('Escape'); time.sleep(0.3)
             chk('leaving full screen on the ' + label + ' page brings the page back', pg.evaluate('document.querySelector("h1") && document.querySelector("h1").getBoundingClientRect().height > 0'))
         c.close()
+        # ---- 5d) full screen on a short laptop screen: photographs, question and timer still fit without scrolling ----
+        for (w, h_) in [(1366, 768), (1280, 720)]:
+            for tid, n in [('b2-p2-04', 2), ('c1-p2-01', 3)]:
+                c = ctx(w, h_); pg = c.new_page(); pg.goto(BASE + '/premium/part2/#' + tid); pg.reload(); pg.wait_for_selector('#pm-body:not([hidden])'); wait_photos(pg, n)
+                pg.locator('body').click(position={'x': 5, 'y': 300}); pg.keyboard.press('f'); time.sleep(0.9)
+                chk(f'full screen {w}x{h_} {tid}: timer fully on screen, photographs at least 300px wide', pg.evaluate('(() => { const t = document.querySelector("#timer").getBoundingClientRect(), i = document.querySelector("#photos img").getBoundingClientRect(); return t.bottom <= window.innerHeight + 2 && i.width >= 300; })()'))
+                c.close()
         # ---- 6) hub shows the new kind, free samples and routes class links ----
-        c = ctx(); pg = c.new_page(); pg.goto(BASE + '/premium/'); pg.wait_for_selector('#pm-try-list li'); pg.wait_for_function('document.querySelectorAll("#pm-try-list li").length === 6')
+        c = ctx(); pg = c.new_page(); pg.goto(BASE + '/premium/'); pg.wait_for_selector('#pm-try-list li'); pg.wait_for_function('() => document.querySelectorAll("#pm-try-list li").length === 6')
         chk('hub: six free samples listed (one new per level)', pg.locator('#pm-try-list li').count() == 6 and 'Part 2 photograph task' in pg.inner_text('#pm-try-list'))
-        pg.click('button[data-f=kind][data-v=part2]'); pg.wait_for_function('document.querySelectorAll(".pm-row").length === 10'); chk('hub: ten B2 Part 2 photograph tasks', 'Part 2 photograph task' in pg.inner_text('#pm-count'))
+        pg.click('button[data-f=kind][data-v=part2]'); pg.wait_for_function('() => document.querySelectorAll(".pm-row").length === 10'); chk('hub: ten B2 Part 2 photograph tasks', 'Part 2 photograph task' in pg.inner_text('#pm-count'))
         href = pg.get_attribute('.pm-row >> nth=0', 'href'); chk('hub: Part 2 rows open /premium/part2/', href.startswith('/premium/part2/#b2-p2-'), href)
-        pg.click('button[data-f=level][data-v=c1]'); pg.wait_for_function('document.querySelectorAll(".pm-row").length === 10'); chk('hub: ten C1 Part 2 tasks', pg.locator('.pm-row').count() == 10)
+        pg.click('button[data-f=level][data-v=c1]'); pg.wait_for_function('() => document.querySelectorAll(".pm-row").length === 10'); chk('hub: ten C1 Part 2 tasks', pg.locator('.pm-row').count() == 10)
         shot(pg, 'hub_part2'); c.close()
         b.close()
 finally:

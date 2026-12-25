@@ -32,7 +32,12 @@ body[data-level="b2"] #pairs-box { display: none; }
 .present-wrap .instruction { margin: 0; font-size: 14.5px; }
 body[data-level="b2"] #photos { width: 100%; max-width: max(560px, calc((100vh - 330px) * 3 + 12px)); max-width: max(560px, calc((100dvh - 330px) * 3 + 12px)); margin-inline: auto; }
 body[data-level="c1"] #photos { width: 100%; max-width: max(720px, calc((100vh - 330px) * 4.5 + 24px)); max-width: max(720px, calc((100dvh - 330px) * 4.5 + 24px)); margin-inline: auto; }
-.is-present #photos, .present-wrap:fullscreen #photos { max-width: none !important; }
+/* full screen: size the photographs to the window height so the question, both/all photographs and the timer fit without scrolling (about 450px is taken by the text and timer) */
+.is-present #photos, .present-wrap:fullscreen #photos { max-width: none; }
+body[data-level="b2"] .is-present #photos, body[data-level="b2"] .present-wrap:fullscreen #photos { max-width: max(480px, calc((100vh - 450px) * 3 + 14px)); max-width: max(480px, calc((100dvh - 450px) * 3 + 14px)); }
+body[data-level="c1"] .is-present #photos, body[data-level="c1"] .present-wrap:fullscreen #photos { max-width: max(600px, calc((100vh - 500px) * 4.5 + 28px)); max-width: max(600px, calc((100dvh - 500px) * 4.5 + 28px)); }
+.is-present .photo img, .present-wrap:fullscreen .photo img { max-height: calc(100vh - 450px); max-height: calc(100dvh - 450px); }
+.is-present .timer-time, .present-wrap:fullscreen .timer-time { font-size: clamp(48px, 7vw, 84px); }
 .timer { grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-items: center; padding: 8px 14px; }
 .timer-read { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 2px; }
 .timer-time { font-size: clamp(36px, 4.6vw, 56px); }
@@ -46,3 +51,4 @@ body[data-level="c1"] #photos { width: 100%; max-width: max(720px, calc((100vh -
 }
 @media (max-width: 1000px) { body[data-level="b2"] #photos, body[data-level="c1"] #photos { max-width: none; } }
 #stage { scroll-margin-top: 8px; }
+body[data-level="c1"] .is-present .photo img, body[data-level="c1"] .present-wrap:fullscreen .photo img { max-height: calc(100vh - 500px); max-height: calc(100dvh - 500px); }
