@@ -73,7 +73,7 @@ try:
         pg.keyboard.press('t'); time.sleep(0.5); chk('T starts the timer', pg.inner_text('#start-btn') == 'Restart'); pg.keyboard.press('r'); chk('R resets', pg.inner_text('#time') == '1:00')
         pg.keyboard.press('p'); chk('P toggles the partner question', not pg.locator('#partner-q').is_visible()); pg.keyboard.press('p'); chk('P shows it again', pg.locator('#partner-q').is_visible())
         pg.keyboard.press('f'); chk('F opens full screen view', pg.evaluate('document.getElementById("stage").classList.contains("is-present")')); shot(pg, 'b2_present')
-        chk('full screen: photographs, question and timer on one screen', pg.evaluate('(() => { const t = document.querySelector("#timer").getBoundingClientRect(); return t.bottom <= window.innerHeight + 2; })()'))
+        chk('full screen: the stage is really on screen (not a blank page) with photographs, question and timer', pg.evaluate('(() => { const s = document.querySelector("#stage").getBoundingClientRect(), t = document.querySelector("#timer").getBoundingClientRect(), i = document.querySelector("#photos img").getBoundingClientRect(); return s.width > 600 && s.height > 400 && i.width > 100 && t.height > 20 && t.bottom <= window.innerHeight + 2; })()'))
         pg.keyboard.press('Escape'); chk('Escape leaves full screen', not pg.evaluate('document.getElementById("stage").classList.contains("is-present")'))
         # paid item refused for a visitor
         pg.goto(BASE + '/premium/part2/#c1-p2-02'); pg.reload(); pg.wait_for_selector('#pm-locked:not([hidden])')
@@ -172,6 +172,14 @@ try:
                 sp.wait_for_function('document.querySelectorAll("#p2-photos img").length === 2 && [...document.querySelectorAll("#p2-photos img")].every(i => i.complete && i.naturalWidth === 1200)', timeout=15000)
                 chk('student link to the mock opens its photographs on a phone', True); chk('student mock phone: no sideways scroll', no_hscroll(sp)); shot(sp, 'b2_mock_part2_student_mobile'); sc.close()
             chk(pack + ': no console errors', not merrs, merrs[:2]); c.close()
+        # ---- 5c) full screen is not blank on the other Premium task pages (found during this release: it was blank on live Part 3 and mock pages) ----
+        c = ctx(); pg = c.new_page()
+        for url, ready, label in [('/premium/part3/#b2-prem-05', '#pm-body:not([hidden])', 'Part 3'), ('/premium/mock/?pack=b2-mock-p01', '#mock-body:not([hidden])', 'mock test')]:
+            pg.goto(BASE + url); pg.reload(); pg.wait_for_selector(ready); time.sleep(1); pg.click('#present-btn'); time.sleep(0.6)
+            chk('full screen on the Premium ' + label + ' page shows the stage', pg.evaluate('(() => { const r = document.querySelector("#stage").getBoundingClientRect(); return r.width > 600 && r.height > 300; })()'))
+            pg.keyboard.press('Escape'); time.sleep(0.3)
+            chk('leaving full screen on the ' + label + ' page brings the page back', pg.evaluate('document.querySelector("h1") && document.querySelector("h1").getBoundingClientRect().height > 0'))
+        c.close()
         # ---- 6) hub shows the new kind, free samples and routes class links ----
         c = ctx(); pg = c.new_page(); pg.goto(BASE + '/premium/'); pg.wait_for_selector('#pm-try-list li'); pg.wait_for_function('document.querySelectorAll("#pm-try-list li").length === 6')
         chk('hub: six free samples listed (one new per level)', pg.locator('#pm-try-list li').count() == 6 and 'Part 2 photograph task' in pg.inner_text('#pm-try-list'))

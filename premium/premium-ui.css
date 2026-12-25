@@ -57,3 +57,7 @@ html[data-theme="light"] .pm-status { color: #8F5200; }
 .pm-jump { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 8px 0 14px; font-size: 14px; }
 .pm-jump span { font-weight: 700; color: var(--muted); }
 .pm-jump a { min-height: 32px; display: inline-flex; align-items: center; color: inherit; text-underline-offset: 3px; }
+
+/* Full screen on the Premium task pages: the page wraps the stage in #pm-body, which cambridge.css's "hide everything except the stage" rule also hid, leaving a blank screen. Keep the wrapper and hide only its other children. */
+body.present-open main.cam-main > #pm-body:not([hidden]), body.present-open main.cam-main > #mock-body:not([hidden]) { display: block; }
+body.present-open #pm-body > :not(.present-host), body.present-open #mock-body > :not(.present-host) { display: none; }
