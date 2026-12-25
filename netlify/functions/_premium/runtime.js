@@ -14,9 +14,9 @@ module.exports = function runtime(deps) {      // deps = { getStore, Stripe }, i
   const Stripe = deps.Stripe;
   // Premium uses its OWN read-only Stripe key (PREMIUM_STRIPE_KEY: Checkout Sessions, PaymentIntents, Charges = Read). The checkout functions keep STRIPE_SECRET_KEY untouched.
   // There is NO fallback to STRIPE_SECRET_KEY: if PREMIUM_STRIPE_KEY is missing, Premium answers "not configured" and never touches the checkout key.
-  // In production a full-access live secret key (sk_live_) is refused outright; only a restricted key (rk_live_) is accepted.
+  // In production ONLY a restricted key (rk_live_, which is what Stripe's custom-permission keys start with) is accepted; any sk_ key (full access, including organisation keys) is refused.
   let stripeKey = process.env.PREMIUM_STRIPE_KEY || '';
-  if (process.env.CONTEXT === 'production' && /^sk_live_/.test(stripeKey)) { console.error('[premium] full-access key refused'); stripeKey = ''; }
+  if (process.env.CONTEXT === 'production' && stripeKey && !/^rk_live_/.test(stripeKey)) { console.error('[premium] key refused: not a restricted live key'); stripeKey = ''; }
   const stripe = stripeKey ? new Stripe(stripeKey) : null;       // `new`: in the ES-module wrappers the stripe package is a class (calling it without new throws; found by the real-Stripe preview test)
   // State store (single-use links, rate limits, revocations). UNVERIFIED on real Netlify: @netlify/blobs is in package.json (approved 24 Dec).
   const store = createBlobsStore({ getStore: deps.getStore });
