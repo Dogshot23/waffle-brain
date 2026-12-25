@@ -64,10 +64,12 @@ function decryptJson(buf, key) {
 }
 
 // ── entitlement from Stripe records (read-only calls) ──
-async function sessionEntitled(stripe, sessionId, priceId) {
+// Short, non-secret label for a Stripe/Node error (class or code only, letters only) so logs say WHY something is unavailable without exposing anything.
+const errTag = (e) => String((e && (e.code || e.type || e.name)) || 'error').replace(/[^A-Za-z_]/g, '').toLowerCase().slice(0, 48);
+async function sessionEntitled(stripe, sessionId, priceId, log = () => {}) {
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(String(sessionId))) return { ok: false, reason: 'bad_session_id' };
   let s;
-  try { s = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['line_items', 'payment_intent.latest_charge'] }); } catch (e) { return { ok: false, reason: e && (e.code === 'resource_missing' || e.statusCode === 404) ? 'not_found' : 'unavailable' }; }
+  try { s = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['line_items', 'payment_intent.latest_charge'] }); } catch (e) { const nf = e && (e.code === 'resource_missing' || e.statusCode === 404); if (!nf) log('stripe_error_' + errTag(e)); return { ok: false, reason: nf ? 'not_found' : 'unavailable' }; }
   if (!s || s.mode !== 'payment' || s.payment_status !== 'paid') return { ok: false, reason: 'not_paid' };
   const items = (s.line_items && s.line_items.data) || [];
   const prices = String(priceId || '').split(',').map((x) => x.trim()).filter(Boolean);       // PRICE_ID may list older Lifetime prices too, comma separated
@@ -86,7 +88,7 @@ async function findEntitledByEmail(stripe, email, priceId, maxPages = 10, log = 
     const page = await stripe.checkout.sessions.list({ status: 'complete', limit: 100, ...(after ? { starting_after: after } : {}) });
     for (const s of page.data) {
       const e = (s.customer_details && s.customer_details.email) || s.customer_email;
-      if (e && e.trim().toLowerCase() === want) { const r = await sessionEntitled(stripe, s.id, priceId); if (r.ok) return r.session; if (r.reason === 'unavailable') throw Object.assign(new Error('stripe_unavailable'), { unavailable: true }); }
+      if (e && e.trim().toLowerCase() === want) { const r = await sessionEntitled(stripe, s.id, priceId, log); if (r.ok) return r.session; if (r.reason === 'unavailable') throw Object.assign(new Error('stripe_unavailable'), { unavailable: true }); }
     }
     if (!page.has_more || !page.data.length) break;
     after = page.data[page.data.length - 1].id;
@@ -147,7 +149,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
         const ok = (await hit('em/' + sha(secret, email), RL.emailPerHour, 3600)) && (await hit('ip/' + sha(secret, ipOf(e)), RL.ipPerHour, 3600)) && (await hit('day', dailyCap, 86400));
         if (!ok) return out(429, { error: 'rate_limited', message: 'Too many requests. Please wait an hour and try once more.' }, { 'Retry-After': '3600' });
       } catch (x) { log('store_unavailable_on_restore'); return unavailable(); }       // cannot rate-limit, so do not send mail
-      let s; try { s = await findEntitledByEmail(stripe, email, priceId, 10, log); } catch (x) { log('stripe_unavailable_on_restore'); return unavailable(); }
+      let s; try { s = await findEntitledByEmail(stripe, email, priceId, 10, log); } catch (x) { log('stripe_unavailable_on_restore_' + errTag(x)); return unavailable(); }
       if (s) {
         const t = now(); const link = `${siteUrl}/premium/#r=${sign({ typ: 'restore', sid: s.id, jti: jti(), iat: t, exp: t + RESTORE_MINUTES * 60 }, secret)}`;
         const mail = restoreEmail({ link, minutes: RESTORE_MINUTES, siteUrl });
@@ -166,7 +168,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
         sid = v.payload.sid; useKey = 'used/' + v.payload.jti; useTtl = RESTORE_MINUTES * 60 + 3600;
       } else if (typeof b.session_id === 'string') { sid = b.session_id; useKey = 'sidclaim/' + sid; useTtl = 0; }
       else return out(400, { error: 'bad_request' });
-      const r = await sessionEntitled(stripe, sid, priceId);
+      const r = await sessionEntitled(stripe, sid, priceId, log);
       if (!r.ok) return r.reason === 'unavailable' ? unavailable() : out(403, { error: 'no_purchase' });
       if (typeof b.session_id === 'string' && now() - (r.session.created || 0) > SESSION_CLAIM_HOURS * 3600) return out(403, { error: 'use_email_restore', message: 'This purchase is not new. Use "Restore my purchase" with your purchase email.' });
       try { if (!(await store.setIfNew(useKey, 1, useTtl))) return out(401, { error: 'used', message: 'This link has already been used. Request a new one.' }); } catch (x) { log('store_unavailable_on_claim'); return unavailable(); }
@@ -177,7 +179,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       const g = guard(e, 'POST'); if (g) return g;
       const v = verify(bearer(e), secrets, now(), { typ: 'owner', graceSeconds: OWNER_GRACE_DAYS * DAY }); if (!v.ok) return tokErr(v);
       if (await revoked(v.payload)) return out(403, { error: 'no_purchase' });
-      const r = await sessionEntitled(stripe, v.payload.sid, priceId);
+      const r = await sessionEntitled(stripe, v.payload.sid, priceId, log);
       if (!r.ok && r.reason === 'unavailable') {
         // Bounded outage grace: a customer whose purchase Stripe confirmed within the last 21 days and whose pass has just run out gets a 24-hour pass.
         const vt = v.payload.vt || v.payload.iat, t = now();
@@ -211,6 +213,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       if (e.httpMethod !== 'GET') return out(405, { error: 'method_not_allowed' }, { Allow: 'GET' });
       if (!configured) return out(500, { error: 'not_configured' });
       const q = e.queryStringParameters || {};
+      try { catalogue(); } catch (x) { log('content_unreadable_' + errTag(x) + (/32 bytes/.test(String(x && x.message)) ? '_key_not_32_bytes' : '')); return out(500, { error: 'not_configured' }); }       // unreadable content (wrong key): a clear 500, never a crash
       if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, topic, free }) => ({ id, kind, level, title, topic, free: !!free })) });
       const it = typeof q.item === 'string' ? catalogue().items.find((x) => x.id === q.item) : null; if (!it) return out(404, { error: 'not_found' });
       if (!it.free) {
@@ -220,7 +223,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
         if (!v.ok) return tokErr(v);
         if (await revoked(v.payload)) return out(401, { error: 'revoked' });
       }
-      return out(200, loadBlob(it.id));
+      try { return out(200, loadBlob(it.id)); } catch (x) { log('content_unreadable_' + errTag(x) + (/32 bytes/.test(String(x && x.message)) ? '_key_not_32_bytes' : '')); return out(500, { error: 'not_configured' }); }
     },
   };
 }
