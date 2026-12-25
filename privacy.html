@@ -16,13 +16,13 @@
 <main>
 <a class="back" href="index.html">&larr; Back to WaffleBrain</a>
 <h1>Privacy</h1>
-<p class="updated">Last updated 21 December 2026</p>
+<p class="updated">Last updated 26 December 2026</p>
 
 <h2>Who runs WaffleBrain</h2>
-<p>WaffleBrain is run by Mark Adlington, operating from Spain. He decides how information on this site is used and is the data controller. Contact: <a href="mailto:peewee12@gmail.com">peewee12@gmail.com</a>.</p>
+<p>WaffleBrain is run by Mark Adlington, operating from Spain. He decides how information on this site is used and is the data controller for the purposes described below. Contact for anything on this page: <a href="mailto:peewee12@gmail.com">peewee12@gmail.com</a>. No postal address is published on this site.</p>
 
 <h2>The short version</h2>
-<p>WaffleBrain has no accounts, no sign-in and no ads. It does not ask for your name or email address. WaffleBrain's own code sets no cookies and saves only a few small items in your browser to remember your choices. If you buy premium access, payment is taken by Stripe on Stripe's own page.</p>
+<p>WaffleBrain has no accounts, no sign-in and no ads. It does not ask for your name or email address, except in one case: if you bought Premium and want to unlock it on another browser or device, you can type the email address you used to pay and a one-time link is sent to it. WaffleBrain's own code sets no cookies and saves only a few small items in your browser to remember your choices. If you buy premium access, payment is taken by Stripe on Stripe's own page.</p>
 
 <h2>What information is used, why, and for how long</h2>
 <h3>Visit statistics</h3>
@@ -33,34 +33,50 @@
 </ul>
 <h3>Things saved in your browser</h3>
 <ul>
-<li><strong>What:</strong> your light or dark theme, your chosen level and whether you have closed the welcome note are saved in your browser's local storage until you clear them. If you buy premium access, a marker that premium is unlocked is saved the same way on that device. Your current place in the app, whether you are using the compact view and, on the Cambridge practice pages, whether you chose Exam or Guided practice are kept for the current browser tab only and are cleared when the tab closes. These items stay on your device and are not sent to us.</li>
-<li><strong>Why:</strong> to provide the features you use. Clearing them in your browser settings also removes premium access on that device.</li>
+<li><strong>What:</strong> your light or dark theme, your chosen level and whether you have closed the welcome note are saved in your browser's local storage until you clear them. If you buy premium access, a marker that premium is unlocked is saved the same way on that device. If you unlock Premium Cambridge practice, a small signed access pass is also saved in local storage on that device. It lasts a few days and is renewed each time you use it. On the Premium page, the level and type you last chose, and whether you closed the Premium notice on the homepage, are saved too. If you open a student link from a teacher, its pass is kept for the open browser tab only. Your current place in the app, whether you are using the compact view and, on the Cambridge practice pages, whether you chose Exam or Guided practice are also kept for the current browser tab only and are cleared when the tab closes. These items stay on your device. The access pass is sent to WaffleBrain's server only when you open protected Premium material, so the server can check it.</li>
+<li><strong>Why:</strong> to provide the features you use. This kind of storage is needed for features you asked for. Clearing these items in your browser settings removes the saved access on that device; to open Premium Cambridge practice again you would use the unlock steps below.</li>
 <li>A service worker keeps copies of the site's files, including its fonts, in your browser so the site loads quickly and can work offline. It stores no personal information.</li>
 </ul>
 <h3>Buying premium access</h3>
 <ul>
 <li><strong>What:</strong> premium access is a one-off payment. You go to a Stripe checkout page, where Stripe collects your payment details and email address. WaffleBrain does not see or store your card details and does not keep its own customer database. After payment you are returned to WaffleBrain and a small server function asks Stripe whether that payment succeeded; if it did, premium is unlocked in your browser. The website operator can see customer and transaction information, such as email address, amount and date, in the Stripe account.</li>
-<li><strong>Why:</strong> to take payment and unlock premium (performing the purchase you chose), and to handle refunds and support. Where UK or EU data protection law applies, the legal basis is performing a contract with you.</li>
-<li><strong>How long:</strong> payment information is kept by Stripe under Stripe's own policy. No separate retention period has been set for WaffleBrain.</li>
+<li><strong>Why and legal basis:</strong> to take payment and unlock premium (performing the purchase you chose), and to handle refunds and support. Where UK or EU data protection law applies, the legal basis is performing a contract with you.</li>
+<li><strong>How long:</strong> <em>WaffleBrain's own retention:</em> WaffleBrain keeps no copy of payment details; the operator can view the purchase record in the Stripe account, and no separate retention period has been set for it. <em>Stripe's retention:</em> payment information is kept by Stripe under Stripe's own policy.</li>
+</ul>
+<h3>Unlocking Premium on another browser or device</h3>
+<ul>
+<li><strong>What:</strong> if you have bought Premium and want to unlock Premium Cambridge practice on a new browser or device, you can type the email address you used when you paid. WaffleBrain's server asks Stripe whether a completed, not-refunded purchase exists for that address. If one does, an email with a one-time link is sent to that address; the link works once and lasts 30 minutes. If none does, nothing is sent, and the page shows the same message either way, so it cannot be used to find out who is a customer. The email is sent by Resend, an email-sending service, which receives the recipient's address and the message in order to deliver it. The address you type is not stored in a database and is not written to WaffleBrain's logs.</li>
+<li><strong>Why and legal basis:</strong> to let you use what you paid for on more than one device (performing the contract with you) and to protect the service from misuse (legitimate interests).</li>
+<li><strong>Abuse limits:</strong> to stop misuse, the server counts requests for an hour per email address and per IP address, plus a daily total. For this it stores a short pseudonymous identifier made from the address, using a secret key, not the address itself. Because WaffleBrain holds that key, these identifiers are treated as personal data. They are held in Netlify's storage and stop counting after one hour (the daily total after 24 hours). Expired records are ignored by the service but are not yet deleted automatically; WaffleBrain removes them by clearing that storage, and will do so on request. The record that a one-time link has been used contains a random identifier and no personal information; it is ignored after about an hour and a half and is cleared in the same way.</li>
+<li><strong>How long:</strong> <em>WaffleBrain's own retention:</em> as above. The address you type is used only to handle your request and is not kept. <em>Third-party retention:</em> Resend keeps records of the emails it sends under its own policy, and WaffleBrain has not set or verified the length of that period; Stripe keeps its records as described above.</li>
+</ul>
+<h3>Student links</h3>
+<ul>
+<li><strong>What:</strong> a teacher with Premium can create a link that opens one Premium task or mock test for their students. Students do not enter any details and are not asked for anything. The link carries a signed code and an internal reference to the teacher's purchase. It contains no name or email address. Anyone who has the link can open that one item until it expires, so teachers should share it only with their students.</li>
+<li><strong>How long:</strong> a link expires on its own after 14 days unless the teacher chooses a different period (up to 30 days). The teacher can switch it off at any time; WaffleBrain then keeps a short record of the switched-off link, containing no personal information, which is used until the link would have expired plus one day and is then cleared with the other expired records described above.</li>
 </ul>
 <h3>Hosting</h3>
 <ul>
-<li><strong>What:</strong> WaffleBrain is hosted by Netlify. When your browser asks for a page, the servers that handle it receive technical information such as your IP address, the page requested and the type of browser. The checkout functions log only errors and Stripe payment session identifiers.</li>
-<li><strong>Why:</strong> to deliver and secure the site. Where UK or EU data protection law applies, the legal basis is legitimate interests.</li>
-<li><strong>How long:</strong> Netlify does not publish a retention period for ordinary visit logs. It says function logs are kept for at least 24 hours and up to 7 days depending on the plan.</li>
+<li><strong>What:</strong> WaffleBrain is hosted by Netlify. When your browser asks for a page, the servers that handle it receive technical information such as your IP address, the page requested and the type of browser. The checkout functions log only errors and Stripe payment session identifiers. The Premium functions log only short error codes, never email addresses. Premium Cambridge material is stored encrypted on Netlify's servers and is released only to a valid access pass or a valid student link.</li>
+<li><strong>Why and legal basis:</strong> to deliver and secure the site. Where UK or EU data protection law applies, the legal basis is legitimate interests.</li>
+<li><strong>How long:</strong> <em>Third-party retention:</em> Netlify does not publish a retention period for ordinary visit logs. It says function logs are kept for at least 24 hours and up to 7 days depending on the plan. <em>WaffleBrain's own retention:</em> WaffleBrain does not keep its own copy of these logs.</li>
 </ul>
 
 <h2>The companies involved</h2>
-<p>Each handles information under its own privacy policy:</p>
+<p>These companies provide the services above. Netlify, Resend and Cloudflare handle information on WaffleBrain's behalf. Stripe also handles payment information on its own account. Each has its own privacy policy:</p>
 <ul>
 <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (visit statistics)</li>
-<li><a href="https://stripe.com/privacy">Stripe</a> (payments)</li>
-<li><a href="https://www.netlify.com/privacy/">Netlify</a> (hosting)</li>
+<li><a href="https://stripe.com/privacy">Stripe</a> (payments and purchase checks)</li>
+<li><a href="https://www.netlify.com/privacy/">Netlify</a> (hosting, Premium functions and temporary storage)</li>
+<li><a href="https://resend.com/legal/privacy-policy">Resend</a> (sending the one-time unlock email)</li>
 </ul>
-<p>These companies may process information outside the European Union and the United Kingdom, and each describes its own safeguards for that in its policy. Cloudflare's published data processing terms, for example, include standard contractual clauses and a commitment to the EU-US Data Privacy Framework. Fonts are served from this site, not from Google.</p>
 
-<h2>Your rights</h2>
-<p>Depending on where you live, you may have the right to ask for a copy of information held about you, to have it corrected or deleted, to object to or restrict its use, and to complain to your local data protection authority (in Spain, the <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>). To make a request about information the WaffleBrain operator holds, email <a href="mailto:peewee12@gmail.com">peewee12@gmail.com</a> and say what you would like. Because WaffleBrain does not know who its visitors are, it can usually help only with information connected to a payment. Requests about information held by Cloudflare, Stripe or Netlify can be made to them directly through their privacy policies above.</p>
+<h2>Transfers outside the UK and EU</h2>
+<p>These companies may process information outside the European Union and the United Kingdom, including in the United States. WaffleBrain does not choose where their servers are. Each company describes the safeguards it relies on in its own policy; Cloudflare's published data processing terms, for example, include standard contractual clauses and a commitment to the EU-US Data Privacy Framework. WaffleBrain has not independently audited these safeguards. You can ask for more detail at the contact address below and WaffleBrain will point you to what each provider publishes. Fonts are served from this site, not from Google.</p>
+
+<h2>Your rights and how to use them</h2>
+<p>Depending on where you live, you may have the right to ask for a copy of information held about you, to have it corrected or deleted, to restrict how it is used, to object to uses based on legitimate interests, and, for information used to perform a contract, to receive it in a portable form. You also have the right to complain to a data protection authority: in Spain, the <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>; in the UK, the <a href="https://ico.org.uk/">Information Commissioner's Office</a>; or the authority where you live.</p>
+<p>To make a request, email <a href="mailto:peewee12@gmail.com">peewee12@gmail.com</a> and say what you would like. You do not need to contact any other company first. WaffleBrain will reply and, where the information is held by one of the companies above on its behalf, will deal with the request for you as far as that company's systems allow. Because WaffleBrain does not know who its visitors are, it can usually find information only if you give the email address used for a purchase or an unlock request, and it may ask you to confirm you control that address. You are also free to contact Stripe, Netlify, Cloudflare or Resend directly under their policies.</p>
 
 <h2>Other websites</h2>
 <p>The footer links to Free Range Tutors, a separate website by the same maker. What other websites collect is described in their own privacy pages.</p>
