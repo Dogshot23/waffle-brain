@@ -471,6 +471,14 @@ html[data-theme="light"] body[data-collection="kids"] #next-btn { box-shadow: 0 
 .pc-tab.pc-cam:hover { background: #1F3D72; }
 html[data-theme="light"] .pc-tab.pc-cam { background: #FFF9E8; color: #0E2347; } html[data-theme="light"] .pc-tab.pc-cam small { color: #46506E; } html[data-theme="light"] .pc-tab.pc-cam small em { color: #8F5200; } html[data-theme="light"] .pc-tab.pc-cam:hover { background: #fff; }
 .pc-tab.pc-guides { flex: 0 1 auto; }
+.pc-tab.pc-prem { border: 2px solid #F5B531; background: transparent; } .pc-tab.pc-prem:hover { background: var(--chip-h); }
+.board-cam.board-prem { display: none; }
+html:not([data-view="compact"]) .board-cam.board-prem { margin-top: 8px; } html:not([data-view="compact"]) .board-cam.board-prem span { display: none; } body.student .board-cam.board-prem { display: none; }
+.prem-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #F5B531; background: var(--chip); color: var(--ink); font-size: 13.5px; line-height: 1.4; }
+.prem-note[hidden] { display: none; }
+.prem-note a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.prem-note button { margin-left: auto; min-width: 32px; min-height: 32px; border: 0; background: transparent; color: inherit; font-size: 15px; cursor: pointer; border-radius: 6px; }
+.prem-note button:hover { background: var(--chip-h); }
 @media (max-width: 700px) {
   .pc-products { margin: 0 0 8px; } .pc-tab { padding: 6px 9px; gap: 6px; } .pc-tab small { display: none; } .pc-tab b { font-size: 12.5px; } .pc-ico { font-size: 18px; }
   .pc-free { display: inline-block; }

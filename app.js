@@ -629,11 +629,46 @@ WB.load()
     console.error('[WaffleBrain]', err);
   });
 
+// "See how to unlock Premium" on the Premium Cambridge page links here: open the unlock box. It only opens the box; checkout is unchanged.
+if (new URLSearchParams(location.search).get('unlock') === 'premium') {
+  window.history.replaceState(null, '', location.pathname + location.hash);
+  openPaywall();
+}
+
 // Back from Stripe Checkout (?checkout=success&session_id=…): once the
 // payment is confirmed, js/payment.js unlocks Pro; redraw the menu.
+const freshSession = (new URLSearchParams(location.search).get('session_id') || '');
 WaffleAccess.handleCheckoutReturn().then(unlocked => {
   if (unlocked) renderCollectionList();
+  showPremiumNote(unlocked, freshSession);
 });
+
+// Premium Cambridge notice. Shown right after a purchase, and to anyone who already
+// has the old Premium unlock on this browser but has not yet unlocked the Cambridge
+// packs (no wb_premium_pass). It only reads two flags; it never changes access.
+function showPremiumNote(justBought, sessionId) {
+  const note = document.getElementById('prem-note');
+  if (!note) return;
+  let has = false, off = false;
+  try {
+    has = !!localStorage.getItem('wb_premium_pass');
+    off = localStorage.getItem('wb_prem_note_off') === '1';
+  } catch (e) { /* storage blocked: show nothing */ return; }
+  if (has) return;
+  if (!justBought && (off || !WaffleAccess.isProUnlocked())) return;
+  document.getElementById('prem-note-text').textContent = justBought
+    ? 'Payment confirmed. Your Premium also includes the Premium Cambridge practice: 25 more Part 3 tasks and 25 full mock tests.'
+    : 'Your Premium now includes Cambridge practice packs (25 Part 3 tasks and 25 full mock tests). Unlock them once on this browser. No extra payment.';
+  if (justBought && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId || '')) {      // one click unlocks the Cambridge packs; no email needed right after paying
+    const link = document.getElementById('prem-note-link');
+    link.href = '/premium/?session_id=' + sessionId; link.textContent = 'Unlock Premium Cambridge practice now';
+  }
+  note.hidden = false;
+  document.getElementById('prem-note-close').addEventListener('click', () => {
+    note.hidden = true;
+    try { localStorage.setItem('wb_prem_note_off', '1'); } catch (e) { /* not saved */ }
+  });
+}
 
 // ── Keyboard focus after mouse use ────────────
 // Space means "Next Waffle". After a control is used with the mouse,

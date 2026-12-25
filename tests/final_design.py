@@ -16,9 +16,10 @@ with sync_playwright() as p:
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.goto(BASE + '/', wait_until='networkidle'); T = f'[{tag} {th}]'
             tabs = pg.locator('.pc-products .pc-tab')
-            chk(T + ' home: three product tabs', tabs.count() == 3)
-            chk(T + ' home: tab links', [tabs.nth(i).get_attribute('href') for i in range(3)] == ['/', '/cambridge/', '/cambridge/guides/'])
-            chk(T + ' home: Guides tab visible', tabs.nth(2).is_visible())
+            chk(T + ' home: four product tabs (prompts, free Cambridge, Premium Cambridge, guides)', tabs.count() == 4)
+            chk(T + ' home: tab links', [tabs.nth(i).get_attribute('href') for i in range(4)] == ['/', '/cambridge/', '/premium/', '/cambridge/guides/'])
+            chk(T + ' home: Guides tab visible', tabs.nth(3).is_visible())
+            chk(T + ' home: Premium Cambridge tab visible', tabs.nth(2).is_visible())
             if tag == 'mobile':
                 chk(T + ' home: Free label visible on the Cambridge tab', pg.locator('.pc-cam .pc-free').is_visible())
                 y_nav = pg.locator('.pc-products').bounding_box()['y']; y_sel = pg.locator('#waffle-select').bounding_box()['y']

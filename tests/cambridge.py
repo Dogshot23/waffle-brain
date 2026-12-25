@@ -54,14 +54,14 @@ with sync_playwright() as p:
     # homepage / student navigation
     for page in ('/index.html', '/student.html'):
         c = ctx(); pg = c.new_page(); pg.goto(BASE + page); pg.wait_for_timeout(700)
-        chk(f'{page} sidebar link to Cambridge visible on desktop', pg.locator('a.board-cam').is_visible() and pg.locator('a.board-cam').get_attribute('href') == '/cambridge/')
+        chk(f'{page} sidebar link to Cambridge visible on desktop', pg.locator('a.board-cam[href="/cambridge/"]').is_visible() and pg.locator('a.board-cam[href="/cambridge/"]').get_attribute('href') == '/cambridge/')
         chk(f'{page} footer link to Cambridge', pg.locator('footer a[href="/cambridge/"]').count() == 1)
         pg.set_viewport_size({'width': 800, 'height': 900}); pg.wait_for_timeout(300)
-        chk(f'{page} tablet width: sidebar link hidden, footer link visible', (not pg.locator('a.board-cam').is_visible()) and pg.locator('footer a[href="/cambridge/"]').is_visible())
+        chk(f'{page} tablet width: sidebar link hidden, footer link visible', (not pg.locator('a.board-cam[href="/cambridge/"]').is_visible()) and pg.locator('footer a[href="/cambridge/"]').is_visible())
         pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(300)
         # Footer is hidden on phones by the app's design, so phones get one quiet text link instead.
-        chk(f'{page} phone: one visible Cambridge link, inside the screen, one line', pg.locator('a.board-cam').is_visible() and pg.evaluate("(()=>{const r=document.querySelector('a.board-cam').getBoundingClientRect();return r.bottom<=innerHeight+60&&r.height<=30&&r.left>=0&&r.right<=innerWidth})()"))
-        chk(f'{page} phone: link goes to /cambridge/', pg.locator('a.board-cam').get_attribute('href') == '/cambridge/')
+        chk(f'{page} phone: one visible Cambridge link, inside the screen, one line', pg.locator('a.board-cam[href="/cambridge/"]').is_visible() and pg.evaluate("(()=>{const r=document.querySelector('a.board-cam[href=\\'/cambridge/\\']').getBoundingClientRect();return r.bottom<=innerHeight+60&&r.height<=30&&r.left>=0&&r.right<=innerWidth})()"))
+        chk(f'{page} phone: link goes to /cambridge/', pg.locator('a.board-cam[href="/cambridge/"]').get_attribute('href') == '/cambridge/')
         chk(f'{page} no horizontal overflow (phone)', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         c.close()
     c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html')
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '/student.html'); chk('student title/description distinct from home', 'Student Mode' in pg.title() and 'Student Mode' in pg.locator('meta[name=description]').get_attribute('content'))
     c.close()
     # click-through from the home page footer and from the sidebar
-    c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.click('a.board-cam'); pg.wait_for_url('**/cambridge/'); chk('sidebar link opens Cambridge hub', pg.locator('h1').inner_text().startswith('Cambridge Speaking practice')); c.close()
+    c = ctx(); pg = c.new_page(); pg.goto(BASE + '/index.html'); pg.click('a.board-cam[href="/cambridge/"]'); pg.wait_for_url('**/cambridge/'); chk('sidebar link opens Cambridge hub', pg.locator('h1').inner_text().startswith('Cambridge Speaking practice')); c.close()
     # payment path untouched: Cambridge links are plain, checkout body is empty (mocked), nothing stored
     c = ctx(); pg = c.new_page(); bodies = []
     def create(route): bodies.append(route.request.post_data); route.fulfill(status=200, content_type='application/json', body=json.dumps({'url': 'https://checkout.stripe.com/c/pay/mock'}))

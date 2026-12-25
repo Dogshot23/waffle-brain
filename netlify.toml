@@ -6,6 +6,8 @@
 
 [functions]
   node_bundler = "esbuild"
+  # Encrypted Premium content read by the premium-content function (never served as a web page; see docs/premium-access.md)
+  included_files = ["netlify/functions/_premium/data/**"]
 
 # Keep internal files off the website (the same list as _config.yml's
 # exclude: for GitHub Pages). A 404 is returned instead of the file.

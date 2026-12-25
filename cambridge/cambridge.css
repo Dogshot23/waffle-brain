@@ -201,7 +201,7 @@ body.present-open .task:not(.presenting) { display: none; }
 .parts-row a[aria-current="page"] { background: var(--seg-on); color: var(--seg-on-ink); border-color: transparent; }
 
 /* ── Cambridge hub: product tabs, mock feature, visual cards, Premium panel (navy / cream / gold) ── */
-.hub-tabs { display: flex; gap: 8px; flex: 1; min-width: 0; }
+.hub-tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; }
 .hub-tab { flex: 1 1 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 48px; border-radius: 10px; text-decoration: none; border: 1.5px solid var(--line); background: var(--chip); color: var(--ink); min-width: 0; }
 .hub-tab:hover { background: var(--chip-h); }
 .hub-tab b { display: block; font: 700 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
@@ -211,6 +211,8 @@ body.present-open .task:not(.presenting) { display: none; }
 .hub-tab.is-on small { color: #46506E; }
 html[data-theme="light"] .hub-tab.is-on { background: #0E2347; color: #FFF6DD; } html[data-theme="light"] .hub-tab.is-on small { color: #C4CFE8; }
 .hub-guides { flex: 0 1 auto; }
+.hub-prem { border: 2px solid #F5B531; }
+.hub-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; opacity: .9; }
 .hub-free { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px; background: #F5B531; color: #0E2347; font: 800 10px/1.6 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
 .cam-hub .cam-top { flex-wrap: nowrap; }
 .hub-levels { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 6px; }
