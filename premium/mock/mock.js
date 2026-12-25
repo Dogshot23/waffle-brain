@@ -31,13 +31,17 @@
   // ---------- build the test from the pack (fixed: the same pack always gives the same test) ----------
   function buildTest() {
     var rnd = P.rng(pack.id);
-    var th = Q.themes.filter(function (t) { return t.id === pack.part1Theme; })[0] || Q.themes[0];
-    var others = Q.themes.filter(function (t) { return t !== th; }), th2 = others[Math.floor(rnd() * others.length)];
+    var themeById = function (id) { return Q.themes.filter(function (t) { return t.id === id; })[0]; };
+    var wanted = pack.part1Themes || [pack.part1Theme];      // v2 packs name both Part 1 themes; older packs name one and the second is drawn
+    var th = themeById(wanted[0]) || Q.themes[0];
+    var others = Q.themes.filter(function (t) { return t !== th; }), th2 = (wanted[1] && themeById(wanted[1])) || others[Math.floor(rnd() * others.length)];
     var p1 = function (t, n) { return P.shuffle(t[level].p1, rnd).slice(0, n); };
     var a = { opener: Q.openers[level][0], qs: p1(th, 3) }, b = { opener: Q.openers[level][1], qs: p1(th2, 3) };
     var exam = P2.exams.filter(function (e) { return e.level.toLowerCase() === level; })[0];
-    var ta = exam.tasks.filter(function (t) { return t.id === pack.part2Task; })[0] || exam.tasks[0];
-    var rest = exam.tasks.filter(function (t) { return t !== ta; }), tb = rest[Math.floor(rnd() * rest.length)];
+    var wantedP2 = pack.part2Tasks || [pack.part2Task];      // v2 packs name both Part 2 tasks (one for each candidate)
+    var byTask = function (id) { return exam.tasks.filter(function (t) { return t.id === id; })[0]; };
+    var ta = byTask(wantedP2[0]) || exam.tasks[0];
+    var rest = exam.tasks.filter(function (t) { return t !== ta; }), tb = (wantedP2[1] && byTask(wantedP2[1])) || rest[Math.floor(rnd() * rest.length)];
     return { a: a, b: b, p2a: ta, p2b: tb, t3: pack.part3, p4: (pack.part3.part4 || []).slice(), exam: exam };
   }
 

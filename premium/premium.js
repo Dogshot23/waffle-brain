@@ -29,25 +29,47 @@
   function token() { return owner ? owner.token : cls ? cls.token : ''; }
 
   function pageFor(i) { return i.kind === 'mock' ? '/premium/mock/?pack=' + encodeURIComponent(i.id) : '/premium/part3/#' + encodeURIComponent(i.id); }
+  // ----- finder: level, type and topic (level and type are remembered on this browser; they are not sensitive) -----
+  var FKEY = 'wb_pm_filter', saved = null;
+  try { saved = JSON.parse(localStorage.getItem(FKEY) || 'null'); } catch (e) { saved = null; }
+  var flt = { level: saved && saved.level === 'c1' ? 'c1' : 'b2', kind: saved && saved.kind === 'mock' ? 'mock' : 'task', topic: '' };
   function drawList() {
     var box = listBox; box.textContent = ''; box.className = '';
-    var sc = cls && !owner ? cls.scope : null;
-    [['b2', 'B2 First'], ['c1', 'C1 Advanced']].forEach(function (lv) {
-      [['task', 'Part 3 collaborative tasks'], ['mock', 'Full mock speaking tests']].forEach(function (kd) {
-        var rows = items.filter(function (i) { return i.level === lv[0] && i.kind === kd[0] && (!sc || i.id === sc); }); if (!rows.length) return;
-        box.appendChild(el('h3', lv[1] + ': ' + kd[1]));
-        var g = el('ul', null, 'pm-grid');
-        rows.forEach(function (i) {
-          var li = el('li'), a = el('a', null, 'pm-card'); a.href = pageFor(i);
-          a.appendChild(el('span', i.free ? 'Free sample' : (owner || (cls && cls.scope === i.id) ? 'Premium: open' : 'Premium'), 'pm-tag' + (i.free || owner ? '' : ' lock')));
-          a.appendChild(el('strong', i.title.replace(/^Premium mock \d+: /, '')));
-          a.appendChild(el('span', i.kind === 'mock' ? 'Parts 1 to 4 with timers' : 'Timer, five-idea diagram, teacher and student views', 'pm-meta'));
-          li.appendChild(a); g.appendChild(li);
-        });
-        box.appendChild(g);
-      });
+    var sc = cls && !owner ? cls.scope : null, filters = $('pm-filters');
+    if (filters) filters.hidden = !!sc;
+    Array.prototype.forEach.call(document.querySelectorAll('#pm-filters button[data-f]'), function (b) { b.setAttribute('aria-pressed', String(flt[b.getAttribute('data-f')] === b.getAttribute('data-v'))); });
+    var base = items.filter(function (i) { return sc ? i.id === sc : (i.level === flt.level && i.kind === flt.kind); });
+    var tsel = $('pm-topic');
+    if (tsel && !sc) {          // topics available for this level and type, with counts
+      var counts = {}; base.forEach(function (i) { if (i.topic) counts[i.topic] = (counts[i.topic] || 0) + 1; });
+      var names = Object.keys(counts).sort(); if (flt.topic && !counts[flt.topic]) flt.topic = '';
+      tsel.textContent = ''; var o0 = el('option', 'All topics (' + base.length + ')'); o0.value = ''; tsel.appendChild(o0);
+      names.forEach(function (n) { var o = el('option', n + ' (' + counts[n] + ')'); o.value = n; tsel.appendChild(o); });
+      tsel.value = flt.topic;
+    }
+    var tl = $('pm-try-list');
+    if (tl && !tl.childNodes.length) items.filter(function (i) { return i.free; }).sort(function (x, y) { return (x.kind === y.kind ? 0 : x.kind === 'task' ? -1 : 1) || (x.level < y.level ? -1 : 1); }).forEach(function (i) {
+      var li = el('li'), a2 = el('a'); a2.href = pageFor(i);
+      a2.appendChild(el('strong', (i.level === 'c1' ? 'C1 Advanced ' : 'B2 First ') + (i.kind === 'mock' ? 'mock test' : 'Part 3 task')));
+      a2.appendChild(el('span', i.title.replace(/^(B2 First|C1 Advanced) mock \d+: /, ''))); li.appendChild(a2); tl.appendChild(li);
     });
+    var rows = base.filter(function (i) { return !flt.topic || i.topic === flt.topic; });
+    var cnt = $('pm-count'); if (cnt) cnt.textContent = sc ? '' : rows.length + (flt.kind === 'task' ? ' Part 3 task' : ' mock test') + (rows.length === 1 ? '' : 's') + (flt.level === 'c1' ? ' for C1 Advanced' : ' for B2 First') + (flt.topic ? ', topic: ' + flt.topic : '');
+    var g = el('ul', null, 'pm-rows');
+    rows.forEach(function (i) {
+      var li = el('li'), a = el('a', null, 'pm-card pm-row'); a.href = pageFor(i);
+      var main = el('span', null, 'pm-row-main'); main.appendChild(el('strong', i.title.replace(/^(B2 First|C1 Advanced) mock \d+: /, '')));
+      main.appendChild(el('span', (i.topic || '') + (i.kind === 'mock' ? ' · Parts 1 to 4, timers, practice sheet' : ' · timer, five-idea screen, teacher notes'), 'pm-meta'));
+      a.appendChild(main);
+      a.appendChild(el('span', i.free ? 'Free sample' : (owner || (cls && cls.scope === i.id) ? 'Premium: open' : 'Premium'), 'pm-tag' + (i.free || owner ? '' : ' lock')));
+      li.appendChild(a); g.appendChild(li);
+    });
+    box.appendChild(g);
   }
+  Array.prototype.forEach.call(document.querySelectorAll('#pm-filters button[data-f]'), function (b) {
+    b.addEventListener('click', function () { flt[b.getAttribute('data-f')] = b.getAttribute('data-v'); flt.topic = ''; try { localStorage.setItem(FKEY, JSON.stringify({ level: flt.level, kind: flt.kind })); } catch (e) { } drawList(); });
+  });
+  if ($('pm-topic')) $('pm-topic').addEventListener('change', function () { flt.topic = this.value; drawList(); });
   // The emailed link only OPENS this page. Using it up needs a click, so an email scanner that merely loads the page (even one that runs scripts) cannot waste it.
   function askToUnlock() {
     return new Promise(function (resolve) {
@@ -69,7 +91,7 @@
     }
     var sm = /^\?session_id=(cs_(?:test|live)_[A-Za-z0-9]+)$/.exec(location.search || '');       // automatic unlock right after buying (only works once the checkout return address points here)
     if (sm && !m) { history.replaceState(null, '', location.pathname); pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ session_id: sm[1] }) }).then(function (r) { if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Thank you. This browser can now open the Premium packs.'); } else say('Use the form below with your purchase email to unlock the new packs.'); }); }
-    pending.then(function () { return refreshIfNeeded(); }).then(function () { return api('premium-content?list=1'); }).then(function (r) { items = r.status === 200 ? r.body.items : []; drawList(); if (owner || cls) $('pm-restore').hidden = true; });
+    pending.then(function () { return refreshIfNeeded(); }).then(function () { return api('premium-content?list=1'); }).then(function (r) { items = r.status === 200 ? r.body.items : []; drawList(); if (owner || cls) ['pm-restore', 'pm-value', 'pm-try', 'pm-one'].forEach(function (id) { if ($(id)) $(id).hidden = true; }); });
     try { if (localStorage.getItem('waffle_pro_unlocked') === 'true' && !owner) $('pm-flag-hint').hidden = false; } catch (e) { }
   }
   $('pm-restore-form').addEventListener('submit', function (e) {

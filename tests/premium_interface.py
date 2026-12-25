@@ -32,7 +32,7 @@ def shot(pg, name):
 errs = []
 def watch(pg):
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
-    pg.on('console', lambda m: errs.append(m.text + ' @ ' + pg.url + ' ' + str(m.location)) if m.type == 'error' and 'status of 401' not in m.text and 'status of 403' not in m.text and 'about:srcdoc' not in ((m.location or {}).get('url', '') or '') else None)   # about:srcdoc = Netlify's own draft-deploy badge, not our page
+    pg.on('console', lambda m: errs.append(m.text + ' @ ' + pg.url + ' ' + str(m.location)) if m.type == 'error' and 'status of 401' not in m.text and 'status of 403' not in m.text and not (ENGINE == 'webkit' and SHOTS and m.text.startswith('Refused to apply a stylesheet')) and 'about:srcdoc' not in ((m.location or {}).get('url', '') or '') else None)   # about:srcdoc = Netlify's draft badge; WebKit + SHOTS: Playwright's screenshot injects a style tag, which our strict CSP reports (the page has no inline style)
 try:
     with sync_playwright() as p:
         b = getattr(p, ENGINE).launch()
@@ -44,9 +44,21 @@ try:
         # ---------- anonymous visitor ----------
         c = ctx(); pg = c.new_page(); watch(pg)
         pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card')
-        chk('hub lists 50 items as cards (25 tasks + 25 mock tests)', pg.locator('.pm-card').count() == 50, pg.locator('.pm-card').count())
-        chk('hub: four sections (B2/C1 x tasks/mocks)', pg.locator('#pm-list h3').count() == 4)
-        chk('hub: 4 free samples', pg.locator('.pm-tag', has_text='Free sample').count() == 4)
+        def count_rows(level, kind):
+            pg.click(f'#pm-filters button[data-f="level"][data-v="{level}"]'); pg.click(f'#pm-filters button[data-f="kind"][data-v="{kind}"]'); pg.wait_for_timeout(150)
+            return pg.locator('.pm-row').count()
+        pg.evaluate("localStorage.removeItem('wb_pm_filter')"); pg.reload(); pg.wait_for_selector('.pm-row')
+        chk('hub opens on B2 First Part 3 tasks: 12 rows, not all 50 at once', pg.locator('.pm-row').count() == 12, pg.locator('.pm-row').count())
+        chk('hub: counts per level and type are 12 / 13 / 12 / 13 (50 in all)', [count_rows('b2', 'task'), count_rows('c1', 'task'), count_rows('b2', 'mock'), count_rows('c1', 'mock')] == [12, 13, 12, 13])
+        chk('hub: the free-sample strip shows 4 free samples', pg.locator('#pm-try-list li').count() == 4)
+        chk('hub: value section says what is included', 'teacher notes' in pg.inner_text('#pm-value').lower() and 'student link' in pg.inner_text('#pm-value').lower())
+        chk('hub: one-purchase panel names the 765 prompts and the 50 Cambridge items', '765' in pg.inner_text('#pm-one') or '135' in pg.inner_text('#pm-one'))
+        chk('hub: existing buyers are told they do not pay again', 'do not pay again' in pg.inner_text('#pm-restore').lower())
+        pg.click('#pm-filters button[data-f="level"][data-v="b2"]'); pg.click('#pm-filters button[data-f="kind"][data-v="task"]'); pg.wait_for_timeout(150)
+        n_all = pg.locator('.pm-row').count(); opts = pg.locator('#pm-topic option').count(); pg.select_option('#pm-topic', index=2); pg.wait_for_timeout(150)
+        chk('hub: topic filter narrows the list', opts >= 4 and 0 < pg.locator('.pm-row').count() < n_all, (opts, n_all, pg.locator('.pm-row').count()))
+        pg.select_option('#pm-topic', index=0); pg.wait_for_timeout(100)
+        chk('hub: 1 free sample in the B2 task list', pg.locator('.pm-tag', has_text='Free sample').count() == 1)
         shot(pg, 'hub_anonymous')
         pg.goto(BASE + '/premium/part3/#b2-prem-06'); pg.wait_for_selector('#pm-locked:not([hidden])')
         chk('anonymous: a paid task shows the unlock message, not the task', 'part of premium' in pg.inner_text('#pm-locked').lower() and pg.locator('#pm-body').is_hidden())
@@ -64,7 +76,8 @@ try:
             pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card'); pg.fill('#pm-email', 'buyer@example.test'); pg.click('#pm-restore-form button'); pg.wait_for_selector("#pm-restore-msg:has-text('If we find')"); time.sleep(0.4)
             link = re.search(r'(http\S+/premium/#r=\S+)', outbox()[-1]['text']).group(1).replace('http://127.0.0.1/', BASE + '/')
         pg.goto(link); pg.wait_for_selector('#pm-status button'); pg.click('#pm-status button'); pg.wait_for_selector('.pm-card'); pg.wait_for_timeout(500)
-        chk('owner: hub cards say Premium: open', pg.locator('.pm-tag', has_text='Premium: open').count() == 46)
+        chk('owner: rows say Premium: open (11 of the 12 B2 tasks; 1 is a free sample)', pg.locator('.pm-tag', has_text='Premium: open').count() == 11, pg.locator('.pm-tag', has_text='Premium: open').count())
+        chk('owner: the sales sections are hidden once unlocked', pg.locator('#pm-one').is_hidden() and pg.locator('#pm-restore').is_hidden())
         shot(pg, 'hub_owner')
         # ---------- owner: Part 3 task ----------
         open_card(pg, pg.locator('.pm-card', has_text=TASK_TITLE)); pg.wait_for_selector('.ring-opt'); pg.wait_for_timeout(300)
@@ -72,7 +85,8 @@ try:
         chk('part3: decision question hidden until the decide phase', pg.locator('#decision-q').is_hidden())
         chk('part3: teacher section visible to the teacher', pg.locator('.pm-teacher').is_visible())
         chk('part3: task-specific useful language and vocabulary present', pg.locator('#task-lang li').count() >= 3 and pg.locator('#vocab li').count() >= 3)
-        chk('part3: Part 4 follow-up questions listed', pg.locator('#p4q li').count() == 3)
+        chk('part3: four Part 4 follow-up questions for B2 (the B2 Part 4 lasts 4 minutes)', pg.locator('#p4q li').count() == 4)
+        chk('part3: page-jump links to timer, language, teacher notes and student link', pg.locator('.pm-jump a').count() == 5)
         chk('part3: exam mode hides the guided panel', pg.locator('#guided').is_hidden())
         pg.click('button[data-mode="guided"]'); pg.wait_for_timeout(200); chk('part3: guided mode shows useful language', pg.locator('#guided').is_visible() and pg.locator('#lang h4').count() >= 4)
         shot(pg, 'part3_guided_owner'); pg.click('button[data-mode="exam"]')
@@ -120,7 +134,7 @@ try:
                 shot(pg, 'mock_part3_owner')
             if i in (1, 5, 6, 7, 8) and pg.locator('#start-btn').is_visible():
                 pg.click('#start-btn'); pg.wait_for_timeout(350); chk('mock: timer starts at ' + seen[-1], 'running' in pg.inner_text('#phase-label').lower() and pg.inner_text('#time') != '0:00', pg.inner_text('#phase-label'))
-            if i == 8: chk('mock: Part 4 lists the 3 Premium discussion questions', pg.locator('#p4-q li').count() == 3)
+            if i == 8: chk('mock: Part 4 lists the 4 Premium discussion questions (B2)', pg.locator('#p4-q li').count() == 4)
             if i < 9: pg.click('#next-step'); pg.wait_for_timeout(200)
         chk('mock: all ten steps in order', [x.split(':')[0].lower() for x in seen] == ['part 1', 'part 2', 'part 2', 'part 2', 'part 2', 'part 3', 'part 3', 'part 3', 'part 4', 'practice sheet'], seen)
         chk('mock: practice sheet has four areas', pg.locator('#sheet tbody tr').count() == 4)

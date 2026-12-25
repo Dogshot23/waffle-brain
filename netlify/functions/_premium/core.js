@@ -211,7 +211,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       if (e.httpMethod !== 'GET') return out(405, { error: 'method_not_allowed' }, { Allow: 'GET' });
       if (!configured) return out(500, { error: 'not_configured' });
       const q = e.queryStringParameters || {};
-      if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, free }) => ({ id, kind, level, title, free: !!free })) });
+      if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, topic, free }) => ({ id, kind, level, title, topic, free: !!free })) });
       const it = typeof q.item === 'string' ? catalogue().items.find((x) => x.id === q.item) : null; if (!it) return out(404, { error: 'not_found' });
       if (!it.free) {
         const tok = bearer(e); if (!tok) return out(401, { error: 'no_pass' });

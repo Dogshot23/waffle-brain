@@ -36,6 +36,18 @@ with sync_playwright() as p:
     # already unlocked Premium Cambridge: no nagging
     c, pg = page(init="localStorage.setItem('waffle_pro_unlocked','true');localStorage.setItem('wb_premium_pass','x')"); pg.goto(BASE + '/', wait_until='networkidle')
     chk('no notice once Premium Cambridge is unlocked', pg.locator('#prem-note').is_hidden()); c.close()
+    # right after buying: the notice links to the one-click unlock (checkout code is untouched; the return is simulated here)
+    c, pg = page(); pg.route('**/.netlify/functions/verify-checkout*', lambda r: r.fulfill(status=200, content_type='application/json', body='{"paid":true}'))
+    pg.goto(BASE + '/?session_id=cs_test_a1B2c3', wait_until='networkidle'); pg.wait_for_timeout(500)
+    chk('new buyer: the notice confirms payment and links to the one-click unlock', pg.locator('#prem-note').is_visible() and 'Payment confirmed' in pg.locator('#prem-note').inner_text() and pg.locator('#prem-note-link').get_attribute('href') == '/premium/?session_id=cs_test_a1B2c3', pg.locator('#prem-note-link').get_attribute('href'))
+    chk('new buyer: the session id is removed from the address bar', 'session_id' not in pg.url)
+    c.close()
+    c, pg = page(); pg.route('**/.netlify/functions/verify-checkout*', lambda r: r.fulfill(status=200, content_type='application/json', body='{"paid":true}'))
+    pg.goto(BASE + '/?session_id=not-a-real-id', wait_until='networkidle'); pg.wait_for_timeout(300)
+    chk('a malformed session id never becomes a link', pg.locator('#prem-note-link').get_attribute('href') == '/premium/'); c.close()
+    # "See how to unlock Premium" opens the existing unlock box and nothing else
+    c, pg = page(); pg.goto(BASE + '/?unlock=premium', wait_until='networkidle'); pg.wait_for_timeout(300)
+    chk('?unlock=premium opens the unlock box', pg.evaluate("document.getElementById('paywall').open")); chk('and removes itself from the address', 'unlock=' not in pg.url); c.close()
     # phone
     for w in (320, 390):
         c, pg = page(w, 800); pg.goto(BASE + '/', wait_until='networkidle')
