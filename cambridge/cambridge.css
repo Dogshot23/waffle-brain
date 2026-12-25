@@ -261,3 +261,13 @@ html[data-theme="light"] .hub-tab.is-on { background: #0E2347; color: #FFF6DD; }
 .cam-hub .exam-card a, .cam-hub .more-cards a { border-left-color: #F5B531; }
 .cam-hub .card-go { color: #8F5200; }
 html[data-theme="dark"] .cam-hub .hub-art + .card-text .card-go, .cam-hub .card-text .card-go { color: #8F5200; }
+
+/* B1 Preliminary pages: single photograph, text idea cards, question lists */
+.photos-1 { grid-template-columns: minmax(0, 760px); }
+.is-present .photos-1, .stage:fullscreen .photos-1 { grid-template-columns: minmax(0, 1fr); }
+.opts { list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 10px 0; }
+.opts li { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 12px; text-align: center; font-weight: 700; background: var(--ticket); color: var(--ticket-ink); }
+.qlist { padding-left: 24px; display: grid; gap: 8px; margin: 10px 0; font-size: 1.1rem; max-width: 70ch; }
+.mock { margin: 28px 0; padding-top: 8px; border-top: 2px solid var(--line); }
+.mock-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: 10px; }
+.mock-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 700; text-decoration: none; }

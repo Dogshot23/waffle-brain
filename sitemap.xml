@@ -73,6 +73,42 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary-speaking-part-1/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary-speaking-part-2/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary-speaking-part-3/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary-speaking-part-4/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wafflebrain.com/cambridge/b1-preliminary-mock-test/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://wafflebrain.com/cambridge/practice/interview/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>

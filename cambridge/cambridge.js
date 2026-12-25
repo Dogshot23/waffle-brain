@@ -100,7 +100,7 @@
     S.reset = function () { stop(); S.left = S.total; timer.classList.remove('timeup'); status.textContent = ''; draw(); };
     S.setPreset = function (p) {
       S.preset = p; S.total = +task.getAttribute('data-' + p + '-secs'); S.reset();
-      modeLabel.textContent = p === 'long' ? 'Long turn' : 'Partner';
+      modeLabel.textContent = task.getAttribute('data-label-' + p) || (p === 'long' ? 'Long turn' : 'Partner');
       $$('[data-preset]', task).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === p)); });
     };
     S.reveal = function () {

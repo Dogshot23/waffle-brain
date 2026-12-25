@@ -302,7 +302,7 @@ ${banner()}
   <button type="button" class="hub-lv" data-lv="b2" aria-pressed="false"><b>B2 First</b><small>FCE</small></button>
   <button type="button" class="hub-lv" data-lv="c1" aria-pressed="false"><b>C1 Advanced</b><small>CAE</small></button>
 </div>
-<p class="hub-names small">B2 First (FCE, formerly First Certificate) and C1 Advanced (CAE, formerly Certificate in Advanced English). B1 Preliminary practice is coming.</p>
+<p class="hub-names small">B2 First (FCE, formerly First Certificate) and C1 Advanced (CAE, formerly Certificate in Advanced English). B1 Preliminary (PET) practice is now available: <a href="/cambridge/b1-preliminary/">free B1 Preliminary speaking practice</a>.</p>
 <section class="hub-mock" aria-labelledby="mock-h">
   <div class="hub-mock-main">
     <p class="hub-eyebrow">Full mock examination <span class="hub-free">Free</span></p>
@@ -322,6 +322,9 @@ ${partNav('', 'b2')}<h2 id="p2-h">Speaking Part 2: photograph long turn</h2>
 <p>Interview and discussion questions for both exams, and a full practice speaking test for a pair of candidates.</p>
 <ul class="exam-cards hub-cards">${p14cards}
 <li class="exam-card"><a href="/cambridge/b2-first-speaking-questions/"><span class="card-text"><strong>B2 First Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li><li class="exam-card"><a href="/cambridge/c1-advanced-speaking-questions/"><span class="card-text"><strong>C1 Advanced Speaking questions</strong><span>Part 1 and Part 4 questions by topic, with answer examples.</span><span class="card-go">Read the questions &rarr;</span></span></a></li></ul></section>
+<section class="part3-cards" aria-labelledby="b1-h"><h2 id="b1-h">B1 Preliminary speaking practice</h2>
+<p>A free pathway for B1 Preliminary: 14 photographs, interview questions, discussion tasks, conversation topics and six mock tests.</p>
+<ul class="exam-cards hub-cards"><li class="exam-card"><a href="/cambridge/b1-preliminary/"><span class="card-text"><strong>B1 Preliminary speaking practice</strong><span>Parts 1 to 4 and a mock test, with timers and teacher notes. No sign-up.</span><span class="card-go">Start B1 practice &rarr;</span></span></a></li></ul></section>
 <section class="hub-two" aria-labelledby="two-h"><h2 id="two-h">Two different things: which do you need?</h2>
 <div class="hub-two-grid">
   <article class="hub-col hub-col-free"><p class="hub-eyebrow">Free interactive practice <span class="hub-free">Free</span></p><h3>Cambridge Speaking Practice</h3>
