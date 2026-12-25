@@ -23,9 +23,9 @@ def save_under(img, path, limit):
     return q
 
 
-def main(masters, out):
+def main(masters, out, prefix='cambridge'):
     os.makedirs(out, exist_ok=True)
-    for src in sorted(glob.glob(os.path.join(masters, 'master_cambridge-*.png'))):
+    for src in sorted(glob.glob(os.path.join(masters, f'master_{prefix}-*.png'))):
         name = os.path.basename(src)[len('master_'):-len('.png')]
         im = Image.open(src).convert('RGB')
         w, h = im.size
@@ -40,4 +40,4 @@ def main(masters, out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], *(sys.argv[3:4]))

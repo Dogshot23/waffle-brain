@@ -6,7 +6,7 @@ const core = require('../netlify/functions/_premium/core'); const { createMemory
 const ROOT = path.join(__dirname, '..'), PORT = +process.argv[2] || 9440;
 const PACK = process.env.PACK_DIR || path.join(ROOT, '..', '23_premium_rc');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-premium-dev-'));
-cp.execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'build-premium-data.js'), PACK, dataDir], { env: { ...process.env, PREMIUM_CONTENT_KEY: F.ENV.PREMIUM_CONTENT_KEY } });
+cp.execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'build-premium-data.js'), PACK, dataDir, process.env.PHOTO_DIR || path.join(__dirname, '..', '..', '36_premium_part2', 'web_private')], { env: { ...process.env, PREMIUM_CONTENT_KEY: F.ENV.PREMIUM_CONTENT_KEY } });
 const stripe = F.makeStripe(F.defaultSessions()), mailer = F.makeMailer(); let offset = 0;
 const clockNow = () => Math.floor(Date.now() / 1000) + offset; const h = core.createHandlers({ stripe, mailer, store: createMemoryStore(clockNow), env: F.ENV, now: clockNow, dataDir });
 const BLOCK = [/^\/netlify\//, /^\/tests\//, /^\/scripts\//, /^\/docs\//, /^\/design\//, /^\/CLAUDE\.md$/, /^\/package(-lock)?\.json$/, /^\/\.git/];

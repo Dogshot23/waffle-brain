@@ -45,7 +45,7 @@ try:
         c = ctx(); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if 'Content Security Policy' in m.text or 'Refused to' in m.text else None)
         pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card'); n = pg.locator('.pm-card').count()
         chk('hub lists the 12 B2 tasks first (50 items in all, filtered by level and type)', n == 12, n)
-        chk('the free-sample strip offers the 4 free samples', pg.locator('#pm-try-list li').count() == 4)
+        chk('the free-sample strip offers the 6 free samples (2 Part 2, 2 Part 3, 2 mock)', pg.locator('#pm-try-list li').count() == 6)
         open_card(pg, pg.locator('.pm-card', has_text='Free sample')); pg.wait_for_selector('.ring-opt')
         chk('free sample opens for an anonymous visitor', pg.locator('.ring-opt').count() == 5)
         pg.goto(BASE + '/premium/'); pg.wait_for_selector('.pm-card'); open_card(pg, pg.locator('.pm-card:not(:has-text("Free sample"))')); pg.wait_for_selector('#pm-locked:not([hidden])', timeout=15000)

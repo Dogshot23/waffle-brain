@@ -28,11 +28,12 @@
   }
   function token() { return owner ? owner.token : cls ? cls.token : ''; }
 
-  function pageFor(i) { return i.kind === 'mock' ? '/premium/mock/?pack=' + encodeURIComponent(i.id) : '/premium/part3/#' + encodeURIComponent(i.id); }
+  function pageFor(i) { return i.kind === 'mock' ? '/premium/mock/?pack=' + encodeURIComponent(i.id) : (i.kind === 'part2' ? '/premium/part2/#' : '/premium/part3/#') + encodeURIComponent(i.id); }
+  var KIND_NAME = { task: 'Part 3 task', mock: 'mock test', part2: 'Part 2 photograph task' }, KIND_ORDER = { task: 0, part2: 1, mock: 2 };
   // ----- finder: level, type and topic (level and type are remembered on this browser; they are not sensitive) -----
   var FKEY = 'wb_pm_filter', saved = null;
   try { saved = JSON.parse(localStorage.getItem(FKEY) || 'null'); } catch (e) { saved = null; }
-  var flt = { level: saved && saved.level === 'c1' ? 'c1' : 'b2', kind: saved && saved.kind === 'mock' ? 'mock' : 'task', topic: '' };
+  var flt = { level: saved && saved.level === 'c1' ? 'c1' : 'b2', kind: saved && (saved.kind === 'mock' || saved.kind === 'part2') ? saved.kind : 'task', topic: '' };
   function drawList() {
     var box = listBox; box.textContent = ''; box.className = '';
     var sc = cls && !owner ? cls.scope : null, filters = $('pm-filters');
@@ -48,18 +49,18 @@
       tsel.value = flt.topic;
     }
     var tl = $('pm-try-list');
-    if (tl && !tl.childNodes.length) items.filter(function (i) { return i.free; }).sort(function (x, y) { return (x.kind === y.kind ? 0 : x.kind === 'task' ? -1 : 1) || (x.level < y.level ? -1 : 1); }).forEach(function (i) {
+    if (tl && !tl.childNodes.length) items.filter(function (i) { return i.free; }).sort(function (x, y) { return (KIND_ORDER[x.kind] - KIND_ORDER[y.kind]) || (x.level < y.level ? -1 : 1); }).forEach(function (i) {
       var li = el('li'), a2 = el('a'); a2.href = pageFor(i);
-      a2.appendChild(el('strong', (i.level === 'c1' ? 'C1 Advanced ' : 'B2 First ') + (i.kind === 'mock' ? 'mock test' : 'Part 3 task')));
+      a2.appendChild(el('strong', (i.level === 'c1' ? 'C1 Advanced ' : 'B2 First ') + (KIND_NAME[i.kind] || 'task')));
       a2.appendChild(el('span', i.title.replace(/^(B2 First|C1 Advanced) mock \d+: /, ''))); li.appendChild(a2); tl.appendChild(li);
     });
     var rows = base.filter(function (i) { return !flt.topic || i.topic === flt.topic; });
-    var cnt = $('pm-count'); if (cnt) cnt.textContent = sc ? '' : rows.length + (flt.kind === 'task' ? ' Part 3 task' : ' mock test') + (rows.length === 1 ? '' : 's') + (flt.level === 'c1' ? ' for C1 Advanced' : ' for B2 First') + (flt.topic ? ', topic: ' + flt.topic : '');
+    var cnt = $('pm-count'); if (cnt) cnt.textContent = sc ? '' : rows.length + ' ' + KIND_NAME[flt.kind] + (rows.length === 1 ? '' : 's') + (flt.level === 'c1' ? ' for C1 Advanced' : ' for B2 First') + (flt.topic ? ', topic: ' + flt.topic : '');
     var g = el('ul', null, 'pm-rows');
     rows.forEach(function (i) {
       var li = el('li'), a = el('a', null, 'pm-card pm-row'); a.href = pageFor(i);
       var main = el('span', null, 'pm-row-main'); main.appendChild(el('strong', i.title.replace(/^(B2 First|C1 Advanced) mock \d+: /, '')));
-      main.appendChild(el('span', (i.topic || '') + (i.kind === 'mock' ? ' · Parts 1 to 4, timers, practice sheet' : ' · timer, five-idea screen, teacher notes'), 'pm-meta'));
+      main.appendChild(el('span', (i.topic || '') + (i.kind === 'mock' ? ' · Parts 1 to 4, timers, practice sheet' : i.kind === 'part2' ? ' · ' + (i.level === 'c1' ? 'three pictures' : 'two photographs') + ', timer, model answer, teacher notes' : ' · timer, five-idea screen, teacher notes'), 'pm-meta'));
       a.appendChild(main);
       a.appendChild(el('span', i.free ? 'Free sample' : (owner || (cls && cls.scope === i.id) ? 'Premium: open' : 'Premium'), 'pm-tag' + (i.free || owner ? '' : ' lock')));
       li.appendChild(a); g.appendChild(li);
@@ -87,7 +88,7 @@
         else if (r.status === 503) say('We cannot check your purchase right now. Please open the link again in a few minutes. It has not been used up.');
         else say(r.body && r.body.error === 'used' ? 'That link has already been used. Ask for a new one below.' : r.body && r.body.error === 'expired' ? 'That link has expired. Ask for a new one below.' : r.body && r.body.error === 'no_purchase' ? 'We could not confirm a purchase. Please check the email address.' : 'That link is not valid. Ask for a new one below.');
       });
-      else { var t = m[2]; try { var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); location.replace((/mock/.test(p.scope) ? '/premium/mock/' : '/premium/part3/') + '?view=student#c=' + t); return; } catch (e) { say('That student link is not valid.'); } }
+      else { var t = m[2]; try { var p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); location.replace((/mock/.test(p.scope) ? '/premium/mock/' : /-p2-/.test(p.scope) ? '/premium/part2/' : '/premium/part3/') + '?view=student#c=' + t); return; } catch (e) { say('That student link is not valid.'); } }
     }
     var sm = /^\?session_id=(cs_(?:test|live)_[A-Za-z0-9]+)$/.exec(location.search || '');       // automatic unlock right after buying (only works once the checkout return address points here)
     if (sm && !m) { history.replaceState(null, '', location.pathname); pending = api('premium-claim', { method: 'POST', headers: headers(), body: JSON.stringify({ session_id: sm[1] }) }).then(function (r) { if (r.status === 200) { owner = r.body; save(PASS_KEY, localStorage, owner); say('Thank you. This browser can now open the Premium packs.'); } else say('Use the form below with your purchase email to unlock the new packs.'); }); }
