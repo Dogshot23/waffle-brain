@@ -1,6 +1,6 @@
 'use strict';
 // Builds the real handlers for Netlify from environment variables. Read-only Stripe calls only.
-// Needs: STRIPE_SECRET_KEY, PRICE_ID (both already exist), plus NEW: PREMIUM_TOKEN_SECRET, PREMIUM_CONTENT_KEY
+// Needs: PREMIUM_STRIPE_KEY (restricted, read-only), PRICE_ID, PREMIUM_TOKEN_SECRET, PREMIUM_CONTENT_KEY
 // (and MAIL_* once an email provider is approved; see mailer.js).
 const path = require('path');
 const { createHandlers, resolveDataDir } = require('./core');
@@ -13,8 +13,10 @@ module.exports = function runtime(deps) {      // deps = { getStore, Stripe }, i
   try { const man = JSON.parse(require('fs').readFileSync(path.join(resolveDataDir(__dirname), 'MANIFEST.json'), 'utf8')); if (man.synthetic && process.env.CONTEXT === 'production') throw new Error('synthetic test content in a production build'); } catch (e) { if (/synthetic/.test(e.message)) throw e; }
   const Stripe = deps.Stripe;
   // Premium uses its OWN read-only Stripe key (PREMIUM_STRIPE_KEY: Checkout Sessions, PaymentIntents, Charges = Read). The checkout functions keep STRIPE_SECRET_KEY untouched.
-  // If PREMIUM_STRIPE_KEY is absent we fall back to STRIPE_SECRET_KEY, so nothing changes where only the old variable exists.
-  const stripeKey = process.env.PREMIUM_STRIPE_KEY || process.env.STRIPE_SECRET_KEY;
+  // There is NO fallback to STRIPE_SECRET_KEY: if PREMIUM_STRIPE_KEY is missing, Premium answers "not configured" and never touches the checkout key.
+  // In production a full-access live secret key (sk_live_) is refused outright; only a restricted key (rk_live_) is accepted.
+  let stripeKey = process.env.PREMIUM_STRIPE_KEY || '';
+  if (process.env.CONTEXT === 'production' && /^sk_live_/.test(stripeKey)) { console.error('[premium] full-access key refused'); stripeKey = ''; }
   const stripe = stripeKey ? new Stripe(stripeKey) : null;       // `new`: in the ES-module wrappers the stripe package is a class (calling it without new throws; found by the real-Stripe preview test)
   // State store (single-use links, rate limits, revocations). UNVERIFIED on real Netlify: @netlify/blobs is in package.json (approved 24 Dec).
   const store = createBlobsStore({ getStore: deps.getStore });

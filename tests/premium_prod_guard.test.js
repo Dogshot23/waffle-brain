@@ -37,3 +37,9 @@ test('the payment files and dependency lists are the production ones', () => {
 test('Stripe is constructed with new (the stripe package is a class in the ES-module wrappers)', () => {
   const rt = text(path.join(fdir, '_premium', 'runtime.js')); assert.match(rt, /new Stripe\(/); assert.ok(!/[^w] Stripe\(stripeKey\)/.test(rt.replace(/new Stripe\(stripeKey\)/g, '')));
 });
+test('Premium never falls back to the full-access checkout key, and refuses a live secret key in production', () => {
+  const rt = text(path.join(fdir, '_premium', 'runtime.js')).replace(/\/\/.*$/gm, '');
+  assert.ok(!/STRIPE_SECRET_KEY/.test(rt), 'runtime must not read STRIPE_SECRET_KEY');
+  assert.ok(/PREMIUM_STRIPE_KEY/.test(rt) && /sk_live_/.test(rt), 'restricted key only; sk_live_ refused in production');
+  for (const f of shipped.filter((x) => x.includes(path.join('netlify', 'functions')))) assert.ok(!/STRIPE_SECRET_KEY/.test(text(f).replace(/\/\/.*$/gm, '')), f + ' reads the checkout key');
+});

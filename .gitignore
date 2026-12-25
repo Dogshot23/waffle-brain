@@ -36,3 +36,7 @@ npm-debug.log*
 *.tmp
 *.bak
 tests/.axe/
+
+# Private production/review secret files must never be committed
+*SECRETS*.txt
+review_secrets*.json
