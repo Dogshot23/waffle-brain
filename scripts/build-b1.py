@@ -333,7 +333,7 @@ def build_p3():
 {modebar('<strong>Exam practice</strong>: situation, ideas and timer only. <strong>Guided practice</strong>: useful language and ideas underneath.')}
 <section class="how" aria-labelledby="how-h">
   <h2 id="how-h">How Part 3 works</h2>
-  <ul><li>In the real exam, the two candidates are given a picture-based task and talk together about it. The examiner listens and does not join in.</li><li>Talk about the ideas, ask your partner what they think, and reach a decision together.</li><li><strong>About these tasks:</strong> the real exam uses a picture. To keep to our rule of never copying exam material, WaffleBrain tasks show the ideas as short text cards instead. The speaking skills are the same.</li></ul>
+  <ul><li>In the real exam, the two candidates are given a picture-based task and talk together about it. The examiner listens and does not join in.</li><li>Talk about the ideas, ask your partner what they think, and reach a decision together.</li><li><strong>About these tasks:</strong> the real exam uses a picture with the ideas drawn on it. WaffleBrain tasks show the ideas as short text cards instead, so you practise the same speaking skills with our own material.</li></ul>
   <p class="small">These are Cambridge-style tasks written for practice. Exact wording and timing in the real exam may differ.</p>
   <p class="small">Next: <a href="{PATH['p4']}">Part 4 conversation</a>.</p>
 </section>
