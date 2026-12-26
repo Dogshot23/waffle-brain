@@ -169,7 +169,7 @@ dialog .btn { color: var(--navy); }
 .is-present .photos, .stage:fullscreen .photos { gap: 14px; }
 .is-present .photos-2, .stage:fullscreen .photos-2 { grid-template-columns: 1fr 1fr; }
 .is-present .photos-3, .stage:fullscreen .photos-3 { grid-template-columns: 1fr 1fr 1fr; }
-.is-present .photo img, .stage:fullscreen .photo img { max-height: calc(100vh - 330px); max-height: calc(100dvh - 330px); object-fit: contain; background: #000; }
+.is-present .photo img, .stage:fullscreen .photo img { max-height: max(140px, calc(100vh - 330px)); max-height: max(140px, calc(100dvh - 330px)); object-fit: contain; background: #000; }
 .is-present .timer-time, .stage:fullscreen .timer-time { font-size: clamp(56px, 8vw, 110px); }
 .is-present .stage-tools .btn:not([data-act="present"]), .stage:fullscreen .stage-tools .btn:not([data-act="present"]) { display: none; }
 .stage.is-idle .timer-controls, .stage.is-idle .partner .btn, .stage.is-idle .stage-tools { opacity: 0; transition: opacity .4s; }
