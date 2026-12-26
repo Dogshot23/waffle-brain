@@ -177,6 +177,7 @@ function taskArticle(exam, task) {
       <button type="button" class="btn" data-act="copylink">Copy student link</button>
       <button type="button" class="btn ghost" data-act="keys">Shortcuts</button>
     </div>
+    <p class="small tool-note">Students can open the copied link on their own phone: no sign-up.</p>
   </div>
 
   <section class="guided" data-guided aria-label="Guided practice support: ${esc(task.theme)}">
