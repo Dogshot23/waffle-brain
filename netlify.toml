@@ -6,7 +6,11 @@
 
 [functions]
   node_bundler = "esbuild"
-  # Encrypted Premium content read by the premium-content function (never served as a web page; see docs/premium-access.md)
+  # Encrypted Premium content (never served as a web page; see docs/premium-access.md). Every function only gets the small catalogue and manifest;
+  # the large encrypted photograph files go to premium-content alone, so the checkout and other Premium functions stay small and fast.
+  included_files = ["netlify/functions/_premium/data/MANIFEST.json", "netlify/functions/_premium/data/catalogue.enc"]
+
+[functions."premium-content"]
   included_files = ["netlify/functions/_premium/data/**"]
 
 # Keep internal files off the website (the same list as _config.yml's

@@ -41,6 +41,7 @@
   };
   W.list = function () { return W.api('premium-content?list=1').then(function (r) { return r.status === 200 ? r.body.items : []; }); };
   W.item = function (id) { return W.api('premium-content?item=' + encodeURIComponent(id), { headers: W.token() ? { Authorization: 'Bearer ' + W.token() } : {} }); };
+  W.image = function (id, k, size, of) { return W.api('premium-content?item=' + encodeURIComponent(id) + '&img=' + encodeURIComponent(k) + '&size=' + (size === 'lg' ? 'lg' : 'std') + (of ? '&of=' + encodeURIComponent(of) : ''), { headers: W.token() ? { Authorization: 'Bearer ' + W.token() } : {} }); };      // protected photograph as {src:'data:image/webp;base64,...'}
   W.share = function (id) { return W.api('premium-share', { method: 'POST', headers: W.headers(W.owner.token), body: JSON.stringify({ item: id }) }); };
   W.why = function (r, isFree) {       // a plain-words reason for a refused item
     var e = r.body && r.body.error;

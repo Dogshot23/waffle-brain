@@ -57,6 +57,17 @@ function encryptJson(obj, key) {
   const ct = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final()]);
   return Buffer.concat([Buffer.from('WBP1'), iv, c.getAuthTag(), ct]);
 }
+// Binary version (protected photographs): same WBP1 container, bytes in and bytes out.
+function encryptBuf(data, key) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const ct = Buffer.concat([c.update(data), c.final()]);
+  return Buffer.concat([Buffer.from('WBP1'), iv, c.getAuthTag(), ct]);
+}
+function decryptBuf(buf, key) {
+  if (buf.slice(0, 4).toString() !== 'WBP1') throw new Error('bad blob');
+  const d = crypto.createDecipheriv('aes-256-gcm', key, buf.slice(4, 16)); d.setAuthTag(buf.slice(16, 32));
+  return Buffer.concat([d.update(buf.slice(32)), d.final()]);
+}
 function decryptJson(buf, key) {
   if (buf.slice(0, 4).toString() !== 'WBP1') throw new Error('bad blob');
   const d = crypto.createDecipheriv('aes-256-gcm', key, buf.slice(4, 16)); d.setAuthTag(buf.slice(16, 32));
@@ -214,7 +225,7 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
       if (!configured) return out(500, { error: 'not_configured' });
       const q = e.queryStringParameters || {};
       try { catalogue(); } catch (x) { log('content_unreadable_' + errTag(x) + (/32 bytes/.test(String(x && x.message)) ? '_key_not_32_bytes' : '')); return out(500, { error: 'not_configured' }); }       // unreadable content (wrong key): a clear 500, never a crash
-      if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, topic, free }) => ({ id, kind, level, title, topic, free: !!free })) });
+      if (q.list) return out(200, { items: catalogue().items.map(({ id, kind, level, title, topic, free }) => ({ id, kind, level, title, topic, free: !!free })) });      // no image list here
       const it = typeof q.item === 'string' ? catalogue().items.find((x) => x.id === q.item) : null; if (!it) return out(404, { error: 'not_found' });
       if (!it.free) {
         const tok = bearer(e); if (!tok) return out(401, { error: 'no_pass' });
@@ -223,8 +234,16 @@ function createHandlers({ stripe, mailer, store, env, now = () => Math.floor(Dat
         if (!v.ok) return tokErr(v);
         if (await revoked(v.payload)) return out(401, { error: 'revoked' });
       }
+      if (q.img !== undefined) {         // protected photograph: ?item=ID&img=a|b|c&size=std|lg (same pass rules as the item itself). A mock test may ask for the photographs of its own Part 2 items with &of=ITEM. Answers {src:'data:image/webp;base64,...'}
+        if (!/^[abc]$/.test(String(q.img)) || !/^(std|lg)?$/.test(String(q.size || ''))) return out(400, { error: 'bad_request' });
+        let host = it;
+        if (q.of !== undefined) { host = typeof q.of === 'string' && Array.isArray(it.p2) && it.p2.includes(q.of) ? catalogue().items.find((x) => x.id === q.of) : null; if (!host) return out(404, { error: 'not_found' }); }
+        if (!host.images || !host.images.some((x) => x.k === q.img)) return out(404, { error: 'not_found' });
+        try { return out(200, { src: 'data:image/webp;base64,' + decryptBuf(fs.readFileSync(path.join(dataDir, host.id + '.' + q.img + '.' + (q.size || 'std') + '.img.enc')), contentKey(env)).toString('base64') }); }
+        catch (x) { log('image_unreadable_' + errTag(x)); return out(500, { error: 'not_configured' }); }
+      }
       try { return out(200, loadBlob(it.id)); } catch (x) { log('content_unreadable_' + errTag(x) + (/32 bytes/.test(String(x && x.message)) ? '_key_not_32_bytes' : '')); return out(500, { error: 'not_configured' }); }
     },
   };
 }
-module.exports = { sign, verify, encryptJson, decryptJson, contentKey, sessionEntitled, findEntitledByEmail, createHandlers, resolveDataDir, OWNER_DAYS, RESTORE_MINUTES, CLASS_MAX_DAYS, RL };
+module.exports = { sign, verify, encryptJson, decryptJson, encryptBuf, decryptBuf, contentKey, sessionEntitled, findEntitledByEmail, createHandlers, resolveDataDir, OWNER_DAYS, RESTORE_MINUTES, CLASS_MAX_DAYS, RL };

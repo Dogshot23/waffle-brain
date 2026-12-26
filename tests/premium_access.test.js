@@ -7,7 +7,7 @@ const F = require('./premium_fixtures');
 const { createMemoryStore } = require('../netlify/functions/_premium/store');
 const PACK = process.env.PACK_DIR || path.join(__dirname, '..', '..', '23_premium_rc');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-premium-'));
-cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-premium-data.js'), PACK, dataDir], { env: { ...process.env, PREMIUM_CONTENT_KEY: F.ENV.PREMIUM_CONTENT_KEY } });
+cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-premium-data.js'), PACK, dataDir, process.env.PHOTO_DIR || path.join(__dirname, '..', '..', '36_premium_part2', 'web_private')], { env: { ...process.env, PREMIUM_CONTENT_KEY: F.ENV.PREMIUM_CONTENT_KEY } });
 let t0 = F.T0; const clock = { t: t0 };
 function setup(envOver = {}) { const stripe = F.makeStripe(F.defaultSessions()), mailer = F.makeMailer(), store = createMemoryStore(() => clock.t); const h = core.createHandlers({ stripe, mailer, store, env: { ...F.ENV, ...envOver }, now: () => clock.t, dataDir }); return { stripe, mailer, store, h }; }
 const ev = (method, o = {}) => ({ httpMethod: method, headers: { ...(o.token ? { authorization: 'Bearer ' + o.token } : {}), ...(o.ip ? { 'x-nf-client-connection-ip': o.ip } : {}) }, queryStringParameters: o.q || {}, body: o.body ? JSON.stringify(o.body) : '' });
@@ -55,10 +55,10 @@ test('unauthorised: no pass, the old browser flag, or a pass for another item ca
   assert.equal((await s.h.content(ev('GET', { q: { item: 'no-such-item' } }))).statusCode, 404);
 });
 test('free samples open without a pass; every other paid item stays closed', async () => {
-  const s = setup(); for (const id of ['b2-prem-05', 'c1-prem-05', 'b2-mock-p01', 'c1-mock-p01']) assert.equal((await s.h.content(ev('GET', { q: { item: id } }))).statusCode, 200, id);
-  const list = J(await s.h.content(ev('GET', { q: { list: '1' } }))).items; assert.equal(list.length, 50); assert.equal(list.filter((i) => i.free).length, 4);
+  const s = setup(); for (const id of ['b2-prem-05', 'c1-prem-05', 'b2-mock-p01', 'c1-mock-p01', 'b2-p2-04', 'c1-p2-01']) assert.equal((await s.h.content(ev('GET', { q: { item: id } }))).statusCode, 200, id);
+  const list = J(await s.h.content(ev('GET', { q: { list: '1' } }))).items; assert.equal(list.length, 80); assert.equal(list.filter((i) => i.free).length, 6); assert.ok(list.every((i) => !('images' in i)), 'the list names no photographs');
   assert.ok(list.every((i) => !('question' in i) && !('options' in i)), 'the list holds titles only');
-  let closed = 0; for (const i of list.filter((x) => !x.free)) { assert.equal((await s.h.content(ev('GET', { q: { item: i.id } }))).statusCode, 401); closed++; } assert.equal(closed, 46);
+  let closed = 0; for (const i of list.filter((x) => !x.free)) { assert.equal((await s.h.content(ev('GET', { q: { item: i.id } }))).statusCode, 401); closed++; } assert.equal(closed, 74);
 });
 test('invalid tokens: garbage, tampered payload, wrong secret, wrong type, "none"-style, huge', async () => {
   const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); const [a, body, sig] = owner.token.split('.');
@@ -102,8 +102,9 @@ test('Stripe is only read: the mocked client saw retrieve and list calls and not
 test('content at rest: encrypted blobs contain no plain text and need the key; the repository holds none', async () => {
   const phrases = []; const P3 = JSON.parse(fs.readFileSync(path.join(PACK, 'data', 'part3-premium.json'), 'utf8'));
   for (const lv of Object.values(P3.tasks)) for (const t of lv) phrases.push(t.question, t.decision, t.title, t.example[0][1], t.teacherNotes[0]);
-  const files = fs.readdirSync(dataDir).filter((f) => f.endsWith('.enc')); assert.equal(files.length, 51); assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dataDir, 'MANIFEST.json'), 'utf8')).synthetic, false);
-  for (const f of files) { const raw = fs.readFileSync(path.join(dataDir, f)).toString('latin1'); for (const p of phrases) assert.ok(!raw.includes(p), f + ' leaks plain text'); }
+  const P2 = JSON.parse(fs.readFileSync(path.join(PACK, 'data', 'part2-premium.json'), 'utf8')); for (const lv of Object.values(P2.tasks)) for (const t of lv) phrases.push(t.modelAnswer, t.examinerInstruction, t.images[0].alt, t.teacherNotes[0]);
+  const files = fs.readdirSync(dataDir).filter((f) => f.endsWith('.enc')); assert.equal(files.length, 181); assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dataDir, 'MANIFEST.json'), 'utf8')).synthetic, false);
+  for (const f of files) { const raw = fs.readFileSync(path.join(dataDir, f)).toString('latin1'); for (const p of phrases) assert.ok(!raw.includes(p), f + ' leaks plain text'); if (/\.img\.enc$/.test(f)) assert.ok(!raw.includes('RIFF') && !raw.includes('WEBP'), f + ' is an unencrypted image'); }
   assert.throws(() => core.decryptJson(fs.readFileSync(path.join(dataDir, 'b2-prem-06.enc')), Buffer.alloc(32, 9)));
   const root = path.join(__dirname, '..'); const hits = []; (function walk(d) { for (const n of fs.readdirSync(d)) { if (['.git', 'node_modules'].includes(n)) continue; const p = path.join(d, n); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else if (st.size < 3e6 && !/\.(webp|png|jpg|ico|woff2?|pdf)$/.test(n)) { const txt = fs.readFileSync(p, 'latin1'); for (const ph of phrases.slice(0, 60)) if (txt.includes(ph)) hits.push([p, ph]); } } })(root);
   assert.deepEqual(hits.filter(([p]) => !p.includes(path.join('tests', 'premium_access.test.js'))), [], 'paid text found in a repository file');
@@ -233,4 +234,71 @@ test('purchase rules: full refund and dispute end access, partial refund does no
   const h = mk({}); const asks = async (email) => { const before = mailer.outbox.length; await h.restore(ev('POST', { ip: nip(), body: { email } })); return mailer.outbox.length > before; };
   assert.equal(await asks('partial@example.test'), true); assert.equal(await asks('full@example.test'), false); assert.equal(await asks('dispute@example.test'), false); assert.equal(await asks('custemail@example.test'), true); assert.equal(await asks('eur@example.test'), false); assert.equal(await asks('eurpart@example.test'), true);   // currency-safe refund test
   assert.equal(await asks('oldprice@example.test'), false); const h2 = mk({ PRICE_ID: F.PRICE + ', price_old_lifetime' }); const n = mailer.outbox.length; await h2.restore(ev('POST', { ip: nip(), body: { email: 'oldprice@example.test' } })); assert.equal(mailer.outbox.length, n + 1);
+});
+
+// ---------- Part 2 photograph items (B2 pairs, C1 trios) and protected photographs ----------
+const P2PAID = 'b2-p2-01', P2FREE = 'b2-p2-04', C1PAID = 'c1-p2-02', C1FREE = 'c1-p2-01';
+const imgReq = (id, k, size, token) => ev('GET', { token, q: { item: id, img: k, ...(size ? { size } : {}) } });
+test('Part 2: free samples (one per level) open with all their photographs and no pass; paid ones do not', async () => {
+  const s = setup();
+  for (const [id, n] of [[P2FREE, 2], [C1FREE, 3]]) {
+    const c = await s.h.content(ev('GET', { q: { item: id } })); assert.equal(c.statusCode, 200); const b = J(c); assert.equal(b.kind, 'part2'); assert.equal(b.images.length, n); assert.ok(b.modelAnswer.length > 300);
+    for (const im of b.images) for (const size of ['std', 'lg']) { const r = await s.h.content(imgReq(id, im.k, size)); assert.equal(r.statusCode, 200, id + im.k + size); assert.match(J(r).src, /^data:image\/webp;base64,/); }
+  }
+  for (const id of [P2PAID, C1PAID]) { assert.equal((await s.h.content(ev('GET', { q: { item: id } }))).statusCode, 401); assert.equal((await s.h.content(imgReq(id, 'a', 'std'))).statusCode, 401); assert.equal((await s.h.content(imgReq(id, 'a', 'lg'))).statusCode, 401); }
+});
+test('Part 2: owner and a scoped class pass open the photographs; other items, forged and expired passes do not', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test');
+  const own = await s.h.content(imgReq(P2PAID, 'b', 'lg', owner.token)); assert.equal(own.statusCode, 200);
+  const raw = Buffer.from(J(own).src.split(',')[1], 'base64'); assert.equal(raw.slice(0, 4).toString(), 'RIFF'); assert.equal(raw.slice(8, 12).toString(), 'WEBP'); assert.ok(raw.length <= 260 * 1024, 'large photo size');
+  const std = Buffer.from(J(await s.h.content(imgReq(P2PAID, 'a', 'std', owner.token))).src.split(',')[1], 'base64'); assert.ok(std.length <= 120 * 1024, 'inline photo size');
+  const r = J(await s.h.share(ev('POST', { token: owner.token, body: { item: C1PAID } })));
+  assert.equal((await s.h.content(ev('GET', { token: r.token, q: { item: C1PAID } }))).statusCode, 200);
+  for (const k of ['a', 'b', 'c']) assert.equal((await s.h.content(imgReq(C1PAID, k, 'std', r.token))).statusCode, 200, 'class pass opens its photographs');
+  assert.equal((await s.h.content(imgReq(P2PAID, 'a', 'std', r.token))).statusCode, 403, 'a pass for one item opens no other item photograph');
+  assert.equal((await s.h.content(imgReq(C1PAID, 'a', 'std', r.token + 'x'))).statusCode, 401, 'forged pass');
+  assert.equal((await s.h.content(imgReq(P2PAID, 'a', 'std', 'wb1.AAAA.BBBB'))).statusCode, 401, 'made-up pass');
+  assert.equal((await s.h.revoke(ev('POST', { token: owner.token, body: { token: r.token } }))).statusCode, 200);
+  assert.equal((await s.h.content(imgReq(C1PAID, 'a', 'std', r.token))).statusCode, 401, 'a switched-off link opens no photograph');
+  const r2 = J(await s.h.share(ev('POST', { token: owner.token, body: { item: C1PAID } }))); clock.t += 15 * 86400;
+  const ex = await s.h.content(imgReq(C1PAID, 'a', 'std', r2.token)); assert.equal(ex.statusCode, 401); assert.equal(J(ex).error, 'expired');
+});
+test('Part 2: bad image requests are refused without touching the disk (no path tricks, no third photograph on a pair)', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test');
+  for (const [k, size] of [['../x', 'std'], ['d', 'std'], ['ab', 'std'], ['', 'std'], ['a', 'huge'], ['a', '../../x'], ['a', 'std/../lg']]) assert.equal((await s.h.content(imgReq(P2PAID, k, size, owner.token))).statusCode, 400, k + size);
+  assert.equal((await s.h.content(imgReq(P2PAID, 'c', 'std', owner.token))).statusCode, 404, 'a pair has no photograph c');
+  assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: 'b2-prem-06', img: 'a' } }))).statusCode, 404, 'a Part 3 task has no photographs');
+  assert.equal((await s.h.content(ev('POST', { token: owner.token, q: { item: P2PAID, img: 'a' } }))).statusCode, 405);
+});
+test('Part 2: item text matches the photographs delivered (alt text for every photograph, two questions at C1, choose two)', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test'); const list = J(await s.h.content(ev('GET', { q: { list: '1' } }))).items.filter((i) => i.kind === 'part2');
+  assert.equal(list.filter((i) => i.level === 'b2').length, 10); assert.equal(list.filter((i) => i.level === 'c1').length, 10);
+  for (const i of list) {
+    const b = J(await s.h.content(ev('GET', { token: owner.token, q: { item: i.id } }))); const n = i.level === 'c1' ? 3 : 2;
+    assert.equal(b.images.length, n, i.id); assert.ok(b.images.every((m) => m.alt.length > 60 && m.file.startsWith('bank-' + i.level)), i.id);
+    assert.equal(b.questions.length, i.level === 'c1' ? 2 : 1, i.id); assert.ok(b.vocabulary.length >= 8 && b.teacherNotes.length >= 3 && b.extensionQuestions.length === 3, i.id);
+    if (i.level === 'c1') { assert.ok(/choose two/i.test(b.examinerInstruction), i.id); assert.equal(b.pick, 2); assert.equal(b.pairs.length, 3); } else assert.ok(!/choose two/i.test(b.examinerInstruction), i.id);
+    assert.ok(/British|colour|organis/.test('British') && !/\b(color|gotten|realize)\b/i.test(b.modelAnswer), 'British spelling ' + i.id);
+    for (const m of b.images) assert.equal((await s.h.content(imgReq(i.id, m.k, 'std', owner.token))).statusCode, 200, i.id + m.k);
+  }
+});
+
+test('Part 2 mock tests: carry their two photograph items; photographs only through the mock itself and only for its own items', async () => {
+  const s = setup(); const owner = await ownerFor(s, 'buyer@example.test');
+  const cat = J(await s.h.content(ev('GET', { q: { list: '1' } }))).items; assert.equal(cat.filter((i) => i.kind === 'mock').length, 35); assert.ok(cat.filter((i) => i.kind === 'mock' && i.free).length === 2);
+  for (const id of ['b2-mock-p26', 'b2-mock-p30', 'c1-mock-p26', 'c1-mock-p30']) {
+    assert.equal((await s.h.content(ev('GET', { q: { item: id } }))).statusCode, 401, 'closed to visitors');
+    const m = J(await s.h.content(ev('GET', { token: owner.token, q: { item: id } }))); assert.equal(m.photoParts.length, 2); assert.notEqual(m.photoParts[0].id, m.photoParts[1].id); assert.ok(m.part3.title);
+    for (const p of m.photoParts) for (const im of p.images) assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: id, img: im.k, size: 'std', of: p.id } }))).statusCode, 200);
+  }
+  const link = J(await s.h.share(ev('POST', { token: owner.token, body: { item: 'c1-mock-p27' } }))); const m = J(await s.h.content(ev('GET', { token: link.token, q: { item: 'c1-mock-p27' } })));
+  const a = m.photoParts[0]; assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: 'c1-mock-p27', img: 'c', size: 'lg', of: a.id } }))).statusCode, 200, 'class pass on the mock opens its own photographs');
+  assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: a.id } }))).statusCode, 403, 'but not the stand-alone item');
+  assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: 'c1-mock-p27', img: 'a', of: 'c1-p2-09' } }))).statusCode, 404, 'not another mock item photograph');
+  assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: 'c1-mock-p27', img: 'a', of: 'b2-prem-06' } }))).statusCode, 404);
+  assert.equal((await s.h.content(ev('GET', { token: link.token, q: { item: 'c1-mock-p27', img: 'a', of: '../x' } }))).statusCode, 404);
+  assert.equal((await s.h.content(ev('GET', { q: { item: 'c1-mock-p27', img: 'a', of: a.id } }))).statusCode, 401, 'no pass: closed');
+  assert.equal((await s.h.content(ev('GET', { token: owner.token, q: { item: 'b2-p2-01', img: 'a', of: 'b2-p2-02' } }))).statusCode, 404, 'only mocks may name another item');
+  // no theme repeated within a mock: the two photograph themes and the Part 3 topic differ
+  for (const id of cat.filter((i) => /-mock-p(2[6-9]|30)$/.test(i.id)).map((i) => i.id)) { const b = J(await s.h.content(ev('GET', { token: owner.token, q: { item: id } }))); const t = [b.photoParts[0].topic, b.photoParts[1].topic, b.part3.topic]; assert.ok(b.photoParts[0].topic !== b.part3.topic && b.photoParts[1].topic !== b.part3.topic && b.photoParts[0].id !== b.photoParts[1].id, id + ' ' + t.join('|')); assert.ok(b.part1Themes.length === 2 && b.part1Themes[0] !== b.part1Themes[1]); }
 });

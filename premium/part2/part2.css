@@ -1,0 +1,54 @@
+/* Premium Part 2 photograph practice. Loads after cambridge.css, part3.css and premium-ui.css. No inline styles anywhere. */
+#photos { margin: 4px 0; }
+body[data-level="b2"] #photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-level="c1"] #photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.photo-img { display: block; width: 100%; aspect-ratio: 3 / 2; background: var(--chip); color: var(--muted); object-fit: cover; }
+.photo-wait { display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.photo-pick { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 44px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.photo-pick input { width: 22px; height: 22px; accent-color: var(--gold); }
+.photo.is-chosen .photo-btn { outline: 4px solid var(--gold); outline-offset: -4px; }
+.photo.is-left { opacity: .45; }
+.pick-help { font-weight: 700; font-size: 14px; margin: 2px 0; }
+.photo-cap { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.timer-controls .seg-btn { white-space: nowrap; }
+/* compact: keep the photographs, question and timer on one screen where there is room (timed practice needs little scrolling) */
+.present-wrap .q-strip { padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 760px) {
+  body[data-level="b2"] #photos, body[data-level="c1"] #photos { grid-template-columns: 1fr; }
+}
+@media (min-width: 761px) and (max-width: 1000px) { body[data-level="c1"] #photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.is-present .photo-pick, .present-wrap:fullscreen .photo-pick { display: none; }
+body[data-mode="exam"] #pairs-box { display: none; }
+body[data-level="b2"] #pairs-box { display: none; }
+.ack { font-size: 12.5px; color: var(--muted); max-width: 80ch; }
+
+/* ---- one-screen layout for timed practice: tighter chrome above, photographs sized to the window height, a one-row timer ---- */
+.p2-h1 { font-size: clamp(22px, 2.6vw, 30px); margin: 4px 0 6px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 6px; }
+.toolbar .modebar, .toolbar .lab-controls { margin: 0; }
+.q-list.single { list-style: none; padding-left: 0; }
+.q-list { font-size: clamp(18px, 2.2vw, 26px); }
+.present-wrap > header { margin-bottom: 0; }
+.present-wrap .instruction { margin: 0; font-size: 14.5px; }
+body[data-level="b2"] #photos { width: 100%; max-width: max(560px, calc((100vh - 330px) * 3 + 12px)); max-width: max(560px, calc((100dvh - 330px) * 3 + 12px)); margin-inline: auto; }
+body[data-level="c1"] #photos { width: 100%; max-width: max(720px, calc((100vh - 330px) * 4.5 + 24px)); max-width: max(720px, calc((100dvh - 330px) * 4.5 + 24px)); margin-inline: auto; }
+/* full screen: size the photographs to the window height so the question, both/all photographs and the timer fit without scrolling (about 450px is taken by the text and timer) */
+.is-present #photos, .present-wrap:fullscreen #photos { max-width: none; }
+body[data-level="b2"] .is-present #photos, body[data-level="b2"] .present-wrap:fullscreen #photos { max-width: max(480px, calc((100vh - 450px) * 3 + 14px)); max-width: max(480px, calc((100dvh - 450px) * 3 + 14px)); }
+body[data-level="c1"] .is-present #photos, body[data-level="c1"] .present-wrap:fullscreen #photos { max-width: max(600px, calc((100vh - 500px) * 4.5 + 28px)); max-width: max(600px, calc((100dvh - 500px) * 4.5 + 28px)); }
+.is-present .photo img, .present-wrap:fullscreen .photo img { max-height: max(140px, calc(100vh - 450px)); max-height: max(140px, calc(100dvh - 450px)); }   /* never collapse on a short window or at high zoom: the stage scrolls instead */
+.is-present .timer-time, .present-wrap:fullscreen .timer-time { font-size: clamp(48px, 7vw, 84px); }
+.timer { grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-items: center; padding: 8px 14px; }
+.timer-read { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 2px; }
+.timer-time { font-size: clamp(36px, 4.6vw, 56px); }
+.timer-controls { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+.timer-bar, .timer-status { grid-column: 1 / -1; }
+.timer-status { min-height: 0; }
+@media (max-width: 760px) {
+  .timer { grid-template-columns: 1fr; }
+  .timer-read, .timer-controls { grid-column: 1; grid-row: auto; flex-direction: row; align-items: baseline; justify-content: flex-start; }
+  body[data-level="b2"] #photos, body[data-level="c1"] #photos { max-width: none; }
+}
+@media (max-width: 1000px) { body[data-level="b2"] #photos, body[data-level="c1"] #photos { max-width: none; } }
+#stage { scroll-margin-top: 8px; }
+body[data-level="c1"] .is-present .photo img, body[data-level="c1"] .present-wrap:fullscreen .photo img { max-height: max(140px, calc(100vh - 500px)); max-height: max(140px, calc(100dvh - 500px)); }

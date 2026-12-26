@@ -41,10 +41,20 @@
     var wantedP2 = pack.part2Tasks || [pack.part2Task];      // v2 packs name both Part 2 tasks (one for each candidate)
     var byTask = function (id) { return exam.tasks.filter(function (t) { return t.id === id; })[0]; };
     var ta = byTask(wantedP2[0]) || exam.tasks[0];
+    if (pack.photoParts) return { a: a, b: b, p2a: adaptPart2(pack.photoParts[0]), p2b: adaptPart2(pack.photoParts[1]), t3: pack.part3, p4: (pack.part3.part4 || []).slice(), exam: exam };      // Premium photograph mock: both long turns use Premium Part 2 items carried in the pack
     var rest = exam.tasks.filter(function (t) { return t !== ta; }), tb = (wantedP2[1] && byTask(wantedP2[1])) || rest[Math.floor(rnd() * rest.length)];
     return { a: a, b: b, p2a: ta, p2b: tb, t3: pack.part3, p4: (pack.part3.part4 || []).slice(), exam: exam };
   }
 
+  // A Premium Part 2 photograph item, shaped like a free Part 2 task so the same step screen can show it. Photographs are fetched from the server (data: images) and only if the pass allows the mock.
+  function adaptPart2(it) {
+    var c1 = it.level === 'c1';
+    return { id: it.id, premium: true, theme: it.theme, examinerInstruction: it.examinerInstruction, writtenIntro: c1 ? 'Compare two of the pictures.' : 'Compare the photographs.', questions: it.questions, partnerQuestion: it.partnerQuestion,
+      photos: it.images.map(function (im) { return { k: im.k, of: it.id, alt: im.alt }; }),
+      plan: (c1 ? [['about 10 seconds', 'Choose two pictures and say why in one sentence.'], ['about 25 seconds', 'Compare them and answer the first question.'], ['about 20 seconds', 'Answer the second question.'], ['until time is up', 'Add a further idea or a link to the third picture.']]
+        : [['about 10 seconds', 'Say in one sentence how the photographs are different.'], ['about 25 seconds', 'Compare them and give reasons.'], ['about 20 seconds', 'Answer the question.'], ['until time is up', 'Add another reason or possibility.']]).map(function (x) { return { time: x[0], step: x[1] }; }),
+      expressions: it.expressions };
+  }
   function stepList() {
     var F = P.FACTS[level], n = names();
     return [
@@ -64,7 +74,8 @@
   function p2photos(task) {
     var f = $('#p2-photos'); f.textContent = '';
     task.photos.forEach(function (ph, i) {
-      var fig = P.el('figure'), img = P.el('img'); img.src = '/images/cambridge/' + ph.file + '.webp'; img.alt = ph.alt; img.loading = 'lazy';
+      var fig = P.el('figure'), img = P.el('img'); img.alt = ph.alt; img.width = 1200; img.height = 800;
+      if (ph.k) { S.image(pack.id, ph.k, 'std', ph.of).then(function (r) { if (r.status === 200) img.src = r.body.src; else img.alt = 'This photograph could not be loaded. Please reload the page.'; }); } else { img.src = '/images/cambridge/' + ph.file + '.webp'; img.loading = 'lazy'; }
       fig.appendChild(img); fig.appendChild(P.el('figcaption', null, level === 'c1' ? 'Picture ' + (i + 1) : 'Photograph ' + (i + 1))); f.appendChild(fig);
     });
   }
@@ -101,7 +112,7 @@
       var wq = $('#p2-written'); wq.appendChild(P.el('p', null, task.writtenIntro));
       task.questions.forEach(function (q) { wq.appendChild(P.el('p', null, q)); });
       p2photos(task);
-      $('#p2-link').href = '/cambridge/' + (level === 'c1' ? 'c1-advanced' : 'b2-first') + '-speaking-part-2/#' + task.id;
+      $('#p2-link').href = '/cambridge/' + (level === 'c1' ? 'c1-advanced' : 'b2-first') + '-speaking-part-2/#' + task.id; $('#p2-link').parentNode.hidden = !!task.premium;
       fill('#p2-plan', task.plan.map(function (x) { return x.time + ': ' + x.step; }));
       var ex = $('#p2-expr'); ex.textContent = '';
       task.expressions.forEach(function (g) { var d = P.el('div'); d.appendChild(P.el('h4', null, g.group)); var ul = P.el('ul'); g.items.forEach(function (i) { ul.appendChild(P.el('li', null, i)); }); d.appendChild(ul); ex.appendChild(d); });
