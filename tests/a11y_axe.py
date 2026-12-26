@@ -7,7 +7,7 @@ BASE = os.environ.get('WB_BASE', 'http://127.0.0.1:9434').rstrip('/')
 AX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.axe', 'node_modules', 'axe-core', 'axe.min.js')
 if not os.path.exists(AX): print('axe-core not installed (see the top of this file); skipped'); sys.exit(0)
 SRC = open(AX, encoding='utf8').read()
-PAGES = ['/index.html', '/student.html', '/cambridge/', '/cambridge/b2-first-speaking-part-2/', '/cambridge/b2-first-speaking-part-3/', '/cambridge/practice/interview/', '/cambridge/practice/mock/', '/cambridge/b2-first-speaking-questions/', '/cambridge/guides/', '/speaking-prompts/']
+PAGES = ['/index.html', '/student.html', '/cambridge/', '/cambridge/b2-first-speaking-part-2/', '/cambridge/b2-first-speaking-part-3/', '/cambridge/practice/interview/', '/cambridge/practice/mock/', '/cambridge/b2-first-speaking-questions/', '/cambridge/guides/', '/speaking-prompts/', '/cambridge/b1-preliminary/', '/cambridge/b1-preliminary-speaking-part-1/', '/cambridge/b1-preliminary-speaking-part-2/', '/cambridge/b1-preliminary-speaking-part-3/', '/cambridge/b1-preliminary-speaking-part-4/', '/cambridge/b1-preliminary-mock-test/']
 found = {}
 with sync_playwright() as p:
     b = p.chromium.launch()
